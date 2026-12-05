@@ -76,9 +76,13 @@ export function FigureChart({ sealed, card, u, t, onHead, headLabel }: Props) {
     // canvas needs a real family: the CSS keyword "inherit" is not a font it can build,
     // and the labels then fall back to a fixed size however the slider moves
     const family = getComputedStyle(host.current as HTMLElement).fontFamily || 'sans-serif'
-    const axisText = { color: rgba(card.ink, 0.82), fontSize: tick, fontWeight: 500, fontFamily: family }
+    // the axes arrive with the copy, not before it: ten steps is a fade the eye reads
+    // as continuous, and each step is cheap because the option is only rebuilt on change
+    const fadeStep = Math.round(clamp01((t - 0.03) / 0.08) * 10)
+    const fade = fadeStep / 10
+    const axisText = { color: rgba(card.ink, 0.82 * fade), fontSize: tick, fontWeight: 500, fontFamily: family }
 
-    const key = [tick, card.accent, card.ink, card.showGrid, chartType, isArea].join('|')
+    const key = [tick, card.accent, card.ink, card.showGrid, chartType, isArea, fadeStep].join('|')
     const replace = styleKey.current !== key
     styleKey.current = key
 
@@ -97,7 +101,7 @@ export function FigureChart({ sealed, card, u, t, onHead, headLabel }: Props) {
           max: chartType === 'bar' ? undefined : x.max + x.step * 0.08,
           // at big tick sizes a decade would collide with the end label, so thin the ticks out
           interval: chartType === 'bar' ? undefined : tick >= 38 ? x.step * 2 : x.step,
-          axisLine: { lineStyle: { color: rgba(card.ink, 0.18) } },
+          axisLine: { lineStyle: { color: rgba(card.ink, 0.18 * fade) } },
           axisTick: { show: false },
           splitLine: { show: false },
           axisLabel: {
@@ -117,7 +121,7 @@ export function FigureChart({ sealed, card, u, t, onHead, headLabel }: Props) {
           interval: y.step,
           axisLine: { show: false },
           axisTick: { show: false },
-          splitLine: { show: card.showGrid, lineStyle: { color: rgba(card.ink, 0.09) } },
+          splitLine: { show: card.showGrid, lineStyle: { color: rgba(card.ink, 0.09 * fade) } },
           axisLabel: { ...axisText, formatter: (v: number) => String(Math.round(v)) },
         },
         series: [

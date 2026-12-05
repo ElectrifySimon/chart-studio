@@ -11,6 +11,8 @@ echarts.use([LineChart, BarChart, ScatterChart, GridComponent, CanvasRenderer])
 export type Head = { x: number; y: number; label: string } | null
 
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v)
+// the same ease the copy uses, so the axes and the unit line read as one movement
+const easeOut = (v: number) => 1 - Math.pow(1 - clamp01(v), 3)
 // the card reads in order: kicker, headline, unit line, axes, then the stroke.
 // The stroke still begins at the left end of the x axis.
 const AXIS_IN = 0.17
@@ -83,7 +85,7 @@ export function FigureChart({ sealed, card, u, t, onHead, headLabel }: Props) {
     const family = getComputedStyle(host.current as HTMLElement).fontFamily || 'sans-serif'
     // the axes arrive with the copy, not before it: ten steps is a fade the eye reads
     // as continuous, and each step is cheap because the option is only rebuilt on change
-    const fadeStep = Math.round(clamp01((t - AXIS_IN) / (AXIS_OUT - AXIS_IN)) * 10)
+    const fadeStep = Math.round(easeOut((t - AXIS_IN) / (AXIS_OUT - AXIS_IN)) * 10)
     const fade = fadeStep / 10
     const axisText = { color: rgba(card.ink, 0.82 * fade), fontSize: tick, fontWeight: 500, fontFamily: family }
 

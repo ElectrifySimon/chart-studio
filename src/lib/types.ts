@@ -127,6 +127,8 @@ export type Card = {
   readoutScale: number
   axisScale: number
   unitScale: number
+  /** seconds the reveal takes to draw the series */
+  reveal: number
 }
 
 export type FigureDoc = { schema: 1; sealed: Sealed; card: Partial<Card> }
@@ -149,6 +151,7 @@ export const CARD_DEFAULTS: Card = {
   format: '4:5',
   headPill: 'year-value',
   showGrid: true,
+  reveal: 8,
   headlineScale: 1,
   readoutScale: 1.8,
   axisScale: 2.2,

@@ -1,5 +1,6 @@
 import type { FigureDoc, Sealed, Card } from './types'
 import { CARD_DEFAULTS } from './types'
+import { revealFor } from './timeline'
 
 /** Same string on both sides of the contract: "1955.00,3.22;1955.10,3.22;..." */
 export function fingerprint(series: [number, number][]): string {
@@ -56,7 +57,8 @@ export async function loadFigure(file: File): Promise<FigureDoc> {
 }
 
 export function cardFrom(doc: FigureDoc): Card {
-  return { ...CARD_DEFAULTS, ...doc.card }
+  const n = doc.sealed.series.length
+  return { ...CARD_DEFAULTS, reveal: revealFor(n), ...doc.card }
 }
 
 export function fmtValue(sealed: Sealed, v: number): string {

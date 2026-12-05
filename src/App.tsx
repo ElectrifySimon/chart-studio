@@ -12,7 +12,7 @@ import { cardFrom, loadFigure, readFigure } from './lib/figure'
 import { slug } from './lib/format'
 import { SEED } from './lib/seed'
 import { loadSaved, save } from './lib/store'
-import { DURATION } from './lib/timeline'
+import { revealFor, revealMs } from './lib/timeline'
 import { DIMS, type Card, type FigureDoc } from './lib/types'
 
 const mb = (n: number) => (n / 1048576).toFixed(1) + ' MB'
@@ -40,20 +40,20 @@ export default function App() {
       .then((r) => (r.ok ? r.json() : []))
       .then((list: LibraryEntry[]) => setLibrary(Array.isArray(list) ? list : []))
       .catch(() => setLibrary([]))
-  }, [])
+  }, [card.reveal])
 
   const replay = useCallback(() => {
     cancelAnimationFrame(raf.current)
     if (document.hidden) { setT(1); return }
     const start = performance.now()
     const loop = (now: number) => {
-      const p = Math.min(1, (now - start) / DURATION)
+      const p = Math.min(1, (now - start) / revealMs(card.reveal))
       setT(p)
       if (p < 1) raf.current = requestAnimationFrame(loop)
     }
     setT(0)
     raf.current = requestAnimationFrame(loop)
-  }, [])
+  }, [card.reveal])
 
   const openPath = useCallback(async (path: string) => {
     setBusy(true)
@@ -82,7 +82,7 @@ export default function App() {
     setToast('Saved ' + doc.sealed.id + '.json with this card design')
   }
 
-  useEffect(() => { replay() }, [card.format, doc.sealed.id, replay])
+  useEffect(() => { replay() }, [card.format, card.reveal, doc.sealed.id, replay])
   useEffect(() => () => cancelAnimationFrame(raf.current), [])
 
   useEffect(() => {
@@ -153,7 +153,9 @@ export default function App() {
     if (!node.current) return
     setBusy(true)
     try {
-      const r = await recordGif(node.current, setT, 240, 42, card.bg, (d, total) => setToast('GIF ' + d + '/' + total), 2200, 0.8)
+      const fps = 25
+      const frames = Math.round((revealMs(card.reveal) / 1000) * fps)
+      const r = await recordGif(node.current, setT, frames, Math.round(1000 / fps), card.bg, (d, total) => setToast('GIF ' + d + '/' + total), 2200, frames > 320 ? 0.7 : 0.8)
       downloadBlob(r.blob, base + '.gif')
       setToast('GIF saved, ' + r.frames + ' frames, ' + mb(r.blob.size) + ', ' + r.w + ' x ' + r.h)
     } catch (err) { setToast('GIF failed: ' + (err instanceof Error ? err.message : String(err))) }
@@ -164,7 +166,9 @@ export default function App() {
     if (!node.current) return
     setBusy(true)
     try {
-      const r = await recordWebp(node.current, setT, 300, 33, card.bg, (d, total) => setToast('WebP ' + d + '/' + total), 30, 0.75)
+      const fps = 30
+      const frames = Math.round((revealMs(card.reveal) / 1000) * fps)
+      const r = await recordWebp(node.current, setT, frames, Math.round(1000 / fps), card.bg, (d, total) => setToast('WebP ' + d + '/' + total), fps, 0.75)
       downloadBlob(r.blob, base + '.webp')
       setToast('WebP saved, ' + r.frames + ' frames, ' + mb(r.blob.size) + ', ' + r.w + ' x ' + r.h)
     } catch (err) { setToast('WebP failed: ' + (err instanceof Error ? err.message : String(err))) }

@@ -701,3 +701,14 @@ body{overflow-y:auto;overflow-x:hidden}
   .pop__item span{font-size:12px;margin-top:3px}
   .pop__head{padding:2px 12px 6px}
 }
+
+/* phones: the editor sheet is a single full width column. An earlier two column
+   tablet rule was winning on width, leaving the form in a half width stripe. */
+@media (max-width:700px){
+  .rail{display:flex;flex-direction:column;grid-template-columns:none;align-items:stretch;
+    gap:0;padding:0 0 24px;width:auto;left:0;right:0}
+  .rail__head,.panel{grid-column:1/-1;width:auto}
+  .panel__body{padding:2px 16px 18px;width:auto}
+  .field input,.field textarea,.field select,.row2{width:100%;max-width:none}
+  .row2{grid-template-columns:1fr}
+}

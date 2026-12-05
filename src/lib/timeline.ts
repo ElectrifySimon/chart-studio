@@ -1,5 +1,18 @@
 
-export const DURATION = 5600
+/**
+ * Reveal length in seconds. A dense series needs a longer walk: at a flat 5.6 s a
+ * ninety six point price line moves about four points a frame and the readout is
+ * unreadable. Roughly 0.15 s a point, held between 6 and 22 s.
+ */
+export function revealFor(points: number) {
+  const n = Number.isFinite(points) && points > 0 ? points : 24
+  return Math.round(Math.min(22, Math.max(6, 4.2 + n * 0.15)))
+}
+
+/** Milliseconds, from the card's own reveal setting. */
+export function revealMs(seconds: number) {
+  return Math.round(Math.min(30, Math.max(3, seconds || 8)) * 1000)
+}
 
 export function clamp01(v: number) {
   return v < 0 ? 0 : v > 1 ? 1 : v

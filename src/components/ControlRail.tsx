@@ -90,6 +90,10 @@ export function ControlRail(props: {
           <input type="range" min={0.7} max={4} step={0.02} value={card.axisScale}
             onChange={(e) => set({ axisScale: Number(e.target.value) })} />
         </Field>
+        <Field label={'Reveal ' + Math.round(card.reveal || 8) + ' s'}>
+          <input type="range" min={4} max={30} step={1} value={card.reveal || 8}
+            onChange={(e) => set({ reveal: Number(e.target.value) })} />
+        </Field>
       </Panel>
 
       <Panel title="Signature">

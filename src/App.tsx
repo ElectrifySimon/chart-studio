@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ControlRail } from './components/ControlRail'
 import type { ExportKind } from './components/Topbar'
 import { Stage } from './components/Stage'
-import { Topbar } from './components/Topbar'
+import { Topbar, type LibraryEntry } from './components/Topbar'
 import { FigureCard } from './modes/FigureCard'
 import { cardBlob, copyPng, downloadBlob } from './lib/export'
 import { blobToJpeg, jpegsToPdf, type Jpeg } from './lib/pdf'
@@ -27,11 +27,20 @@ export default function App() {
   const [busy, setBusy] = useState(false)
   const [toast, setToast] = useState('')
   const [panel, setPanel] = useState(false)
+  const [library, setLibrary] = useState<LibraryEntry[]>([])
   const node = useRef<HTMLDivElement>(null)
   const raf = useRef(0)
   const dims = DIMS[card.format]
 
   useEffect(() => { save(doc, card) }, [doc, card])
+
+  // the studio lists whatever figures ship beside it
+  useEffect(() => {
+    fetch('figures/index.json', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : []))
+      .then((list: LibraryEntry[]) => setLibrary(Array.isArray(list) ? list : []))
+      .catch(() => setLibrary([]))
+  }, [])
 
   const replay = useCallback(() => {
     cancelAnimationFrame(raf.current)
@@ -46,21 +55,32 @@ export default function App() {
     raf.current = requestAnimationFrame(loop)
   }, [])
 
-  useEffect(() => {
-    if (!linked) return
-    let dead = false
-    fetch(linked, { cache: 'no-store' })
-      .then((r) => (r.ok ? r.text() : Promise.reject(new Error('figure link returned ' + r.status))))
-      .then(readFigure)
-      .then((next) => {
-        if (dead) return
-        setDoc(next)
-        setCard(cardFrom(next))
-        setToast('Opened ' + next.sealed.id + ', ' + next.sealed.series.length + ' points sealed')
-      })
-      .catch((e: unknown) => setToast('Figure link failed: ' + (e instanceof Error ? e.message : String(e))))
-    return () => { dead = true }
-  }, [linked])
+  const openPath = useCallback(async (path: string) => {
+    setBusy(true)
+    try {
+      const r = await fetch(path, { cache: 'no-store' })
+      if (!r.ok) throw new Error('nothing at ' + path)
+      const next = await readFigure(await r.text())
+      setDoc(next)
+      setCard(cardFrom(next))
+      setToast('Opened ' + next.sealed.id + ', ' + next.sealed.series.length + ' points sealed')
+    } catch (e) {
+      setToast('Refused: ' + (e instanceof Error ? e.message : String(e)))
+    } finally {
+      setBusy(false)
+    }
+  }, [])
+
+  useEffect(() => { if (linked) void openPath(linked) }, [linked, openPath])
+
+  function saveCard() {
+    const out: FigureDoc = { ...doc, card }
+    downloadBlob(
+      new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' }),
+      doc.sealed.id + '.json',
+    )
+    setToast('Saved ' + doc.sealed.id + '.json with this card design')
+  }
 
   useEffect(() => { replay() }, [card.format, doc.sealed.id, replay])
   useEffect(() => () => cancelAnimationFrame(raf.current), [])
@@ -176,7 +196,11 @@ export default function App() {
       <Topbar
         docName={doc.sealed.id}
         busy={busy}
-        onOpen={open}
+        library={library}
+        current={doc.sealed.id}
+        onOpenFile={open}
+        onOpenFigure={(f) => void openPath(f)}
+        onSave={saveCard}
         onReplay={replay}
         onExport={onExport}
       />

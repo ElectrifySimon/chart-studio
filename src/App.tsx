@@ -8,7 +8,7 @@ import { cardBlob, copyPng, downloadBlob } from './lib/export'
 import { blobToJpeg, jpegsToPdf, type Jpeg } from './lib/pdf'
 import { recordGif } from './lib/gif'
 import { recordWebp } from './lib/anim'
-import { cardFrom, loadFigure } from './lib/figure'
+import { cardFrom, loadFigure, readFigure } from './lib/figure'
 import { slug } from './lib/format'
 import { SEED } from './lib/seed'
 import { loadSaved, save } from './lib/store'
@@ -18,7 +18,9 @@ import { DIMS, type Card, type FigureDoc } from './lib/types'
 const mb = (n: number) => (n / 1048576).toFixed(1) + ' MB'
 
 export default function App() {
-  const saved = useMemo(loadSaved, [])
+  // a link can carry a figure, which beats whatever this browser last saved
+  const linked = useMemo(() => new URLSearchParams(location.search).get('fig'), [])
+  const saved = useMemo(() => (linked ? null : loadSaved()), [linked])
   const [doc, setDoc] = useState<FigureDoc>(saved?.doc ?? SEED)
   const [card, setCard] = useState<Card>(saved?.card ?? cardFrom(SEED))
   const [t, setT] = useState(1)
@@ -43,6 +45,22 @@ export default function App() {
     setT(0)
     raf.current = requestAnimationFrame(loop)
   }, [])
+
+  useEffect(() => {
+    if (!linked) return
+    let dead = false
+    fetch(linked, { cache: 'no-store' })
+      .then((r) => (r.ok ? r.text() : Promise.reject(new Error('figure link returned ' + r.status))))
+      .then(readFigure)
+      .then((next) => {
+        if (dead) return
+        setDoc(next)
+        setCard(cardFrom(next))
+        setToast('Opened ' + next.sealed.id + ', ' + next.sealed.series.length + ' points sealed')
+      })
+      .catch((e: unknown) => setToast('Figure link failed: ' + (e instanceof Error ? e.message : String(e))))
+    return () => { dead = true }
+  }, [linked])
 
   useEffect(() => { replay() }, [card.format, doc.sealed.id, replay])
   useEffect(() => () => cancelAnimationFrame(raf.current), [])

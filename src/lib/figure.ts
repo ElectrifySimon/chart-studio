@@ -30,11 +30,11 @@ function validate(doc: FigureDoc) {
   if (!s.id) throw new Error('sealed.id is missing')
 }
 
-/** Reads a figure file and refuses it if the series under the card has moved. */
-export async function loadFigure(file: File): Promise<FigureDoc> {
+/** Reads figure JSON text and refuses it if the series under the card has moved. */
+export async function readFigure(text: string): Promise<FigureDoc> {
   let doc: FigureDoc
   try {
-    doc = JSON.parse(await file.text()) as FigureDoc
+    doc = JSON.parse(text) as FigureDoc
   } catch {
     throw new Error('Not valid JSON')
   }
@@ -48,6 +48,11 @@ export async function loadFigure(file: File): Promise<FigureDoc> {
   }
   doc.sealed.hash = now
   return doc
+}
+
+/** Reads a figure file and refuses it if the series under the card has moved. */
+export async function loadFigure(file: File): Promise<FigureDoc> {
+  return readFigure(await file.text())
 }
 
 export function cardFrom(doc: FigureDoc): Card {

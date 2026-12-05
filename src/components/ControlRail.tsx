@@ -104,7 +104,7 @@ export function ControlRail(props: {
         </Field>
       </Panel>
 
-      <Panel title="Colour">
+      <Panel title="Palette">
         <Field label="Palette">
           <select
             value={card.palette}

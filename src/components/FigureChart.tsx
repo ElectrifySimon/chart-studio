@@ -80,20 +80,21 @@ export function FigureChart({ sealed, card, u, t, onHead, headLabel }: Props) {
           type: chartType === 'bar' ? 'category' : 'value',
           data: chartType === 'bar' ? series.map((p) => String(p[0])) : undefined,
           min: chartType === 'bar' ? undefined : x.min,
-          // stop the axis at the last data point so the area touches the same right edge as the text
-          max: chartType === 'bar' ? undefined : Math.min(x.max, series[series.length - 1][0]),
+          // a hair past the authored max so the final label has room to sit inside the plot
+          max: chartType === 'bar' ? undefined : x.max + x.step * 0.08,
           // at big tick sizes a decade would collide with the end label, so thin the ticks out
-          interval: chartType === 'bar' ? undefined : tick >= 34 ? Math.max(x.step, 20) : x.step,
+          interval: chartType === 'bar' ? undefined : tick >= 38 ? x.step * 2 : x.step,
           axisLine: { lineStyle: { color: rgba(card.ink, 0.18) } },
           axisTick: { show: false },
           splitLine: { show: false },
           axisLabel: {
             ...axisText,
-            // the label at the very end would push the plot left of the text column,
-            // so the axis ends flush and the last decade carries the reading
-            showMaxLabel: chartType === 'bar',
+            // the last value is always labelled: it is the reading the card is arguing about
+            showMaxLabel: true,
             margin: Math.round(tick * 0.62),
-            formatter: (v: number | string) => (chartType === 'bar' ? String(v) : String(Math.round(Number(v)))),
+            // the padded end of the axis is still the authored last value
+            formatter: (v: number | string) =>
+              chartType === 'bar' ? String(v) : String(Math.round(Math.min(Number(v), x.max))),
           },
         },
         yAxis: {

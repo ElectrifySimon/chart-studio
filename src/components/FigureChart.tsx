@@ -69,7 +69,8 @@ export function FigureChart({ sealed, card, u, t, onHead, headLabel }: Props) {
           type: chartType === 'bar' ? 'category' : 'value',
           data: chartType === 'bar' ? series.map((p) => String(p[0])) : undefined,
           min: chartType === 'bar' ? undefined : x.min,
-          max: chartType === 'bar' ? undefined : x.max,
+          // stop the axis at the last data point so the area touches the same right edge as the text
+          max: chartType === 'bar' ? undefined : Math.min(x.max, series[series.length - 1][0]),
           // at big tick sizes a decade would collide with the end label, so thin the ticks out
           interval: chartType === 'bar' ? undefined : tick >= 34 ? Math.max(x.step, 20) : x.step,
           axisLine: { lineStyle: { color: rgba(card.ink, 0.18) } },
@@ -77,6 +78,9 @@ export function FigureChart({ sealed, card, u, t, onHead, headLabel }: Props) {
           splitLine: { show: false },
           axisLabel: {
             ...axisText,
+            // the label at the very end would push the plot left of the text column,
+            // so the axis ends flush and the last decade carries the reading
+            showMaxLabel: chartType === 'bar',
             formatter: (v: number | string) => (chartType === 'bar' ? String(v) : String(Math.round(Number(v)))),
           },
         },

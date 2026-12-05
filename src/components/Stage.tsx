@@ -4,26 +4,40 @@ type Props = { w: number; h: number; children: ReactNode }
 
 export function Stage({ w, h, children }: Props) {
   const box = useRef<HTMLDivElement>(null)
-  const [scale, setScale] = useState(0.5)
+  const [scale, setScale] = useState(0.4)
 
   useEffect(() => {
     const el = box.current
     if (!el) return
-    // fit on both axes so a tall 4:5 card is not cut by a short window;
-    // the export still runs at the card's own pixel size
+    // The whole card must be visible at every size, so fit both axes.
+    // The height is taken from what the viewport actually shows, not from the CSS height:
+    // a stale stylesheet or a mobile browser bar must not be able to crop the card.
     const fit = () => {
-      // measure the real box: the stage padding changes with the breakpoint
       const cs = getComputedStyle(el)
       const padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight)
       const padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)
-      // The whole card must be visible at every size, so always fit both axes.
-      const s = Math.min(1, (el.clientWidth - padX) / w, (el.clientHeight - padY) / h)
+      const rect = el.getBoundingClientRect()
+      const top = Math.max(rect.top, 0)
+      const bottom = Math.min(rect.bottom, window.innerHeight)
+      const availW = Math.max(120, rect.width - padX)
+      const availH = Math.max(120, bottom - top - padY)
+      const s = Math.min(1, availW / w, availH / h)
       setScale(s > 0 ? s : 0.1)
     }
     fit()
     const ro = new ResizeObserver(fit)
     ro.observe(el)
-    return () => ro.disconnect()
+    window.addEventListener('resize', fit)
+    window.addEventListener('orientationchange', fit)
+    window.visualViewport?.addEventListener('resize', fit)
+    const t = window.setTimeout(fit, 250)
+    return () => {
+      ro.disconnect()
+      window.removeEventListener('resize', fit)
+      window.removeEventListener('orientationchange', fit)
+      window.visualViewport?.removeEventListener('resize', fit)
+      clearTimeout(t)
+    }
   }, [w, h])
 
   return (

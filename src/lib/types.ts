@@ -95,6 +95,7 @@ export type Card = {
   headlineScale: number
   readoutScale: number
   axisScale: number
+  unitScale: number
 }
 
 export type FigureDoc = { schema: 1; sealed: Sealed; card: Partial<Card> }
@@ -122,4 +123,5 @@ export const CARD_DEFAULTS: Card = {
   headlineScale: 1,
   readoutScale: 1.8,
   axisScale: 1.8,
+  unitScale: 1,
 }

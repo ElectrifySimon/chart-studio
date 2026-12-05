@@ -83,7 +83,7 @@ async function framePixels(node: HTMLElement, setT: (t: number) => void, t: numb
   const ctx = cv.getContext('2d', { willReadFrequently: true })
   if (!ctx) throw new Error('canvas unavailable')
   ctx.drawImage(bmp, 0, 0, cv.width, cv.height)
-  const { data } = ctx.getImageData(0, 0, bmp.width, bmp.height)
+  const { data } = ctx.getImageData(0, 0, cv.width, cv.height)
   bmp.close()
   return { data, w: cv.width, h: cv.height }
 }

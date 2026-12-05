@@ -84,6 +84,10 @@ export function ControlRail(props: {
           <input type="range" min={0.8} max={2.4} step={0.02} value={card.readoutScale}
             onChange={(e) => set({ readoutScale: Number(e.target.value) })} />
         </Field>
+        <Field label={'Unit line ' + card.unitScale.toFixed(2) + 'x'}>
+          <input type="range" min={0.7} max={2} step={0.02} value={card.unitScale}
+            onChange={(e) => set({ unitScale: Number(e.target.value) })} />
+        </Field>
         <Field label={'Axis numbers ' + card.axisScale.toFixed(2) + 'x'}>
           <input type="range" min={0.7} max={2.2} step={0.02} value={card.axisScale}
             onChange={(e) => set({ axisScale: Number(e.target.value) })} />

@@ -577,8 +577,8 @@ body{overflow-y:auto;overflow-x:hidden}
   html,body,#root{height:auto;overflow:visible}
   .app{height:auto}
   .main{display:block;flex:none;overflow:visible}
-  .stage-wrap{height:min(70vh,600px);border-bottom:1px solid var(--line)}
-  .stage{padding:14px}
+  .stage-wrap{height:auto;border-bottom:1px solid var(--line)}
+  .stage{height:auto;padding:12px}
   .rail{border-left:0;display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:0 28px;padding:0 16px 48px;overflow:visible}
   .rail__head{grid-column:1/-1;position:static;padding:16px 2px 12px}
   .panel{grid-column:auto}
@@ -621,9 +621,11 @@ body{overflow-y:auto;overflow-x:hidden}
 .fig-unit{margin:0;color:var(--fig-muted);line-height:1.35}
 .fig-plot{flex:1;min-height:0;position:relative}
 .fig-foot{display:flex;align-items:baseline;gap:16px;margin-top:12px}
-.fig-source{flex:1;min-width:0;color:var(--fig-muted)}
+.fig-source{flex:0 1 auto;min-width:0;color:var(--fig-muted);line-height:1.25}
 .fig-by{color:var(--fig-muted)}
-.fig-brand{display:inline-flex;align-items:center;white-space:nowrap;color:var(--fig-ink);font-weight:650;letter-spacing:-.005em}
+.fig-brand{display:inline-flex;align-items:center;align-self:flex-end;white-space:nowrap;line-height:1;color:var(--fig-ink);font-weight:650;letter-spacing:-.005em}
+.fig-brand.at-footer-right{margin-left:auto}
+.fig-brand.at-footer-left{margin-left:16px}
 .fig-brand span:last-child{opacity:.92}
 .fig-pill{position:absolute;background:var(--fig-bg);border:1px solid;border-radius:6px;padding:3px 8px;
   font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap;box-shadow:0 8px 20px -12px rgba(15,23,42,.45)}

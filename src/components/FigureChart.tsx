@@ -33,6 +33,7 @@ export function FigureChart({ sealed, card, u, t, onHead, headLabel }: Props) {
     if (!host.current) return
     echarts.getInstanceByDom(host.current)?.dispose()
     chart.current = echarts.init(host.current, undefined, { renderer: 'canvas', devicePixelRatio: 2 })
+    ;(host.current as unknown as { __chart?: unknown }).__chart = chart.current
     const ro = new ResizeObserver(() => chart.current?.resize())
     ro.observe(host.current)
     setReady((n) => n + 1)
@@ -55,7 +56,7 @@ export function FigureChart({ sealed, card, u, t, onHead, headLabel }: Props) {
     const isArea = chartType === 'area'
 
     // tick type is authored at 13 px on a 1080 wide card and scales with the card
-    const tick = Math.max(10, Math.round(13 * u * card.axisScale))
+    const tick = Math.max(10, Math.round(13 * u * (card.axisScale || 1)))
     const axisText = { color: rgba(card.ink, 0.72), fontSize: tick, fontFamily: 'inherit' }
 
     c.setOption(
@@ -63,7 +64,7 @@ export function FigureChart({ sealed, card, u, t, onHead, headLabel }: Props) {
         animation: false,
         backgroundColor: 'transparent',
         textStyle: { fontFamily: 'inherit' },
-        grid: { left: 6, right: 14, top: 18, bottom: Math.round(tick * 1.5), containLabel: true },
+        grid: { left: 0, right: 0, top: Math.round(tick * 0.9), bottom: Math.round(tick * 1.5), containLabel: true },
         xAxis: {
           type: chartType === 'bar' ? 'category' : 'value',
           data: chartType === 'bar' ? series.map((p) => String(p[0])) : undefined,

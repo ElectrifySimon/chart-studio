@@ -30,9 +30,13 @@ export function FigureCard({ sealed, card, w, h, t, live }: Props) {
   // type is authored at 1080; a landscape card scales by height so the plot keeps its room
   const u = Math.min(w / 1080, h / 1000)
   const pad = Math.round(64 * u)
-  const headSize = Math.round(44 * u * card.headlineScale)
+  // a card saved before a field existed must not produce NaN sizes
+  const headlineScale = card.headlineScale || 1
+  const readoutScale = card.readoutScale || 1
+  const unitScale = card.unitScale || 1
+  const headSize = Math.round(44 * u * headlineScale)
   const brand = card.brandName && card.brandPlace !== 'none' ? (
-    <span className="fig-brand" style={{ fontSize: Math.round(13 * u), gap: Math.round(6 * u) }}>
+    <span className={'fig-brand at-' + card.brandPlace} style={{ fontSize: Math.round(13 * u), gap: Math.round(6 * u) }}>
       {card.brandMark ? <Mark size={Math.round(12 * u)} color={card.accent} /> : null}
       <span>{card.brandName}</span>
     </span>
@@ -57,7 +61,7 @@ export function FigureCard({ sealed, card, w, h, t, live }: Props) {
         {card.headline}
       </h1>
       {card.unit ? (
-        <p className="fig-unit" style={{ fontSize: Math.round(18 * u), ...text(0.14, 0.32) }}>{card.unit}</p>
+        <p className="fig-unit" style={{ fontSize: Math.round(18 * u * unitScale), ...text(0.14, 0.32) }}>{card.unit}</p>
       ) : null}
 
       <div className="fig-plot" style={{ marginTop: Math.round(18 * u) }}>
@@ -69,8 +73,8 @@ export function FigureCard({ sealed, card, w, h, t, live }: Props) {
               left: head.x,
               top: head.y,
               transform: `translate(${head.x > w * 0.62 ? 'calc(-100% - 12px)' : '12px'}, -50%)`,
-              fontSize: Math.round(14 * u * card.readoutScale),
-              padding: Math.round(4 * u * card.readoutScale) + 'px ' + Math.round(10 * u * card.readoutScale) + 'px',
+              fontSize: Math.round(14 * u * readoutScale),
+              padding: Math.round(4 * u * readoutScale) + 'px ' + Math.round(10 * u * readoutScale) + 'px',
               borderColor: rgba(card.ink, 0.14),
               color: card.ink,
             }}
@@ -81,12 +85,11 @@ export function FigureCard({ sealed, card, w, h, t, live }: Props) {
       </div>
 
       <div className="fig-foot" style={text(0.5, 0.62)}>
-        {card.brandPlace === 'footer-left' ? brand : null}
         <span className="fig-source" style={{ fontSize: Math.round(13 * u) }}>
           {card.source}
           {card.where ? ' \u00b7 ' + card.where : ''}
         </span>
-        {card.brandPlace === 'footer-right' ? brand : null}
+        {card.brandPlace === 'footer-left' || card.brandPlace === 'footer-right' ? brand : null}
       </div>
 
       {live ? <div className="fig-frame" /> : null}

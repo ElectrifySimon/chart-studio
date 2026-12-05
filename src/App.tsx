@@ -133,7 +133,7 @@ export default function App() {
     if (!node.current) return
     setBusy(true)
     try {
-      const r = await recordGif(node.current, setT, 150, 70, card.bg, (d, total) => setToast('GIF ' + d + '/' + total), 2200, 0.9)
+      const r = await recordGif(node.current, setT, 240, 42, card.bg, (d, total) => setToast('GIF ' + d + '/' + total), 2200, 0.8)
       downloadBlob(r.blob, base + '.gif')
       setToast('GIF saved, ' + r.frames + ' frames, ' + mb(r.blob.size) + ', ' + r.w + ' x ' + r.h)
     } catch (err) { setToast('GIF failed: ' + (err instanceof Error ? err.message : String(err))) }
@@ -144,7 +144,7 @@ export default function App() {
     if (!node.current) return
     setBusy(true)
     try {
-      const r = await recordWebp(node.current, setT, 150, 70, card.bg, (d, total) => setToast('WebP ' + d + '/' + total), 16, 0.75)
+      const r = await recordWebp(node.current, setT, 300, 33, card.bg, (d, total) => setToast('WebP ' + d + '/' + total), 30, 0.75)
       downloadBlob(r.blob, base + '.webp')
       setToast('WebP saved, ' + r.frames + ' frames, ' + mb(r.blob.size) + ', ' + r.w + ' x ' + r.h)
     } catch (err) { setToast('WebP failed: ' + (err instanceof Error ? err.message : String(err))) }

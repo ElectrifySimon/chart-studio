@@ -137,7 +137,9 @@ export function FigureChart({ sealed, card, u, t, onHead, headLabel }: Props) {
           },
         ],
       },
-      true,
+      // a full rebuild on every animation frame is what makes the reveal stutter:
+      // merge the data, replace the option only when the style itself moved
+      replace,
     )
 
     const px = chartType === 'bar'

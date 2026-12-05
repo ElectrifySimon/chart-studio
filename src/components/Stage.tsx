@@ -12,8 +12,12 @@ export function Stage({ w, h, children }: Props) {
     // fit on both axes so a tall 4:5 card is not cut by a short window;
     // the export still runs at the card's own pixel size
     const fit = () => {
-      const s = Math.min(1, (el.clientWidth - 64) / w, (el.clientHeight - 48) / h)
-      setScale(s)
+      // measure the real box: the stage padding changes with the breakpoint
+      const cs = getComputedStyle(el)
+      const padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight)
+      const padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)
+      const s = Math.min(1, (el.clientWidth - padX) / w, (el.clientHeight - padY) / h)
+      setScale(s > 0 ? s : 0.1)
     }
     fit()
     const ro = new ResizeObserver(fit)

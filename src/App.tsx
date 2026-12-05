@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ControlRail } from './components/ControlRail'
+import type { ExportKind } from './components/Topbar'
 import { Stage } from './components/Stage'
 import { Topbar } from './components/Topbar'
 import { FigureCard } from './modes/FigureCard'
@@ -21,6 +22,7 @@ export default function App() {
   const [t, setT] = useState(1)
   const [busy, setBusy] = useState(false)
   const [toast, setToast] = useState('')
+  const [panel, setPanel] = useState(false)
   const node = useRef<HTMLDivElement>(null)
   const raf = useRef(0)
   const dims = DIMS[card.format]
@@ -141,6 +143,14 @@ export default function App() {
     finally { setBusy(false) }
   }
 
+  const onExport = (kind: ExportKind) => {
+    if (kind === 'png') return void onPng()
+    if (kind === 'copy') return void onCopy()
+    if (kind === 'gif') return void onGif()
+    if (kind === 'webp') return void onWebp()
+    return void onPdf()
+  }
+
   return (
     <div className="app">
       <Topbar
@@ -148,20 +158,25 @@ export default function App() {
         busy={busy}
         onOpen={open}
         onReplay={replay}
-        onPng={onPng}
-        onCopy={onCopy}
-        onGif={onGif}
-        onWebp={onWebp}
-        onPdf={onPdf}
+        onExport={onExport}
       />
-      <main className="main">
-        <Stage w={dims.w} h={dims.h}>
-          <div ref={node} className="export-node">
-            <FigureCard sealed={doc.sealed} card={card} w={dims.w} h={dims.h} t={t} live />
-          </div>
-        </Stage>
-        <ControlRail card={card} sealed={doc.sealed} set={set} />
+      <main className={'main' + (panel ? ' panel-open' : '')}>
+        <section className="stage-wrap">
+          <Stage w={dims.w} h={dims.h}>
+            <div ref={node} className="export-node">
+              <FigureCard sealed={doc.sealed} card={card} w={dims.w} h={dims.h} t={t} live />
+            </div>
+          </Stage>
+        </section>
+        <ControlRail card={card} sealed={doc.sealed} set={set} onClose={() => setPanel(false)} />
       </main>
+
+      <div className="mobilebar">
+        <button className="btn" onClick={() => setPanel(true)}>Edit card</button>
+        <button className="btn" onClick={replay} disabled={busy}>Replay</button>
+        <button className="btn primary" onClick={() => onExport('png')} disabled={busy}>PNG</button>
+      </div>
+      {panel ? <div className="scrim" onClick={() => setPanel(false)} /> : null}
       {toast ? <div className="toast">{toast}</div> : null}
     </div>
   )

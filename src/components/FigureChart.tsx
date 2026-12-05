@@ -27,6 +27,9 @@ type Props = {
 export function FigureChart({ sealed, card, u, t, onHead, headLabel }: Props) {
   const host = useRef<HTMLDivElement>(null)
   const chart = useRef<echarts.ECharts | null>(null)
+  // ECharts merges an option without rebuilding the axis label elements, so a font
+  // size change is stored but never drawn. A style change must replace the option.
+  const styleKey = useRef('')
   const [ready, setReady] = useState(0)
 
   useEffect(() => {
@@ -57,13 +60,20 @@ export function FigureChart({ sealed, card, u, t, onHead, headLabel }: Props) {
 
     // tick type is authored at 13 px on a 1080 wide card and scales with the card
     const tick = Math.max(10, Math.round(13 * u * (card.axisScale || 1)))
-    const axisText = { color: rgba(card.ink, 0.82), fontSize: tick, fontWeight: 500, fontFamily: 'inherit' }
+    // canvas needs a real family: the CSS keyword "inherit" is not a font it can build,
+    // and the labels then fall back to a fixed size however the slider moves
+    const family = getComputedStyle(host.current as HTMLElement).fontFamily || 'sans-serif'
+    const axisText = { color: rgba(card.ink, 0.82), fontSize: tick, fontWeight: 500, fontFamily: family }
+
+    const key = [tick, card.accent, card.ink, card.showGrid, chartType, isArea].join('|')
+    const replace = styleKey.current !== key
+    styleKey.current = key
 
     c.setOption(
       {
         animation: false,
         backgroundColor: 'transparent',
-        textStyle: { fontFamily: 'inherit' },
+        textStyle: { fontFamily: family },
         grid: { left: 0, right: 0, top: Math.round(tick * 0.9), bottom: Math.round(tick * 1.35), containLabel: true },
         xAxis: {
           type: chartType === 'bar' ? 'category' : 'value',

@@ -693,9 +693,9 @@ body{overflow-y:auto;overflow-x:hidden}
 /* phones: a popover anchored to its trigger runs off the screen, so both menus
    become a sheet pinned to the viewport, with touch-sized rows */
 @media (max-width: 640px){
-  .pop__menu,.pop__menu--wide{position:fixed;left:10px;right:10px;bottom:10px;top:auto;
-    width:auto;min-width:0;max-height:56vh;overflow-y:auto;border-radius:14px;
-    padding:10px;box-shadow:0 18px 48px rgba(0,0,0,.5)}
+  .pop__menu,.pop__menu--wide{position:fixed;left:10px;right:10px;bottom:calc(74px + env(safe-area-inset-bottom));top:auto;
+    width:auto;min-width:0;max-height:52vh;overflow-y:auto;border-radius:14px;z-index:70;
+    padding:10px;box-shadow:0 18px 48px rgba(0,0,0,.55)}
   .pop__item{min-height:52px;padding:12px 12px}
   .pop__item b{font-size:14px}
   .pop__item span{font-size:12px;margin-top:3px}

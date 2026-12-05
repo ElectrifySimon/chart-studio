@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { contrast } from '../lib/theme'
-import { ACCENTS, EFFECTS, FONTS, FORMATS, GROUNDS, type Card, type Format, type Sealed } from '../lib/types'
+import { ACCENTS, BACKGROUNDS, FONTS, FORMATS, type BackgroundId, type Card, type Format, type Sealed } from '../lib/types'
 
 const words = (s: string) => (s.trim() ? s.trim().split(/\s+/).length : 0)
 
@@ -69,21 +69,22 @@ export function ControlRail(props: {
             ))}
           </div>
         </Field>
-        <Field label="Ground">
-          <input type="color" value={card.bg} onChange={(e) => set({ bg: e.target.value })} />
-          <div className="swatches">
-            {GROUNDS.map((g) => (
-              <button key={g} className="swatch" style={{ background: g }} onClick={() => set({ bg: g })} aria-label={g} />
-            ))}
-          </div>
-        </Field>
-        <Field label="Ink">
-          <input type="color" value={card.ink} onChange={(e) => set({ ink: e.target.value })} />
-        </Field>
-        <Field label="Ground texture">
-          <select value={card.effect} onChange={(e) => set({ effect: e.target.value as Card['effect'] })}>
-            {EFFECTS.map((f) => <option key={f.id} value={f.id}>{f.label}</option>)}
+        <Field label="Background">
+          <select
+            value={card.background}
+            onChange={(e) => {
+              const b = BACKGROUNDS.find((x) => x.id === (e.target.value as BackgroundId))!
+              set({ background: b.id, bg: b.bg, ink: b.ink, effect: b.effect })
+            }}
+          >
+            {BACKGROUNDS.map((b) => <option key={b.id} value={b.id}>{b.label}</option>)}
           </select>
+        </Field>
+        <Field label="Custom ground / ink">
+          <div className="swatches">
+            <input type="color" value={card.bg} onChange={(e) => set({ bg: e.target.value })} />
+            <input type="color" value={card.ink} onChange={(e) => set({ ink: e.target.value })} />
+          </div>
         </Field>
         <label className="row">
           <input type="checkbox" checked={card.showGrid} onChange={(e) => set({ showGrid: e.target.checked })} />

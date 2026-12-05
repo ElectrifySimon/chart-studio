@@ -1,61 +1,53 @@
-# Chart studio
+<p align="center">
+  <img src="assets/logo.png" alt="" width="72" height="72">
+</p>
 
-A sealed chart, an editable card. Open a `<slug>.figure.json` produced by the chart kit,
-adapt everything around the plot, export at exact size. The numbers cannot be edited here.
+<h1 align="center">Chart studio</h1>
 
-Built on the card-studio engine: same Stage, same timeline, same capture, GIF, WebP and PDF
-paths, one mode instead of two families.
+<p align="center">A sealed chart, an editable card. The numbers arrive locked, everything around them is yours.</p>
+
+<p align="center">
+  <a href="https://electrifysimon.github.io/chart-studio/"><img alt="live" src="https://img.shields.io/badge/live-open-FFB020?style=flat-square&labelColor=0E1116"></a>
+  <img alt="licence" src="https://img.shields.io/badge/licence-MIT-9AA3AD?style=flat-square&labelColor=0E1116">
+  <img alt="stack" src="https://img.shields.io/badge/React%2019%20%2B%20Vite-9AA3AD?style=flat-square&labelColor=0E1116">
+  <img alt="last commit" src="https://img.shields.io/github/last-commit/ElectrifySimon/chart-studio?style=flat-square&color=9AA3AD&labelColor=0E1116">
+</p>
+
+<p align="center">
+  <img src="assets/screenshot.png" alt="Screenshot of Chart studio" width="900">
+</p>
 
 ## What it does
 
-- **Sealed data.** `figure.json` carries the series, axes, number format and a SHA-256 of the
-  numbers. The studio hashes the series on load and refuses the file if it moved.
-- **Editable card.** Kicker, headline, unit line, source, date, byline, accent, ink, ground,
-  ground texture, font, headline size, head readout, gridlines, format.
-- **Formats.** 4:5, 1:1, 16:9 and 1.91:1, all authored at 1080 wide except 16:9 at 1920.
-- **Exports.** PNG at 2x, copy to clipboard, GIF and WebP of the reveal, PDF.
-- **Checks.** Live warnings for a headline over 20 words, a source with no year, a unit line
-  with no unit, and contrast under 4.5:1.
+- Open a `figure.json` and the chart appears on a card, drawn once from left to right.
+- Rewrite the card around it: kicker, headline, unit line, source, date, byline, accent, background, typeface, headline size, gridlines, head readout.
+- The series cannot be edited. Each file carries a SHA-256 of its numbers and the studio refuses one whose numbers have moved.
+- Two sizes only, 4:5 at 1080 by 1350 and 1:1 at 1080 square, because these cards are made for a feed, not for a slide.
+- Export PNG at 2x, copy to clipboard, GIF or WebP of the reveal, or a PDF.
+- Live checks while you type: headline over 20 words, source with no year in brackets, unit line with no unit, ink or accent under 4.5:1.
 
-## The contract
+## Run it
 
-chart-kit writes, chart-studio reads.
-
-```
-{
-  "schema": 1,
-  "sealed": { "id", "chartType", "series", "x", "y", "value", "hash" },
-  "card":   { "headline", "unit", "source", "accent", ... }
-}
-```
-
-The hash is SHA-256 over `"1955.00,3.22;1955.10,3.22;..."`, two decimals per coordinate, so
-Python and JavaScript produce the same string. The same JSON is inlined into the single-file
-HTML the kit ships, so the file and the studio render the same card.
-
-## Local
-
-```
+```bash
 npm install
 npm run dev -- --port 5180    # http://127.0.0.1:5180/chart-studio/
-npm run build                 # tsc --noEmit && vite build
+npm run build                 # one self-contained dist/index.html
 ```
 
-Drop a `.figure.json` anywhere on the window, or use Open figure.json.
+## How it works
 
-## Layout
+React 19 and Vite, no backend, no network calls. A figure file carries two blocks: `sealed` (series, axes, number format, hash) and `card` (everything you can change). The studio reads the first and writes only the second, so a card can be re-edited months later without the numbers moving under it. The build inlines the script, the styles and the fonts into one HTML, which opens from disk as well as from Pages.
 
-```
-src/
-  App.tsx                 state, exports, drag and drop
-  modes/FigureCard.tsx    the card at 1080 wide, everything scaled from w
-  components/FigureChart  echarts, series sliced to the reveal, head pill position
-  components/ControlRail  the five panels
-  lib/figure.ts           fingerprint, sha256, load, refuse
-  lib/theme.ts            contrast and CSS variables
-  lib/seed.ts             the German plant figure, so the studio opens with something real
-```
+The engine is the one behind [card-studio](https://github.com/ElectrifySimon/card-studio): same stage, timeline, capture, GIF, WebP and PDF code, with one mode instead of two families.
+
+## Limits
+
+- Series, chart type, axes and number format are read only. A wrong chart is rebuilt at the source, not patched here.
+- Nothing is uploaded. Cards live in the browser's local storage until you export them.
+- The published page is not gated; the figure files are yours to share.
 
 ## Licence
 
-MIT.
+MIT. See `LICENSE`.
+
+Made by Simon Benmarraze in his own time, with Hermes, an AI assistant.

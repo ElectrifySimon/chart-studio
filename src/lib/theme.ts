@@ -36,12 +36,14 @@ export function fontStack(id: Card['font']): string {
 }
 
 export function cardVars(c: Card): CSSProperties {
+  // secondary text needs more weight on a dark ground to stay readable
+  const dark = luminance(c.bg) < 0.35
   return {
     ['--fig-accent' as string]: c.accent,
     ['--fig-ink' as string]: c.ink,
     ['--fig-bg' as string]: c.bg,
-    ['--fig-muted' as string]: rgba(c.ink, 0.55),
-    ['--fig-line' as string]: rgba(c.ink, 0.12),
+    ['--fig-muted' as string]: rgba(c.ink, dark ? 0.72 : 0.55),
+    ['--fig-line' as string]: rgba(c.ink, dark ? 0.16 : 0.12),
     ['--fig-font' as string]: fontStack(c.font),
   }
 }

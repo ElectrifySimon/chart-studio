@@ -1,5 +1,6 @@
 export type ChartType = 'line' | 'area' | 'bar'
-export type Format = '4:5' | '1:1' | '16:9' | '1.91:1'
+export type Format = '4:5' | '1:1'
+export type BackgroundId = 'white' | 'paper' | 'grey' | 'grid' | 'dots' | 'wash' | 'ink' | 'ink-grid' | 'aubergine'
 export type Axis = { min: number; max: number; step: number }
 export type FontId = 'inter' | 'grotesk' | 'serif' | 'mono' | 'system'
 export type Effect = 'none' | 'grid' | 'dots' | 'wash'
@@ -30,6 +31,7 @@ export type Card = {
   bg: string
   font: FontId
   effect: Effect
+  background: BackgroundId
   format: Format
   headPill: 'year-value' | 'value' | 'none'
   showGrid: boolean
@@ -41,15 +43,25 @@ export type FigureDoc = { schema: number; sealed: Sealed; card: Partial<Card> }
 export const DIMS: Record<Format, { w: number; h: number }> = {
   '4:5': { w: 1080, h: 1350 },
   '1:1': { w: 1080, h: 1080 },
-  '16:9': { w: 1920, h: 1080 },
-  '1.91:1': { w: 1200, h: 628 },
 }
 
 export const FORMATS: { id: Format; label: string }[] = [
   { id: '4:5', label: '4:5 portrait' },
   { id: '1:1', label: '1:1 square' },
-  { id: '16:9', label: '16:9 deck' },
-  { id: '1.91:1', label: '1.91:1 link' },
+]
+
+export type Background = { id: BackgroundId; label: string; bg: string; ink: string; effect: Effect }
+
+export const BACKGROUNDS: Background[] = [
+  { id: 'white', label: 'White', bg: '#ffffff', ink: '#0f172a', effect: 'none' },
+  { id: 'paper', label: 'Paper', bg: '#fbfaf7', ink: '#0f172a', effect: 'none' },
+  { id: 'grey', label: 'Cool grey', bg: '#f5f7fa', ink: '#0f172a', effect: 'none' },
+  { id: 'grid', label: 'White, grid', bg: '#ffffff', ink: '#0f172a', effect: 'grid' },
+  { id: 'dots', label: 'White, dots', bg: '#ffffff', ink: '#0f172a', effect: 'dots' },
+  { id: 'wash', label: 'Accent wash', bg: '#ffffff', ink: '#0f172a', effect: 'wash' },
+  { id: 'ink', label: 'Ink', bg: '#0f172a', ink: '#f8fafc', effect: 'none' },
+  { id: 'ink-grid', label: 'Ink, grid', bg: '#0f172a', ink: '#f8fafc', effect: 'grid' },
+  { id: 'aubergine', label: 'Aubergine wash', bg: '#140f14', ink: '#f4f5f3', effect: 'wash' },
 ]
 
 export const FONTS: { id: FontId; label: string; stack: string }[] = [
@@ -83,6 +95,7 @@ export const CARD_DEFAULTS: Card = {
   bg: '#ffffff',
   font: 'inter',
   effect: 'none',
+  background: 'white',
   format: '4:5',
   headPill: 'year-value',
   showGrid: true,

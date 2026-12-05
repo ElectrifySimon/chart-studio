@@ -94,6 +94,7 @@ export type Card = {
   showGrid: boolean
   headlineScale: number
   readoutScale: number
+  axisScale: number
 }
 
 export type FigureDoc = { schema: 1; sealed: Sealed; card: Partial<Card> }
@@ -119,5 +120,6 @@ export const CARD_DEFAULTS: Card = {
   headPill: 'year-value',
   showGrid: true,
   headlineScale: 1,
-  readoutScale: 1.4,
+  readoutScale: 1.8,
+  axisScale: 1.8,
 }

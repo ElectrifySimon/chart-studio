@@ -17,13 +17,14 @@ const TO = 0.88
 type Props = {
   sealed: Sealed
   card: Card
+  u: number
   t: number
   onHead: (h: Head) => void
   headLabel: (x: number, y: number) => string
 }
 
 /** The plot. The series is sliced to the reveal fraction; the axes never move. */
-export function FigureChart({ sealed, card, t, onHead, headLabel }: Props) {
+export function FigureChart({ sealed, card, u, t, onHead, headLabel }: Props) {
   const host = useRef<HTMLDivElement>(null)
   const chart = useRef<echarts.ECharts | null>(null)
   const [ready, setReady] = useState(0)
@@ -53,14 +54,16 @@ export function FigureChart({ sealed, card, t, onHead, headLabel }: Props) {
     const last = shown[shown.length - 1]
     const isArea = chartType === 'area'
 
-    const axisText = { color: rgba(card.ink, 0.55), fontSize: 13, fontFamily: 'inherit' }
+    // tick type is authored at 13 px on a 1080 wide card and scales with the card
+    const tick = Math.max(10, Math.round(13 * u * card.axisScale))
+    const axisText = { color: rgba(card.ink, 0.72), fontSize: tick, fontFamily: 'inherit' }
 
     c.setOption(
       {
         animation: false,
         backgroundColor: 'transparent',
         textStyle: { fontFamily: 'inherit' },
-        grid: { left: 6, right: 14, top: 18, bottom: 30, containLabel: true },
+        grid: { left: 6, right: 14, top: 18, bottom: Math.round(tick * 1.5), containLabel: true },
         xAxis: {
           type: chartType === 'bar' ? 'category' : 'value',
           data: chartType === 'bar' ? series.map((p) => String(p[0])) : undefined,
@@ -124,7 +127,7 @@ export function FigureChart({ sealed, card, t, onHead, headLabel }: Props) {
       : c.convertToPixel({ gridIndex: 0 }, [last[0], last[1]])
     if (Array.isArray(px)) onHead({ x: px[0] as number, y: px[1] as number, label: headLabel(last[0], last[1]) })
     else onHead(null)
-  }, [sealed, card, t, ready, onHead, headLabel])
+  }, [sealed, card, u, t, ready, onHead, headLabel])
 
   return <div ref={host} style={{ width: '100%', height: '100%' }} />
 }

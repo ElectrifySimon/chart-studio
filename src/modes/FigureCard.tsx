@@ -61,7 +61,7 @@ export function FigureCard({ sealed, card, w, h, t, live }: Props) {
       ) : null}
 
       <div className="fig-plot" style={{ marginTop: Math.round(18 * u) }}>
-        <FigureChart sealed={sealed} card={card} t={t} onHead={onHead} headLabel={label} />
+        <FigureChart sealed={sealed} card={card} u={u} t={t} onHead={onHead} headLabel={label} />
         {head && card.headPill !== 'none' && t > 0.2 ? (
           <div
             className="fig-pill"

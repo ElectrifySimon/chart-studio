@@ -1,6 +1,8 @@
 import type { FigureDoc, Card } from './types'
 
-const KEY = 'figures:v1'
+// Bump when new card fields land: a saved card would otherwise keep its old
+// defaults and the studio would look like it ignored a change to the house style.
+const KEY = 'figures:v3'
 
 type Saved = { doc: FigureDoc; card: Card }
 

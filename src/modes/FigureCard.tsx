@@ -54,6 +54,7 @@ export function FigureCard({ sealed, card, w, h, t, live }: Props) {
     >
       <div className="fig-top" style={text(0, 0.18)}>
         <span className="fig-kicker">{card.kicker}</span>
+        {card.brandPlace === 'header-right' ? brand : null}
       </div>
 
       <h1 className="fig-head" style={{ fontSize: headSize, lineHeight: 1.16, ...text(0.04, 0.26) }}>

@@ -130,8 +130,8 @@ export function ControlRail(props: {
         <Field label="Accent">
           <div className="swatches">
             {ACCENTS.map((a) => (
-              <button key={a} className={'swatch' + (card.accent === a ? ' on' : '')}
-                style={{ background: a }} onClick={() => set({ accent: a })} aria-label={'Accent ' + a} />
+              <button key={a.hex} title={a.name} className={'swatch' + (card.accent.toLowerCase() === a.hex.toLowerCase() ? ' on' : '')}
+                style={{ background: a.hex }} onClick={() => set({ accent: a.hex })} aria-label={'Accent ' + a.name} />
             ))}
             <input type="color" value={card.accent} onChange={(e) => set({ accent: e.target.value })} aria-label="Pick an accent" />
           </div>

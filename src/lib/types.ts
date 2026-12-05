@@ -4,7 +4,7 @@ export type FontId = 'inter' | 'grotesk' | 'serif' | 'mono' | 'system'
 export type Effect =
   | 'none' | 'grid' | 'dots' | 'wash'
   | 'grain' | 'hatch' | 'glow' | 'vignette' | 'blueprint' | 'rules' | 'columns'
-  | 'spotlight' | 'duotone'
+  | 'spotlight' | 'duotone' | 'aurora' | 'drift'
 export type HeadPill = 'year-value' | 'value' | 'none'
 export type BrandPlace = 'footer-right' | 'header-right' | 'none'
 export type PaletteId =
@@ -64,10 +64,31 @@ export const EFFECTS: { id: Effect; label: string }[] = [
   { id: 'vignette', label: 'Vignette' },
   { id: 'spotlight', label: 'Accent spotlight' },
   { id: 'duotone', label: 'Duotone sweep' },
+  { id: 'aurora', label: 'Aurora, moving' },
+  { id: 'drift', label: 'Gradient drift, moving' },
 ]
 
 // Ladder brand: amber accent, graphite ink, paper ground
-export const ACCENTS = ['#FFB020', '#E08E00', '#0E1116', '#3F4A57']
+export const ACCENTS: { hex: string; name: string }[] = [
+  { hex: '#FFB020', name: 'Amber' },
+  { hex: '#F59E0B', name: 'Gold' },
+  { hex: '#E4572E', name: 'Flame' },
+  { hex: '#D7263D', name: 'Signal red' },
+  { hex: '#B5179E', name: 'Magenta' },
+  { hex: '#FF5C8A', name: 'Rose' },
+  { hex: '#7B2CBF', name: 'Violet' },
+  { hex: '#4C43CD', name: 'Indigo' },
+  { hex: '#2563EB', name: 'Blue' },
+  { hex: '#0EA5E9', name: 'Sky' },
+  { hex: '#0891B2', name: 'Cyan' },
+  { hex: '#0F766E', name: 'Teal' },
+  { hex: '#15803D', name: 'Green' },
+  { hex: '#65A30D', name: 'Olive' },
+  { hex: '#A16207', name: 'Bronze' },
+  { hex: '#8B5E3C', name: 'Umber' },
+  { hex: '#57534E', name: 'Stone' },
+  { hex: '#0E1116', name: 'Ink' },
+]
 export const GROUNDS = ['#FFFFFF', '#F4F5F2', '#0E1116', '#151A21']
 
 export type Axis = { min: number; max: number; step: number }

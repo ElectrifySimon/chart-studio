@@ -155,7 +155,7 @@ select:focus{outline:2px solid var(--accent-45);outline-offset:1px}
 input[type="color"]{width:38px;height:34px;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--panel2);cursor:pointer}
 input[type="color"]::-webkit-color-swatch-wrapper{padding:3px}
 input[type="color"]::-webkit-color-swatch{border:0;border-radius:5px}
-.swatches{display:flex;gap:6px;flex-wrap:wrap}
+.swatches{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;display:flex;gap:6px;flex-wrap:wrap}
 .swatch{width:26px;height:26px;border-radius:50%;border:2px solid transparent;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
 .swatch.on{border-color:var(--text);transform:scale(1.06)}
 
@@ -536,7 +536,7 @@ body{overflow-y:auto;overflow-x:hidden}
 .field input[type="color"]{height:34px;padding:2px 3px}
 .field input[type="range"]{padding:0;background:transparent;border:0;accent-color:var(--ui)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.swatches{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.swatches{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .swatch{width:24px;height:24px;border-radius:7px;border:1px solid var(--line)}
 .swatch.on{box-shadow:0 0 0 2px var(--ui)}
 .swatches input[type="color"]{width:34px;height:24px;padding:1px;border-radius:7px}
@@ -628,6 +628,7 @@ body{overflow-y:auto;overflow-x:hidden}
 .fig-by{color:var(--fig-muted)}
 .fig-brand{display:inline-flex;align-items:center;align-self:flex-end;white-space:nowrap;line-height:1;color:var(--fig-ink);font-weight:650;letter-spacing:-.005em}
 .fig-brand.at-footer-right{margin-left:auto}
+.fig-brand.at-header-right{margin-left:auto;align-self:center}
 .fig-brand.at-footer-left{margin-left:16px}
 .fig-brand span:last-child{opacity:.92}
 .fig-pill{position:absolute;background:var(--fig-bg);border:1px solid;border-radius:6px;padding:3px 8px;
@@ -666,3 +667,23 @@ body{overflow-y:auto;overflow-x:hidden}
 
 .eff-wash::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
   background:radial-gradient(75% 55% at 100% 0%,color-mix(in srgb,var(--fig-accent) 14%,transparent),transparent 70%)}
+
+/* moving grounds: a slow drift so a card feels alive on screen and in the GIF */
+.eff-aurora::before,.eff-drift::before{content:'';position:absolute;inset:-20%;z-index:0;pointer-events:none;
+  background-size:200% 200%;animation:figDrift 26s ease-in-out infinite alternate;will-change:background-position}
+.eff-aurora::before{
+  background-image:
+    radial-gradient(42% 38% at 18% 22%,color-mix(in srgb,var(--fig-accent) 40%,transparent),transparent 70%),
+    radial-gradient(46% 42% at 84% 74%,color-mix(in srgb,var(--fig-accent) 26%,transparent),transparent 72%),
+    radial-gradient(50% 46% at 62% 8%,color-mix(in srgb,var(--fig-ink) 10%,transparent),transparent 70%);
+  filter:saturate(1.05)}
+.eff-drift::before{
+  background-image:linear-gradient(120deg,color-mix(in srgb,var(--fig-accent) 22%,transparent) 0%,transparent 42%,color-mix(in srgb,var(--fig-ink) 12%,transparent) 100%)}
+@keyframes figDrift{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 45%}
+  100%{background-position:30% 100%}
+}
+@media (prefers-reduced-motion: reduce){
+  .eff-aurora::before,.eff-drift::before{animation:none}
+}

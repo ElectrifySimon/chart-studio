@@ -76,6 +76,8 @@ export function FigureChart({ sealed, card, u, t, onHead, headLabel }: Props) {
       if (shown.length < 1) shown = series.slice(0, 1)
     }
     const last = shown[shown.length - 1]
+    // nothing of the series exists until the axes have finished arriving
+    const revealed = t >= AXIS_OUT
     const isArea = chartType === 'area'
 
     // tick type is authored at 13 px on a 1080 wide card and scales with the card
@@ -134,7 +136,7 @@ export function FigureChart({ sealed, card, u, t, onHead, headLabel }: Props) {
         series: [
           {
             type: chartType === 'bar' ? 'bar' : isArea ? 'line' : 'line',
-            data: chartType === 'bar' ? shown.map((p, i) => (i < cut - 1 ? p[1] : p[1])) : shown,
+            data: revealed ? (chartType === 'bar' ? shown.map((p) => p[1]) : shown) : [],
             smooth: false,
             symbol: 'none',
             lineStyle: { color: card.accent, width: 3 },
@@ -155,7 +157,7 @@ export function FigureChart({ sealed, card, u, t, onHead, headLabel }: Props) {
           {
             type: 'scatter',
             symbolSize: 9,
-            data: chartType === 'bar' ? [] : [last],
+            data: chartType === 'bar' || !revealed ? [] : [last],
             itemStyle: { color: card.accent, borderColor: card.bg, borderWidth: 2 },
             silent: true,
             z: 5,
@@ -166,6 +168,8 @@ export function FigureChart({ sealed, card, u, t, onHead, headLabel }: Props) {
       // merge the data, replace the option only when the style itself moved
       replace,
     )
+
+    if (!revealed) { onHead(null); return }
 
     const px = chartType === 'bar'
       ? c.convertToPixel({ gridIndex: 0 }, [cut - 1, last[1]])

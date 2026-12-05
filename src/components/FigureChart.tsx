@@ -57,7 +57,7 @@ export function FigureChart({ sealed, card, u, t, onHead, headLabel }: Props) {
 
     // tick type is authored at 13 px on a 1080 wide card and scales with the card
     const tick = Math.max(10, Math.round(13 * u * (card.axisScale || 1)))
-    const axisText = { color: rgba(card.ink, 0.72), fontSize: tick, fontFamily: 'inherit' }
+    const axisText = { color: rgba(card.ink, 0.82), fontSize: tick, fontWeight: 500, fontFamily: 'inherit' }
 
     c.setOption(
       {

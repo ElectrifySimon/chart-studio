@@ -87,7 +87,7 @@ export function ControlRail(props: {
             onChange={(e) => set({ unitScale: Number(e.target.value) })} />
         </Field>
         <Field label={'Axis numbers ' + Math.round(13 * (card.axisScale || 1)) + ' px'}>
-          <input type="range" min={0.7} max={3} step={0.02} value={card.axisScale}
+          <input type="range" min={0.7} max={4} step={0.02} value={card.axisScale}
             onChange={(e) => set({ axisScale: Number(e.target.value) })} />
         </Field>
       </Panel>

@@ -53,8 +53,21 @@ export function FigureChart({ sealed, card, u, t, onHead, headLabel }: Props) {
     const { series, x, y, chartType } = sealed
     const frac = clamp01((t - FROM) / (TO - FROM))
     const n = series.length
+    // Bars step by whole category, but a line should crawl: the head is placed on a
+    // fractional position between two points, so the stroke grows every frame instead
+    // of jumping a whole point about five times a second.
     const cut = chartType === 'bar' ? Math.max(1, Math.round(frac * n)) : Math.max(2, Math.round(frac * n))
-    const shown = series.slice(0, cut)
+    let shown = series.slice(0, cut)
+    if (chartType !== 'bar') {
+      const pos = Math.max(1, Math.min(n - 0.0001, frac * (n - 1) + 1))
+      const i0 = Math.floor(pos) - 1
+      const f = pos - 1 - i0
+      shown = series.slice(0, i0 + 1)
+      const a = series[i0]
+      const b = series[Math.min(n - 1, i0 + 1)]
+      if (a && b && f > 0) shown.push([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f])
+      if (shown.length < 2) shown = series.slice(0, 2)
+    }
     const last = shown[shown.length - 1]
     const isArea = chartType === 'area'
 

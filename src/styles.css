@@ -577,8 +577,8 @@ body{overflow-y:auto;overflow-x:hidden}
   html,body,#root{height:auto;overflow:visible}
   .app{height:auto}
   .main{display:block;flex:none;overflow:visible}
-  .stage-wrap{height:auto;border-bottom:1px solid var(--line)}
-  .stage{height:auto;padding:12px}
+  .stage-wrap{height:min(64vh,700px);border-bottom:1px solid var(--line)}
+  .stage{height:100%;padding:10px}
   .rail{border-left:0;display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:0 28px;padding:0 16px 48px;overflow:visible}
   .rail__head{grid-column:1/-1;position:static;padding:16px 2px 12px}
   .panel{grid-column:auto}

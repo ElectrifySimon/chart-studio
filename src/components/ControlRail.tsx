@@ -65,8 +65,6 @@ export function ControlRail(props: {
         <Field label="Unit line"><input value={card.unit} onChange={(e) => set({ unit: e.target.value })} /></Field>
         <Field label="Source"><input value={card.source} onChange={(e) => set({ source: e.target.value })} /></Field>
         <div className="row2">
-          <Field label="Date"><input value={card.date} onChange={(e) => set({ date: e.target.value })} /></Field>
-          <Field label="Where"><input value={card.where} onChange={(e) => set({ where: e.target.value })} /></Field>
         </div>
       </Panel>
 
@@ -76,20 +74,20 @@ export function ControlRail(props: {
             {FONTS.map((f) => <option key={f.id} value={f.id}>{f.label}</option>)}
           </select>
         </Field>
-        <Field label={'Headline size ' + card.headlineScale.toFixed(2) + 'x'}>
+        <Field label={'Headline ' + Math.round(44 * (card.headlineScale || 1)) + ' px'}>
           <input type="range" min={0.7} max={1.4} step={0.02} value={card.headlineScale}
             onChange={(e) => set({ headlineScale: Number(e.target.value) })} />
         </Field>
-        <Field label={'Readout size ' + card.readoutScale.toFixed(2) + 'x'}>
+        <Field label={'Readout ' + Math.round(14 * (card.readoutScale || 1)) + ' px'}>
           <input type="range" min={0.8} max={2.4} step={0.02} value={card.readoutScale}
             onChange={(e) => set({ readoutScale: Number(e.target.value) })} />
         </Field>
-        <Field label={'Unit line ' + card.unitScale.toFixed(2) + 'x'}>
+        <Field label={'Unit line ' + Math.round(18 * (card.unitScale || 1)) + ' px'}>
           <input type="range" min={0.7} max={2} step={0.02} value={card.unitScale}
             onChange={(e) => set({ unitScale: Number(e.target.value) })} />
         </Field>
-        <Field label={'Axis numbers ' + card.axisScale.toFixed(2) + 'x'}>
-          <input type="range" min={0.7} max={2.2} step={0.02} value={card.axisScale}
+        <Field label={'Axis numbers ' + Math.round(13 * (card.axisScale || 1)) + ' px'}>
+          <input type="range" min={0.7} max={3} step={0.02} value={card.axisScale}
             onChange={(e) => set({ axisScale: Number(e.target.value) })} />
         </Field>
       </Panel>

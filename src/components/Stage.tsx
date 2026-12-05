@@ -16,11 +16,8 @@ export function Stage({ w, h, children }: Props) {
       const cs = getComputedStyle(el)
       const padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight)
       const padY = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom)
-      // Stacked layouts (tablet and phone) give the card the full column width and let the page
-      // scroll; side by side, the card must fit the window on both axes.
-      const stacked = window.matchMedia('(max-width: 900px)').matches
-      const byWidth = (el.clientWidth - padX) / w
-      const s = stacked ? Math.min(1, byWidth) : Math.min(1, byWidth, (el.clientHeight - padY) / h)
+      // The whole card must be visible at every size, so always fit both axes.
+      const s = Math.min(1, (el.clientWidth - padX) / w, (el.clientHeight - padY) / h)
       setScale(s > 0 ? s : 0.1)
     }
     fit()

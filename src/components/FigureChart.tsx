@@ -64,13 +64,14 @@ export function FigureChart({ sealed, card, u, t, onHead, headLabel }: Props) {
         animation: false,
         backgroundColor: 'transparent',
         textStyle: { fontFamily: 'inherit' },
-        grid: { left: 0, right: 0, top: Math.round(tick * 0.9), bottom: Math.round(tick * 1.5), containLabel: true },
+        grid: { left: 0, right: 0, top: Math.round(tick * 0.9), bottom: Math.round(tick * 1.35), containLabel: true },
         xAxis: {
           type: chartType === 'bar' ? 'category' : 'value',
           data: chartType === 'bar' ? series.map((p) => String(p[0])) : undefined,
           min: chartType === 'bar' ? undefined : x.min,
           max: chartType === 'bar' ? undefined : x.max,
-          interval: chartType === 'bar' ? undefined : x.step,
+          // at big tick sizes a decade would collide with the end label, so thin the ticks out
+          interval: chartType === 'bar' ? undefined : tick >= 34 ? Math.max(x.step, 20) : x.step,
           axisLine: { lineStyle: { color: rgba(card.ink, 0.18) } },
           axisTick: { show: false },
           splitLine: { show: false },

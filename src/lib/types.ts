@@ -122,6 +122,6 @@ export const CARD_DEFAULTS: Card = {
   showGrid: true,
   headlineScale: 1,
   readoutScale: 1.8,
-  axisScale: 1.8,
+  axisScale: 2.2,
   unitScale: 1,
 }

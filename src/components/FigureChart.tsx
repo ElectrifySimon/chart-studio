@@ -74,7 +74,8 @@ export function FigureChart({ sealed, card, u, t, onHead, headLabel }: Props) {
         animation: false,
         backgroundColor: 'transparent',
         textStyle: { fontFamily: family },
-        grid: { left: 0, right: 0, top: Math.round(tick * 0.9), bottom: Math.round(tick * 1.35), containLabel: true },
+        // the x labels sit clear of the zero line on the y axis, and grow with the tick size
+        grid: { left: 0, right: 0, top: Math.round(tick * 0.9), bottom: Math.round(tick * 2.1), containLabel: true },
         xAxis: {
           type: chartType === 'bar' ? 'category' : 'value',
           data: chartType === 'bar' ? series.map((p) => String(p[0])) : undefined,
@@ -91,6 +92,7 @@ export function FigureChart({ sealed, card, u, t, onHead, headLabel }: Props) {
             // the label at the very end would push the plot left of the text column,
             // so the axis ends flush and the last decade carries the reading
             showMaxLabel: chartType === 'bar',
+            margin: Math.round(tick * 0.62),
             formatter: (v: number | string) => (chartType === 'bar' ? String(v) : String(Math.round(Number(v)))),
           },
         },

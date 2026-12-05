@@ -7,6 +7,17 @@ import type { Card, Sealed } from '../lib/types'
 
 type Props = { sealed: Sealed; card: Card; w: number; h: number; t: number; live?: boolean }
 
+/** The Ladder mark: three bars, shared with the GitHub identity. */
+function Mark({ size, color }: { size: number; color: string }) {
+  return (
+    <svg viewBox="0 0 100 100" width={size} height={size} aria-hidden="true" style={{ display: 'block' }}>
+      <rect x="14" y="52" width="18" height="36" rx="5" fill={color} />
+      <rect x="41" y="30" width="18" height="58" rx="5" fill={color} />
+      <rect x="68" y="8" width="18" height="80" rx="5" fill={color} />
+    </svg>
+  )
+}
+
 export function FigureCard({ sealed, card, w, h, t, live }: Props) {
   const [head, setHead] = useState<Head>(null)
   const raf = useRef(0)
@@ -16,9 +27,17 @@ export function FigureCard({ sealed, card, w, h, t, live }: Props) {
   }, [])
   const label = useCallback((x: number, y: number) => headText(sealed, card.headPill, x, y), [sealed, card.headPill])
 
-  const u = w / 1080                       // every size below is authored at 1080 wide
+  // type is authored at 1080; a landscape card scales by height so the plot keeps its room
+  const u = Math.min(w / 1080, h / 1000)
   const pad = Math.round(64 * u)
   const headSize = Math.round(44 * u * card.headlineScale)
+  const brand = card.brandName && card.brandPlace !== 'none' ? (
+    <span className="fig-brand" style={{ fontSize: Math.round(13 * u), gap: Math.round(6 * u) }}>
+      {card.brandMark ? <Mark size={Math.round(12 * u)} color={card.accent} /> : null}
+      <span>{card.brandName}</span>
+    </span>
+  ) : null
+
   const text = (a: number, b: number) => ({
     opacity: easeOut(clamp01((t - a) / (b - a))),
     transform: `translateY(${(1 - easeOut(clamp01((t - a) / (b - a)))) * 12 * u}px)`,
@@ -31,7 +50,7 @@ export function FigureCard({ sealed, card, w, h, t, live }: Props) {
     >
       <div className="fig-top" style={text(0, 0.18)}>
         <span className="fig-kicker">{card.kicker}</span>
-        {card.date ? <span className="fig-date">{card.date}</span> : null}
+        {card.brandPlace === 'header-right' ? brand : card.date ? <span className="fig-date">{card.date}</span> : null}
       </div>
 
       <h1 className="fig-head" style={{ fontSize: headSize, lineHeight: 1.16, ...text(0.04, 0.26) }}>
@@ -50,8 +69,9 @@ export function FigureCard({ sealed, card, w, h, t, live }: Props) {
               left: head.x,
               top: head.y,
               transform: `translate(${head.x > w * 0.62 ? 'calc(-100% - 12px)' : '12px'}, -50%)`,
-              fontSize: Math.round(14 * u),
-              borderColor: rgba(card.ink, 0.12),
+              fontSize: Math.round(14 * u * card.readoutScale),
+              padding: Math.round(4 * u * card.readoutScale) + 'px ' + Math.round(10 * u * card.readoutScale) + 'px',
+              borderColor: rgba(card.ink, 0.14),
               color: card.ink,
             }}
           >
@@ -61,10 +81,12 @@ export function FigureCard({ sealed, card, w, h, t, live }: Props) {
       </div>
 
       <div className="fig-foot" style={text(0.5, 0.62)}>
-        <span className="fig-source" style={{ fontSize: Math.round(13 * u) }}>{card.source}</span>
-        {card.who ? (
-          <span className="fig-by" style={{ fontSize: Math.round(13 * u) }}>{card.who}{card.where ? ' \u00b7 ' + card.where : ''}</span>
-        ) : null}
+        {card.brandPlace === 'footer-left' ? brand : null}
+        <span className="fig-source" style={{ fontSize: Math.round(13 * u) }}>
+          {card.source}
+          {card.where ? ' \u00b7 ' + card.where : ''}
+        </span>
+        {card.brandPlace === 'footer-right' ? brand : null}
       </div>
 
       {live ? <div className="fig-frame" /> : null}

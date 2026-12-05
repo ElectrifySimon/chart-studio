@@ -15,6 +15,8 @@ import { loadSaved, save } from './lib/store'
 import { DURATION } from './lib/timeline'
 import { DIMS, type Card, type FigureDoc } from './lib/types'
 
+const mb = (n: number) => (n / 1048576).toFixed(1) + ' MB'
+
 export default function App() {
   const saved = useMemo(loadSaved, [])
   const [doc, setDoc] = useState<FigureDoc>(saved?.doc ?? SEED)
@@ -113,9 +115,9 @@ export default function App() {
     if (!node.current) return
     setBusy(true)
     try {
-      const r = await recordGif(node.current, setT, 36, 70, card.bg, (d, total) => setToast('GIF ' + d + '/' + total))
+      const r = await recordGif(node.current, setT, 150, 70, card.bg, (d, total) => setToast('GIF ' + d + '/' + total), 2200, 0.9)
       downloadBlob(r.blob, base + '.gif')
-      setToast('GIF saved, ' + r.frames + ' frames')
+      setToast('GIF saved, ' + r.frames + ' frames, ' + mb(r.blob.size) + ', ' + r.w + ' x ' + r.h)
     } catch (err) { setToast('GIF failed: ' + (err instanceof Error ? err.message : String(err))) }
     finally { setBusy(false); setT(1) }
   }
@@ -124,9 +126,9 @@ export default function App() {
     if (!node.current) return
     setBusy(true)
     try {
-      const r = await recordWebp(node.current, setT, 36, 70, card.bg, (d, total) => setToast('WebP ' + d + '/' + total))
+      const r = await recordWebp(node.current, setT, 150, 70, card.bg, (d, total) => setToast('WebP ' + d + '/' + total), 16, 0.75)
       downloadBlob(r.blob, base + '.webp')
-      setToast('WebP saved, ' + r.frames + ' frames')
+      setToast('WebP saved, ' + r.frames + ' frames, ' + mb(r.blob.size) + ', ' + r.w + ' x ' + r.h)
     } catch (err) { setToast('WebP failed: ' + (err instanceof Error ? err.message : String(err))) }
     finally { setBusy(false); setT(1) }
   }

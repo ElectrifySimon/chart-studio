@@ -1,74 +1,49 @@
 export type ChartType = 'line' | 'area' | 'bar'
-export type Format = '4:5' | '1:1'
-export type BackgroundId = 'white' | 'paper' | 'paper-grid' | 'paper-dots' | 'amber-wash' | 'graphite' | 'graphite-grid' | 'panel' | 'panel-wash'
-export type Axis = { min: number; max: number; step: number }
+export type Format = '4:5' | '1:1' | '16:9'
 export type FontId = 'inter' | 'grotesk' | 'serif' | 'mono' | 'system'
 export type Effect = 'none' | 'grid' | 'dots' | 'wash'
-
-/** The chart and its numbers. Written by chart-kit, read only here. */
-export type Sealed = {
-  id: string
-  schema: number
-  chartType: ChartType
-  series: [number, number][]
-  x: Axis
-  y: Axis
-  value: { prefix: string; suffix: string; decimals: number }
-  hash: string
-}
-
-/** Everything around the chart. This is what the rail edits. */
-export type Card = {
-  kicker: string
-  headline: string
-  unit: string
-  source: string
-  date: string
-  who: string
-  where: string
-  accent: string
-  ink: string
-  bg: string
-  font: FontId
-  effect: Effect
-  background: BackgroundId
-  format: Format
-  headPill: 'year-value' | 'value' | 'none'
-  showGrid: boolean
-  headlineScale: number
-}
-
-export type FigureDoc = { schema: number; sealed: Sealed; card: Partial<Card> }
+export type HeadPill = 'year-value' | 'value' | 'none'
+export type BrandPlace = 'footer-right' | 'footer-left' | 'header-right' | 'none'
+export type PaletteId =
+  | 'paper' | 'paper-grid' | 'paper-dots'
+  | 'white' | 'amber-wash'
+  | 'graphite' | 'graphite-grid'
+  | 'panel' | 'panel-wash'
 
 export const DIMS: Record<Format, { w: number; h: number }> = {
   '4:5': { w: 1080, h: 1350 },
   '1:1': { w: 1080, h: 1080 },
+  '16:9': { w: 1600, h: 900 },
 }
 
 export const FORMATS: { id: Format; label: string }[] = [
   { id: '4:5', label: '4:5 portrait' },
   { id: '1:1', label: '1:1 square' },
+  { id: '16:9', label: '16:9 landscape' },
 ]
 
-export type Background = { id: BackgroundId; label: string; bg: string; ink: string; effect: Effect }
+/** One control that sets ground, ink, accent, texture and gridlines together. */
+export type Palette = {
+  id: PaletteId; label: string; bg: string; ink: string; accent: string; effect: Effect; grid: boolean
+}
 
-export const BACKGROUNDS: Background[] = [
-  { id: 'white', label: 'White', bg: '#FFFFFF', ink: '#0E1116', effect: 'none' },
-  { id: 'paper', label: 'Paper', bg: '#F4F5F2', ink: '#0E1116', effect: 'none' },
-  { id: 'paper-grid', label: 'Paper, grid', bg: '#F4F5F2', ink: '#0E1116', effect: 'grid' },
-  { id: 'paper-dots', label: 'Paper, dots', bg: '#F4F5F2', ink: '#0E1116', effect: 'dots' },
-  { id: 'amber-wash', label: 'Amber wash', bg: '#FFFFFF', ink: '#0E1116', effect: 'wash' },
-  { id: 'graphite', label: 'Graphite', bg: '#0E1116', ink: '#F4F5F2', effect: 'none' },
-  { id: 'graphite-grid', label: 'Graphite, grid', bg: '#0E1116', ink: '#F4F5F2', effect: 'grid' },
-  { id: 'panel', label: 'Panel', bg: '#151A21', ink: '#F4F5F2', effect: 'none' },
-  { id: 'panel-wash', label: 'Panel, amber wash', bg: '#151A21', ink: '#F4F5F2', effect: 'wash' },
+export const PALETTES: Palette[] = [
+  { id: 'paper', label: 'Paper, amber', bg: '#F4F5F2', ink: '#0E1116', accent: '#FFB020', effect: 'none', grid: true },
+  { id: 'paper-grid', label: 'Paper, grid', bg: '#F4F5F2', ink: '#0E1116', accent: '#FFB020', effect: 'grid', grid: false },
+  { id: 'paper-dots', label: 'Paper, dots', bg: '#F4F5F2', ink: '#0E1116', accent: '#FFB020', effect: 'dots', grid: false },
+  { id: 'white', label: 'White, graphite', bg: '#FFFFFF', ink: '#0E1116', accent: '#0E1116', effect: 'none', grid: true },
+  { id: 'amber-wash', label: 'White, amber wash', bg: '#FFFFFF', ink: '#0E1116', accent: '#FFB020', effect: 'wash', grid: true },
+  { id: 'graphite', label: 'Graphite, amber', bg: '#0E1116', ink: '#F4F5F2', accent: '#FFB020', effect: 'none', grid: true },
+  { id: 'graphite-grid', label: 'Graphite, grid', bg: '#0E1116', ink: '#F4F5F2', accent: '#FFB020', effect: 'grid', grid: false },
+  { id: 'panel', label: 'Panel, amber', bg: '#151A21', ink: '#F4F5F2', accent: '#FFB020', effect: 'none', grid: true },
+  { id: 'panel-wash', label: 'Panel, amber wash', bg: '#151A21', ink: '#F4F5F2', accent: '#FFB020', effect: 'wash', grid: true },
 ]
 
 export const FONTS: { id: FontId; label: string; stack: string }[] = [
   { id: 'inter', label: 'Inter', stack: "'Inter', ui-sans-serif, system-ui, sans-serif" },
   { id: 'grotesk', label: 'Space Grotesk', stack: "'Space Grotesk', ui-sans-serif, system-ui, sans-serif" },
   { id: 'serif', label: 'DM Serif Display', stack: "'DM Serif Display', Georgia, serif" },
-  { id: 'mono', label: 'Mono', stack: "ui-monospace, SFMono-Regular, Menlo, monospace" },
+  { id: 'mono', label: 'Mono', stack: 'ui-monospace, SFMono-Regular, Menlo, monospace' },
   { id: 'system', label: 'System', stack: "ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" },
 ]
 
@@ -83,6 +58,46 @@ export const EFFECTS: { id: Effect; label: string }[] = [
 export const ACCENTS = ['#FFB020', '#E08E00', '#0E1116', '#3F4A57']
 export const GROUNDS = ['#FFFFFF', '#F4F5F2', '#0E1116', '#151A21']
 
+export type Axis = { min: number; max: number; step: number }
+
+/** Authored by the chart kit, read only here. */
+export type Sealed = {
+  id: string
+  schema: 1
+  chartType: ChartType
+  series: [number, number][]
+  x: Axis
+  y: Axis
+  value: { prefix: string; suffix: string; decimals: number }
+  hash: string
+}
+
+export type Card = {
+  kicker: string
+  headline: string
+  unit: string
+  source: string
+  date: string
+  who: string
+  where: string
+  accent: string
+  ink: string
+  bg: string
+  font: FontId
+  effect: Effect
+  palette: PaletteId
+  brandName: string
+  brandMark: boolean
+  brandPlace: BrandPlace
+  format: Format
+  headPill: HeadPill
+  showGrid: boolean
+  headlineScale: number
+  readoutScale: number
+}
+
+export type FigureDoc = { schema: 1; sealed: Sealed; card: Partial<Card> }
+
 export const CARD_DEFAULTS: Card = {
   kicker: 'Figure',
   headline: '',
@@ -96,9 +111,13 @@ export const CARD_DEFAULTS: Card = {
   bg: '#F4F5F2',
   font: 'inter',
   effect: 'none',
-  background: 'white',
+  palette: 'paper',
+  brandName: 'Simon Benmarraze',
+  brandMark: true,
+  brandPlace: 'footer-right',
   format: '4:5',
   headPill: 'year-value',
   showGrid: true,
   headlineScale: 1,
+  readoutScale: 1.4,
 }

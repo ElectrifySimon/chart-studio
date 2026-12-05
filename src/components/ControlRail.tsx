@@ -1,8 +1,8 @@
 import { useMemo } from 'react'
 import { contrast } from '../lib/theme'
 import {
-  ACCENTS, BACKGROUNDS, FONTS, FORMATS,
-  type BackgroundId, type Card, type Format, type Sealed,
+  ACCENTS, FONTS, FORMATS, PALETTES,
+  type BrandPlace, type Card, type Format, type PaletteId, type Sealed,
 } from '../lib/types'
 
 const words = (s: string) => (s.trim() ? s.trim().split(/\s+/).length : 0)
@@ -67,7 +67,6 @@ export function ControlRail(props: {
           <Field label="Date"><input value={card.date} onChange={(e) => set({ date: e.target.value })} /></Field>
           <Field label="Where"><input value={card.where} onChange={(e) => set({ where: e.target.value })} /></Field>
         </div>
-        <Field label="Byline"><input value={card.who} onChange={(e) => set({ who: e.target.value })} /></Field>
       </Panel>
 
       <Panel title="Type">
@@ -80,18 +79,41 @@ export function ControlRail(props: {
           <input type="range" min={0.7} max={1.4} step={0.02} value={card.headlineScale}
             onChange={(e) => set({ headlineScale: Number(e.target.value) })} />
         </Field>
+        <Field label={'Readout size ' + card.readoutScale.toFixed(2) + 'x'}>
+          <input type="range" min={0.8} max={2.4} step={0.02} value={card.readoutScale}
+            onChange={(e) => set({ readoutScale: Number(e.target.value) })} />
+        </Field>
+      </Panel>
+
+      <Panel title="Signature">
+        <Field label="Name">
+          <input value={card.brandName} placeholder="Your name"
+            onChange={(e) => set({ brandName: e.target.value })} />
+        </Field>
+        <label className="check">
+          <input type="checkbox" checked={card.brandMark} onChange={(e) => set({ brandMark: e.target.checked })} />
+          <span>Ladder mark</span>
+        </label>
+        <Field label="Placement">
+          <select value={card.brandPlace} onChange={(e) => set({ brandPlace: e.target.value as BrandPlace })}>
+            <option value="footer-right">Footer, right</option>
+            <option value="footer-left">Footer, left</option>
+            <option value="header-right">Top, right</option>
+            <option value="none">Hidden</option>
+          </select>
+        </Field>
       </Panel>
 
       <Panel title="Colour">
-        <Field label="Background">
+        <Field label="Palette">
           <select
-            value={card.background}
+            value={card.palette}
             onChange={(e) => {
-              const b = BACKGROUNDS.find((x) => x.id === (e.target.value as BackgroundId))!
-              set({ background: b.id, bg: b.bg, ink: b.ink, effect: b.effect })
+              const p = PALETTES.find((x) => x.id === (e.target.value as PaletteId))!
+              set({ palette: p.id, bg: p.bg, ink: p.ink, accent: p.accent, effect: p.effect, showGrid: p.grid })
             }}
           >
-            {BACKGROUNDS.map((b) => <option key={b.id} value={b.id}>{b.label}</option>)}
+            {PALETTES.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}
           </select>
         </Field>
         <Field label="Accent">

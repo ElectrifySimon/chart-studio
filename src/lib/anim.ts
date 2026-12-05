@@ -136,10 +136,11 @@ export async function recordWebp(
   background: string,
   onProgress?: (done: number, total: number) => void,
   holdFrames = 12,
+  scale = 1,
 ): Promise<{ blob: Blob; frames: number; w: number; h: number }> {
   const first = await frameBitmap(node, background)
-  const w = first.width
-  const h = first.height
+  const w = Math.round(first.width * scale)
+  const h = Math.round(first.height * scale)
   first.close()
 
   const cv = document.createElement('canvas')
@@ -170,7 +171,7 @@ export async function recordWebp(
     ctx.drawImage(bmp, 0, 0, w, h)
     bmp.close()
     const still = await new Promise<Blob>((resolve, reject) => {
-      cv.toBlob((b) => (b ? resolve(b) : reject(new Error('webp encode failed'))), 'image/webp', 0.9)
+      cv.toBlob((b) => (b ? resolve(b) : reject(new Error('webp encode failed'))), 'image/webp', 0.95)
     })
     const payload = framePayload(await still.arrayBuffer())
     lastPayload = payload

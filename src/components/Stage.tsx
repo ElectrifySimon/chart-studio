@@ -23,7 +23,7 @@ export function Stage({ w, h, children }: Props) {
     const ro = new ResizeObserver(fit)
     ro.observe(el)
     return () => ro.disconnect()
-  }, [w])
+  }, [w, h])
 
   return (
     <div className="stage" ref={box}>

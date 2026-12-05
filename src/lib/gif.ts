@@ -53,7 +53,7 @@ function ditherToPalette(data: Uint8ClampedArray, w: number, h: number, palette:
     cache.set(key, best)
     return best
   }
-  const amp = 0
+  const amp = 8
   for (let y = 0; y < h; y++) {
     const row = BAYER[y & 7]
     for (let x = 0; x < w; x++) {
@@ -72,17 +72,17 @@ export type GifResult = { blob: Blob; frames: number; w: number; h: number }
 
 type Pixels = { data: Uint8ClampedArray; w: number; h: number }
 
-async function framePixels(node: HTMLElement, setT: (t: number) => void, t: number): Promise<Pixels> {
+async function framePixels(node: HTMLElement, setT: (t: number) => void, t: number, scale = 1): Promise<Pixels> {
   setT(t)
   await nextPaint()
   const blob = await cardBlob(node, 'transparent')
   const bmp = await createImageBitmap(blob)
   const cv = document.createElement('canvas')
-  cv.width = bmp.width
-  cv.height = bmp.height
+  cv.width = Math.round(bmp.width * scale)
+  cv.height = Math.round(bmp.height * scale)
   const ctx = cv.getContext('2d', { willReadFrequently: true })
   if (!ctx) throw new Error('canvas unavailable')
-  ctx.drawImage(bmp, 0, 0)
+  ctx.drawImage(bmp, 0, 0, cv.width, cv.height)
   const { data } = ctx.getImageData(0, 0, bmp.width, bmp.height)
   bmp.close()
   return { data, w: cv.width, h: cv.height }
@@ -105,8 +105,9 @@ export async function recordGif(
   _background: string,
   onProgress?: (done: number, total: number) => void,
   holdMs = 2000,
+  scale = 1,
 ): Promise<GifResult> {
-  const last = await framePixels(node, setT, 1)
+  const last = await framePixels(node, setT, 1, scale)
   const palette = quantize(last.data, 256, { format: 'rgb565' })
   const gif = GIFEncoder()
   let w = last.w
@@ -118,7 +119,7 @@ export async function recordGif(
   }
 
   for (let i = 0; i < frames; i++) {
-    const pixels = await framePixels(node, setT, frames === 1 ? 1 : i / (frames - 1))
+    const pixels = await framePixels(node, setT, frames === 1 ? 1 : i / (frames - 1), scale)
     w = pixels.w
     h = pixels.h
     write(pixels, delayMs)
@@ -128,7 +129,7 @@ export async function recordGif(
   // one held frame with a long delay: same rest for the eye, a fraction of the bytes
   if (holdMs > 0) {
     await nextPaint()
-    write(await framePixels(node, setT, 1), holdMs)
+    write(await framePixels(node, setT, 1, scale), holdMs)
   }
   gif.finish()
   const bytes = gif.bytes()

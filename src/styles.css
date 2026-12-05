@@ -559,6 +559,13 @@ body{overflow-y:auto;overflow-x:hidden}
 .mobilebar{display:none}
 .scrim{display:none}
 
+/* the stage never takes its height from the card it contains, or the fit loops */
+@media (min-width:901px){
+  .main{height:calc(100dvh - 54px)}
+  .stage-wrap{min-height:0;overflow:hidden}
+  .stage{height:100%;min-height:0}
+}
+
 /* narrow desktop: keep both columns, give the plot the space */
 @media (min-width:901px) and (max-width:1180px){
   .main{grid-template-columns:minmax(0,1fr) 340px}
@@ -613,8 +620,11 @@ body{overflow-y:auto;overflow-x:hidden}
 .fig-head{margin:.34em 0 .22em;font-weight:700;letter-spacing:-.012em;color:var(--fig-ink)}
 .fig-unit{margin:0;color:var(--fig-muted);line-height:1.35}
 .fig-plot{flex:1;min-height:0;position:relative}
-.fig-foot{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:12px}
-.fig-source,.fig-by{color:var(--fig-muted)}
+.fig-foot{display:flex;align-items:baseline;gap:16px;margin-top:12px}
+.fig-source{flex:1;min-width:0;color:var(--fig-muted)}
+.fig-by{color:var(--fig-muted)}
+.fig-brand{display:inline-flex;align-items:center;white-space:nowrap;color:var(--fig-ink);font-weight:650;letter-spacing:-.005em}
+.fig-brand span:last-child{opacity:.92}
 .fig-pill{position:absolute;background:var(--fig-bg);border:1px solid;border-radius:6px;padding:3px 8px;
   font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap;box-shadow:0 8px 20px -12px rgba(15,23,42,.45)}
 .fig-frame{position:absolute;inset:0;border:1px solid rgba(15,23,42,.07);pointer-events:none;z-index:0}

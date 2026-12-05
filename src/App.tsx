@@ -1,0 +1,168 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { ControlRail } from './components/ControlRail'
+import { Stage } from './components/Stage'
+import { Topbar } from './components/Topbar'
+import { FigureCard } from './modes/FigureCard'
+import { cardBlob, copyPng, downloadBlob } from './lib/export'
+import { blobToJpeg, jpegsToPdf, type Jpeg } from './lib/pdf'
+import { recordGif } from './lib/gif'
+import { recordWebp } from './lib/anim'
+import { cardFrom, loadFigure } from './lib/figure'
+import { slug } from './lib/format'
+import { SEED } from './lib/seed'
+import { loadSaved, save } from './lib/store'
+import { DURATION } from './lib/timeline'
+import { DIMS, type Card, type FigureDoc } from './lib/types'
+
+export default function App() {
+  const saved = useMemo(loadSaved, [])
+  const [doc, setDoc] = useState<FigureDoc>(saved?.doc ?? SEED)
+  const [card, setCard] = useState<Card>(saved?.card ?? cardFrom(SEED))
+  const [t, setT] = useState(1)
+  const [busy, setBusy] = useState(false)
+  const [toast, setToast] = useState('')
+  const node = useRef<HTMLDivElement>(null)
+  const raf = useRef(0)
+  const dims = DIMS[card.format]
+
+  useEffect(() => { save(doc, card) }, [doc, card])
+
+  const replay = useCallback(() => {
+    cancelAnimationFrame(raf.current)
+    if (document.hidden) { setT(1); return }
+    const start = performance.now()
+    const loop = (now: number) => {
+      const p = Math.min(1, (now - start) / DURATION)
+      setT(p)
+      if (p < 1) raf.current = requestAnimationFrame(loop)
+    }
+    setT(0)
+    raf.current = requestAnimationFrame(loop)
+  }, [])
+
+  useEffect(() => { replay() }, [card.format, doc.sealed.id, replay])
+  useEffect(() => () => cancelAnimationFrame(raf.current), [])
+
+  useEffect(() => {
+    if (!toast) return
+    const id = window.setTimeout(() => setToast(''), 2600)
+    return () => window.clearTimeout(id)
+  }, [toast])
+
+  const set = (patch: Partial<Card>) => setCard((prev) => ({ ...prev, ...patch }))
+
+  const base = useMemo(
+    () => new Date().toISOString().slice(0, 10) + '-' + slug(card.headline || doc.sealed.id),
+    [card.headline, doc.sealed.id],
+  )
+
+  async function open(file: File) {
+    setBusy(true)
+    try {
+      const next = await loadFigure(file)
+      setDoc(next)
+      setCard(cardFrom(next))
+      setToast('Opened ' + next.sealed.id + ', ' + next.sealed.series.length + ' points sealed')
+    } catch (err) {
+      setToast('Refused: ' + (err instanceof Error ? err.message : String(err)))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  // dropping a figure anywhere on the window opens it
+  useEffect(() => {
+    const over = (e: DragEvent) => { e.preventDefault() }
+    const drop = (e: DragEvent) => {
+      e.preventDefault()
+      const f = e.dataTransfer?.files?.[0]
+      if (f) open(f)
+    }
+    window.addEventListener('dragover', over)
+    window.addEventListener('drop', drop)
+    return () => {
+      window.removeEventListener('dragover', over)
+      window.removeEventListener('drop', drop)
+    }
+  }, [])
+
+  async function onPng() {
+    if (!node.current) return
+    setBusy(true); setT(1)
+    try {
+      const blob = await cardBlob(node.current, card.bg)
+      downloadBlob(blob, base + '.png')
+      setToast('PNG saved at ' + dims.w * 2 + ' x ' + dims.h * 2)
+    } finally { setBusy(false) }
+  }
+
+  async function onCopy() {
+    if (!node.current) return
+    setBusy(true); setT(1)
+    try {
+      const blob = await cardBlob(node.current, card.bg)
+      const ok = await copyPng(blob)
+      if (!ok) downloadBlob(blob, base + '.png')
+      setToast(ok ? 'Image copied' : 'Clipboard blocked, downloaded instead')
+    } finally { setBusy(false) }
+  }
+
+  async function onGif() {
+    if (!node.current) return
+    setBusy(true)
+    try {
+      const r = await recordGif(node.current, setT, 36, 70, card.bg, (d, total) => setToast('GIF ' + d + '/' + total))
+      downloadBlob(r.blob, base + '.gif')
+      setToast('GIF saved, ' + r.frames + ' frames')
+    } catch (err) { setToast('GIF failed: ' + (err instanceof Error ? err.message : String(err))) }
+    finally { setBusy(false); setT(1) }
+  }
+
+  async function onWebp() {
+    if (!node.current) return
+    setBusy(true)
+    try {
+      const r = await recordWebp(node.current, setT, 36, 70, card.bg, (d, total) => setToast('WebP ' + d + '/' + total))
+      downloadBlob(r.blob, base + '.webp')
+      setToast('WebP saved, ' + r.frames + ' frames')
+    } catch (err) { setToast('WebP failed: ' + (err instanceof Error ? err.message : String(err))) }
+    finally { setBusy(false); setT(1) }
+  }
+
+  async function onPdf() {
+    if (!node.current) return
+    setBusy(true); setT(1)
+    try {
+      const blob = await cardBlob(node.current, card.bg)
+      const page: Jpeg = await blobToJpeg(blob, dims.w, dims.h)
+      downloadBlob(jpegsToPdf([page], dims.w, dims.h), base + '.pdf')
+      setToast('PDF saved')
+    } catch (err) { setToast('PDF failed: ' + (err instanceof Error ? err.message : String(err))) }
+    finally { setBusy(false) }
+  }
+
+  return (
+    <div className="app">
+      <Topbar
+        docName={doc.sealed.id}
+        busy={busy}
+        onOpen={open}
+        onReplay={replay}
+        onPng={onPng}
+        onCopy={onCopy}
+        onGif={onGif}
+        onWebp={onWebp}
+        onPdf={onPdf}
+      />
+      <main className="main">
+        <Stage w={dims.w} h={dims.h}>
+          <div ref={node} className="export-node">
+            <FigureCard sealed={doc.sealed} card={card} w={dims.w} h={dims.h} t={t} live />
+          </div>
+        </Stage>
+        <ControlRail card={card} sealed={doc.sealed} set={set} />
+      </main>
+      {toast ? <div className="toast">{toast}</div> : null}
+    </div>
+  )
+}

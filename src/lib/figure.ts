@@ -1,0 +1,70 @@
+import type { FigureDoc, Sealed, Card } from './types'
+import { CARD_DEFAULTS } from './types'
+
+/** Same string on both sides of the contract: "1955.00,3.22;1955.10,3.22;..." */
+export function fingerprint(series: [number, number][]): string {
+  return series.map((p) => p[0].toFixed(2) + ',' + p[1].toFixed(2)).join(';')
+}
+
+export async function sha256(text: string): Promise<string> {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('')
+}
+
+export async function hashSeries(series: [number, number][]): Promise<string> {
+  return sha256(fingerprint(series))
+}
+
+function isAxis(v: unknown): boolean {
+  const a = v as { min?: unknown; max?: unknown }
+  return !!a && typeof a.min === 'number' && typeof a.max === 'number'
+}
+
+function validate(doc: FigureDoc) {
+  const s = doc.sealed
+  if (!s) throw new Error('No sealed block: this is not a figure file')
+  if (s.schema !== 1) throw new Error('Schema ' + String(s.schema) + ': this studio reads schema 1')
+  if (!Array.isArray(s.series) || s.series.length < 2) throw new Error('sealed.series is missing or too short')
+  if (!isAxis(s.x) || !isAxis(s.y)) throw new Error('sealed.x or sealed.y imports are not a min and max')
+  if (!s.value) throw new Error('sealed.value is missing the number format')
+  if (!s.id) throw new Error('sealed.id is missing')
+}
+
+/** Reads a figure file and refuses it if the series under the card has moved. */
+export async function loadFigure(file: File): Promise<FigureDoc> {
+  let doc: FigureDoc
+  try {
+    doc = JSON.parse(await file.text()) as FigureDoc
+  } catch {
+    throw new Error('Not valid JSON')
+  }
+  validate(doc)
+  const now = await hashSeries(doc.sealed.series)
+  if (doc.sealed.hash && doc.sealed.hash !== now) {
+    throw new Error(
+      'Series hash mismatch: the numbers in this file are not the numbers the card was built on (' +
+        doc.sealed.hash.slice(0, 8) + ' expected, ' + now.slice(0, 8) + ' found)',
+    )
+  }
+  doc.sealed.hash = now
+  return doc
+}
+
+export function cardFrom(doc: FigureDoc): Card {
+  return { ...CARD_DEFAULTS, ...doc.card }
+}
+
+export function fmtValue(sealed: Sealed, v: number): string {
+  const n = v.toLocaleString('en-GB', {
+    minimumFractionDigits: sealed.value.decimals,
+    maximumFractionDigits: sealed.value.decimals,
+  })
+  return sealed.value.prefix + n + sealed.value.suffix
+}
+
+export function headText(sealed: Sealed, mode: Card['headPill'], x: number, y: number): string {
+  if (mode === 'none') return ''
+  const value = fmtValue(sealed, y)
+  if (mode === 'value') return value
+  return String(Math.round(x)) + '  \u00b7  ' + value
+}

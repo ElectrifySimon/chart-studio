@@ -1,0 +1,130 @@
+import { useEffect, useRef, useState } from 'react'
+import * as echarts from 'echarts/core'
+import { BarChart, LineChart, ScatterChart } from 'echarts/charts'
+import { GridComponent } from 'echarts/components'
+import { CanvasRenderer } from 'echarts/renderers'
+import { rgba } from '../lib/theme'
+import type { Card, Sealed } from '../lib/types'
+
+echarts.use([LineChart, BarChart, ScatterChart, GridComponent, CanvasRenderer])
+
+export type Head = { x: number; y: number; label: string } | null
+
+const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v)
+const FROM = 0.10
+const TO = 0.88
+
+type Props = {
+  sealed: Sealed
+  card: Card
+  t: number
+  onHead: (h: Head) => void
+  headLabel: (x: number, y: number) => string
+}
+
+/** The plot. The series is sliced to the reveal fraction; the axes never move. */
+export function FigureChart({ sealed, card, t, onHead, headLabel }: Props) {
+  const host = useRef<HTMLDivElement>(null)
+  const chart = useRef<echarts.ECharts | null>(null)
+  const [ready, setReady] = useState(0)
+
+  useEffect(() => {
+    if (!host.current) return
+    echarts.getInstanceByDom(host.current)?.dispose()
+    chart.current = echarts.init(host.current, undefined, { renderer: 'canvas', devicePixelRatio: 2 })
+    const ro = new ResizeObserver(() => chart.current?.resize())
+    ro.observe(host.current)
+    setReady((n) => n + 1)
+    return () => {
+      ro.disconnect()
+      chart.current?.dispose()
+      chart.current = null
+    }
+  }, [])
+
+  useEffect(() => {
+    const c = chart.current
+    if (!c) return
+    const { series, x, y, chartType } = sealed
+    const frac = clamp01((t - FROM) / (TO - FROM))
+    const n = series.length
+    const cut = chartType === 'bar' ? Math.max(1, Math.round(frac * n)) : Math.max(2, Math.round(frac * n))
+    const shown = series.slice(0, cut)
+    const last = shown[shown.length - 1]
+    const isArea = chartType === 'area'
+
+    const axisText = { color: rgba(card.ink, 0.55), fontSize: 13, fontFamily: 'inherit' }
+
+    c.setOption(
+      {
+        animation: false,
+        backgroundColor: 'transparent',
+        textStyle: { fontFamily: 'inherit' },
+        grid: { left: 6, right: 14, top: 18, bottom: 30, containLabel: true },
+        xAxis: {
+          type: chartType === 'bar' ? 'category' : 'value',
+          data: chartType === 'bar' ? series.map((p) => String(p[0])) : undefined,
+          min: chartType === 'bar' ? undefined : x.min,
+          max: chartType === 'bar' ? undefined : x.max,
+          interval: chartType === 'bar' ? undefined : x.step,
+          axisLine: { lineStyle: { color: rgba(card.ink, 0.18) } },
+          axisTick: { show: false },
+          splitLine: { show: false },
+          axisLabel: {
+            ...axisText,
+            formatter: (v: number | string) => (chartType === 'bar' ? String(v) : String(Math.round(Number(v)))),
+          },
+        },
+        yAxis: {
+          type: 'value',
+          min: y.min,
+          max: y.max,
+          interval: y.step,
+          axisLine: { show: false },
+          axisTick: { show: false },
+          splitLine: { show: card.showGrid, lineStyle: { color: rgba(card.ink, 0.09) } },
+          axisLabel: { ...axisText, formatter: (v: number) => String(Math.round(v)) },
+        },
+        series: [
+          {
+            type: chartType === 'bar' ? 'bar' : isArea ? 'line' : 'line',
+            data: chartType === 'bar' ? shown.map((p, i) => (i < cut - 1 ? p[1] : p[1])) : shown,
+            smooth: false,
+            symbol: 'none',
+            lineStyle: { color: card.accent, width: 3 },
+            itemStyle: { color: card.accent, borderRadius: chartType === 'bar' ? [3, 3, 0, 0] : 0 },
+            barMaxWidth: 34,
+            areaStyle: isArea
+              ? {
+                  color: {
+                    type: 'linear', x: 0, y: 0, x2: 0, y2: 1,
+                    colorStops: [
+                      { offset: 0, color: rgba(card.accent, 0.22) },
+                      { offset: 1, color: rgba(card.accent, 0.02) },
+                    ],
+                  },
+                }
+              : undefined,
+          },
+          {
+            type: 'scatter',
+            symbolSize: 9,
+            data: chartType === 'bar' ? [] : [last],
+            itemStyle: { color: card.accent, borderColor: card.bg, borderWidth: 2 },
+            silent: true,
+            z: 5,
+          },
+        ],
+      },
+      true,
+    )
+
+    const px = chartType === 'bar'
+      ? c.convertToPixel({ gridIndex: 0 }, [cut - 1, last[1]])
+      : c.convertToPixel({ gridIndex: 0 }, [last[0], last[1]])
+    if (Array.isArray(px)) onHead({ x: px[0] as number, y: px[1] as number, label: headLabel(last[0], last[1]) })
+    else onHead(null)
+  }, [sealed, card, t, ready, onHead, headLabel])
+
+  return <div ref={host} style={{ width: '100%', height: '100%' }} />
+}

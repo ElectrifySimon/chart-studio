@@ -11,8 +11,12 @@ echarts.use([LineChart, BarChart, ScatterChart, GridComponent, CanvasRenderer])
 export type Head = { x: number; y: number; label: string } | null
 
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v)
-const FROM = 0.10
-const TO = 0.88
+// the card reads in order: kicker, headline, unit line, axes, then the stroke.
+// The stroke still begins at the left end of the x axis.
+const AXIS_IN = 0.22
+const AXIS_OUT = 0.29
+const FROM = 0.29
+const TO = 1
 
 type Props = {
   sealed: Sealed
@@ -66,7 +70,8 @@ export function FigureChart({ sealed, card, u, t, onHead, headLabel }: Props) {
       const a = series[i0]
       const b = series[Math.min(n - 1, i0 + 1)]
       if (a && b && f > 0) shown.push([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f])
-      if (shown.length < 2) shown = series.slice(0, 2)
+      // one point is enough at the start: the dot marks the axis origin
+      if (shown.length < 1) shown = series.slice(0, 1)
     }
     const last = shown[shown.length - 1]
     const isArea = chartType === 'area'
@@ -78,7 +83,7 @@ export function FigureChart({ sealed, card, u, t, onHead, headLabel }: Props) {
     const family = getComputedStyle(host.current as HTMLElement).fontFamily || 'sans-serif'
     // the axes arrive with the copy, not before it: ten steps is a fade the eye reads
     // as continuous, and each step is cheap because the option is only rebuilt on change
-    const fadeStep = Math.round(clamp01((t - 0.03) / 0.08) * 10)
+    const fadeStep = Math.round(clamp01((t - AXIS_IN) / (AXIS_OUT - AXIS_IN)) * 10)
     const fade = fadeStep / 10
     const axisText = { color: rgba(card.ink, 0.82 * fade), fontSize: tick, fontWeight: 500, fontFamily: family }
 

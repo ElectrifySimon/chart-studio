@@ -13,9 +13,9 @@ export type Head = { x: number; y: number; label: string } | null
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v)
 // the card reads in order: kicker, headline, unit line, axes, then the stroke.
 // The stroke still begins at the left end of the x axis.
-const AXIS_IN = 0.22
-const AXIS_OUT = 0.29
-const FROM = 0.29
+const AXIS_IN = 0.17
+const AXIS_OUT = 0.25
+const FROM = 0.25
 const TO = 1
 
 type Props = {

@@ -54,7 +54,6 @@ export function FigureCard({ sealed, card, w, h, t, live }: Props) {
     >
       <div className="fig-top" style={text(0, 0.18)}>
         <span className="fig-kicker">{card.kicker}</span>
-        {card.brandPlace === 'header-right' ? brand : card.date ? <span className="fig-date">{card.date}</span> : null}
       </div>
 
       <h1 className="fig-head" style={{ fontSize: headSize, lineHeight: 1.16, ...text(0.04, 0.26) }}>
@@ -87,9 +86,8 @@ export function FigureCard({ sealed, card, w, h, t, live }: Props) {
       <div className="fig-foot" style={text(0.5, 0.62)}>
         <span className="fig-source" style={{ fontSize: Math.round(13 * u) }}>
           {card.source}
-          {card.where ? ' \u00b7 ' + card.where : ''}
         </span>
-        {card.brandPlace === 'footer-left' || card.brandPlace === 'footer-right' ? brand : null}
+        {card.brandPlace === 'footer-right' ? brand : null}
       </div>
 
       {live ? <div className="fig-frame" /> : null}

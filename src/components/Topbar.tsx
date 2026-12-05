@@ -41,7 +41,8 @@ export function Topbar(props: {
           <svg viewBox="0 0 100 100" width="18" height="18"><rect x="14" y="52" width="18" height="36" rx="5" fill="currentColor"/><rect x="41" y="30" width="18" height="58" rx="5" fill="currentColor"/><rect x="68" y="8" width="18" height="80" rx="5" fill="currentColor"/></svg>
         </span>
         <span className="topbar__name">Chart studio</span>
-        <span className="topbar__doc">{props.docName || 'no figure open'}</span>
+        <span className="topbar__build" title="build time">{__BUILD__}</span>
+          <span className="topbar__doc">{props.docName || 'no figure open'}</span>
       </div>
 
       <div className="topbar__acts">

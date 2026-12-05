@@ -44,6 +44,8 @@ export function cardVars(c: Card): CSSProperties {
     ['--fig-bg' as string]: c.bg,
     ['--fig-muted' as string]: rgba(c.ink, dark ? 0.72 : 0.55),
     ['--fig-line' as string]: rgba(c.ink, dark ? 0.16 : 0.12),
+    // texture ink, deliberately stronger than the gridline colour
+    ['--fig-tex' as string]: rgba(c.ink, dark ? 0.4 : 0.3),
     ['--fig-font' as string]: fontStack(c.font),
   }
 }

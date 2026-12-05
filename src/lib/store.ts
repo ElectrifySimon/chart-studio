@@ -9,7 +9,14 @@ type Saved = { doc: FigureDoc; card: Card }
 export function loadSaved(): Saved | null {
   try {
     const raw = localStorage.getItem(KEY)
-    return raw ? (JSON.parse(raw) as Saved) : null
+    if (!raw) return null
+    const saved = JSON.parse(raw) as Saved
+    // footer-left was the source's place; a card saved with it goes back to the right
+    const place = (saved.card as unknown as { brandPlace?: string }).brandPlace
+    if (place === 'footer-left') saved.card.brandPlace = 'footer-right'
+    delete (saved.card as unknown as { date?: string }).date
+    delete (saved.card as unknown as { where?: string }).where
+    return saved
   } catch {
     return null
   }

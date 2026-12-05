@@ -1,9 +1,12 @@
 export type ChartType = 'line' | 'area' | 'bar'
 export type Format = '4:5' | '1:1' | '16:9'
 export type FontId = 'inter' | 'grotesk' | 'serif' | 'mono' | 'system'
-export type Effect = 'none' | 'grid' | 'dots' | 'wash'
+export type Effect =
+  | 'none' | 'grid' | 'dots' | 'wash'
+  | 'grain' | 'hatch' | 'glow' | 'vignette' | 'blueprint' | 'rules' | 'columns'
+  | 'spotlight' | 'duotone'
 export type HeadPill = 'year-value' | 'value' | 'none'
-export type BrandPlace = 'footer-right' | 'footer-left' | 'header-right' | 'none'
+export type BrandPlace = 'footer-right' | 'header-right' | 'none'
 export type PaletteId =
   | 'paper' | 'paper-grid' | 'paper-dots'
   | 'white' | 'amber-wash'
@@ -49,9 +52,18 @@ export const FONTS: { id: FontId; label: string; stack: string }[] = [
 
 export const EFFECTS: { id: Effect; label: string }[] = [
   { id: 'none', label: 'Plain' },
-  { id: 'grid', label: 'Grid' },
+  { id: 'grid', label: 'Grid, 32 px' },
+  { id: 'blueprint', label: 'Blueprint, fine grid' },
   { id: 'dots', label: 'Dots' },
-  { id: 'wash', label: 'Wash' },
+  { id: 'rules', label: 'Ruled lines' },
+  { id: 'columns', label: 'Columns' },
+  { id: 'hatch', label: 'Diagonal hatch' },
+  { id: 'wash', label: 'Accent wash, top right' },
+  { id: 'glow', label: 'Accent glow, bottom left' },
+  { id: 'grain', label: 'Grain' },
+  { id: 'vignette', label: 'Vignette' },
+  { id: 'spotlight', label: 'Accent spotlight' },
+  { id: 'duotone', label: 'Duotone sweep' },
 ]
 
 // Ladder brand: amber accent, graphite ink, paper ground
@@ -77,9 +89,7 @@ export type Card = {
   headline: string
   unit: string
   source: string
-  date: string
   who: string
-  where: string
   accent: string
   ink: string
   bg: string
@@ -105,9 +115,7 @@ export const CARD_DEFAULTS: Card = {
   headline: '',
   unit: '',
   source: '',
-  date: '',
   who: '',
-  where: '',
   accent: '#FFB020',
   ink: '#0E1116',
   bg: '#F4F5F2',

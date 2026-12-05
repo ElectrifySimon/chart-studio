@@ -1,8 +1,8 @@
 import { useMemo } from 'react'
 import { contrast } from '../lib/theme'
 import {
-  ACCENTS, FONTS, FORMATS, PALETTES,
-  type BrandPlace, type Card, type Format, type PaletteId, type Sealed,
+  ACCENTS, EFFECTS, FONTS, FORMATS, PALETTES,
+  type BrandPlace, type Card, type Effect, type Format, type PaletteId, type Sealed,
 } from '../lib/types'
 
 const words = (s: string) => (s.trim() ? s.trim().split(/\s+/).length : 0)
@@ -104,7 +104,6 @@ export function ControlRail(props: {
         <Field label="Placement">
           <select value={card.brandPlace} onChange={(e) => set({ brandPlace: e.target.value as BrandPlace })}>
             <option value="footer-right">Footer, right</option>
-            <option value="footer-left">Footer, left</option>
             <option value="header-right">Top, right</option>
             <option value="none">Hidden</option>
           </select>
@@ -121,6 +120,11 @@ export function ControlRail(props: {
             }}
           >
             {PALETTES.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}
+          </select>
+        </Field>
+        <Field label="Texture">
+          <select value={card.effect} onChange={(e) => set({ effect: e.target.value as Effect })}>
+            {EFFECTS.map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}
           </select>
         </Field>
         <Field label="Accent">

@@ -483,6 +483,7 @@ body{overflow-y:auto;overflow-x:hidden}
 .topbar__brand{display:flex;align-items:center;gap:10px;min-width:0}
 .topbar__mark{color:var(--ui);display:flex;align-items:center}
 .topbar__name{font-family:'Space Grotesk',ui-sans-serif,system-ui,sans-serif;font-weight:700;font-size:15px;letter-spacing:.01em}
+.topbar__build{font:500 10px/1 var(--mono);color:rgba(244,245,242,.34);letter-spacing:.04em;white-space:nowrap}
 .topbar__doc{font-family:ui-monospace,monospace;font-size:11.5px;color:var(--muted);letter-spacing:.04em;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px;padding-left:10px;border-left:1px solid var(--line)}
 .topbar__acts{display:flex;align-items:center;gap:8px;flex:0 0 auto}
@@ -569,7 +570,8 @@ body{overflow-y:auto;overflow-x:hidden}
 /* narrow desktop: keep both columns, give the plot the space */
 @media (min-width:901px) and (max-width:1180px){
   .main{grid-template-columns:minmax(0,1fr) 340px}
-  .topbar__doc{max-width:150px}
+  .topbar__build{font:500 10px/1 var(--mono);color:rgba(244,245,242,.34);letter-spacing:.04em;white-space:nowrap}
+.topbar__doc{max-width:150px}
 }
 
 /* --------------------------------------------------------------- tablet ---- */
@@ -589,7 +591,8 @@ body{overflow-y:auto;overflow-x:hidden}
 /* --------------------------------------------------------------- mobile ---- */
 @media (max-width:760px){
   .topbar{padding:9px 12px;gap:8px}
-  .topbar__doc{display:none}
+  .topbar__build{font:500 10px/1 var(--mono);color:rgba(244,245,242,.34);letter-spacing:.04em;white-space:nowrap}
+.topbar__doc{display:none}
   .topbar__name{font-size:14px}
   .topbar .btn{padding:7px 11px;font-size:12px}
   .topbar .btn.replay{display:none}
@@ -635,5 +638,31 @@ body{overflow-y:auto;overflow-x:hidden}
   background-size:32px 32px}
 .eff-dots::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.7;
   background-image:radial-gradient(var(--fig-line) 1px,transparent 1px);background-size:18px 18px}
+.eff-blueprint::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.9;
+  background-image:linear-gradient(var(--fig-tex) 1px,transparent 1px),linear-gradient(90deg,var(--fig-tex) 1px,transparent 1px);
+  background-size:16px 16px}
+.eff-rules::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(var(--fig-tex) 1px,transparent 1px);background-size:100% 26px}
+.eff-columns::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(90deg,var(--fig-tex) 1px,transparent 1px);background-size:6% 100%}
+.eff-hatch::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:repeating-linear-gradient(45deg,var(--fig-tex) 0 2px,transparent 2px 12px)}
+.eff-glow::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(70% 55% at 0% 100%,color-mix(in srgb,var(--fig-accent) 18%,transparent),transparent 68%)}
+.eff-grain::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.28;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='140' height='140' filter='url(%23n)' opacity='0.5'/></svg>");
+  background-size:140px 140px;mix-blend-mode:multiply}
+.eff-spotlight::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(58% 46% at 50% 0%,color-mix(in srgb,var(--fig-accent) 26%,transparent),transparent 72%)}
+.eff-duotone::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(118deg,color-mix(in srgb,var(--fig-accent) 20%,transparent) 0%,transparent 46%,color-mix(in srgb,var(--fig-ink) 10%,transparent) 100%)}
+.eff-vignette::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
+  box-shadow:inset 0 0 120px 40px rgba(14,17,22,.14);border-radius:inherit}
+
+/* pattern textures fade under the headline so the type sits on clean paper */
+.eff-grid::before,.eff-blueprint::before,.eff-dots::before,.eff-rules::before,.eff-columns::before,.eff-hatch::before{
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 12%,#000 26%);
+  mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 12%,#000 26%)}
+
 .eff-wash::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
   background:radial-gradient(75% 55% at 100% 0%,color-mix(in srgb,var(--fig-accent) 14%,transparent),transparent 70%)}

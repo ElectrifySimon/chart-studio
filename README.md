@@ -22,11 +22,12 @@
 ## What it does
 
 - Open a `figure.json` and the chart appears on a card, drawn once from left to right.
-- Rewrite the card around it: kicker, headline, unit line, source, date, byline, accent, background, typeface, headline size, gridlines, head readout.
-- Nine grounds, all from the Ladder palette: white, paper, paper with grid or dots, amber wash, graphite, graphite grid, panel, panel with amber wash.
+- Rewrite the card around it: kicker, headline, unit line, source, date, palette, typeface, headline size, readout size, gridlines, head readout.
+- One palette control swaps ground, ink, accent, texture and gridlines together: paper, paper grid, paper dots, white, amber wash, graphite, graphite grid, panel, panel amber wash.
 - The series cannot be edited. Each file carries a SHA-256 of its numbers and the studio refuses one whose numbers have moved.
-- Two sizes only, 4:5 at 1080 by 1350 and 1:1 at 1080 square, because these cards are made for a feed, not for a slide.
-- Export PNG at 2x, copy to clipboard, GIF or WebP of the reveal, or a PDF.
+- Three sizes: 4:5 at 1080 by 1350, 1:1 at 1080 square, 16:9 at 1600 by 900.
+- A signature block: your name, the Ladder mark, placed footer left, footer right or top right.
+- Export PNG at 2x, copy to clipboard, GIF or WebP of the reveal, or a PDF. The animated exports sample 150 frames at 70 ms, so a reveal runs about ten and a half seconds.
 - Live checks while you type: headline over 20 words, source with no year in brackets, unit line with no unit, ink or accent under 4.5:1.
 
 ## Run it

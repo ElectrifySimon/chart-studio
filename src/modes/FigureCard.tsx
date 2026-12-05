@@ -61,7 +61,7 @@ export function FigureCard({ sealed, card, w, h, t, live }: Props) {
         {card.headline}
       </h1>
       {card.unit ? (
-        <p className="fig-unit" style={{ fontSize: Math.round(18 * u * unitScale), ...text(0.08, 0.18) }}>{card.unit}</p>
+        <p className="fig-unit" style={{ fontSize: Math.round(18 * u * unitScale), ...text(0.10, 0.17) }}>{card.unit}</p>
       ) : null}
 
       <div className="fig-plot" style={{ marginTop: Math.round(18 * u) }}>

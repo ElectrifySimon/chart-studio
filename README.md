@@ -17,10 +17,13 @@
   <img src="assets/screenshot.png" alt="Screenshot of Chart studio" width="900">
 </p>
 
+<p align="center"><sub>Interface, mark and palette follow the Ladder brand: graphite <code>#0E1116</code>, amber <code>#FFB020</code>, paper <code>#F4F5F2</code>, Space Grotesk and Inter.</sub></p>
+
 ## What it does
 
 - Open a `figure.json` and the chart appears on a card, drawn once from left to right.
 - Rewrite the card around it: kicker, headline, unit line, source, date, byline, accent, background, typeface, headline size, gridlines, head readout.
+- Nine grounds, all from the Ladder palette: white, paper, paper with grid or dots, amber wash, graphite, graphite grid, panel, panel with amber wash.
 - The series cannot be edited. Each file carries a SHA-256 of its numbers and the studio refuses one whose numbers have moved.
 - Two sizes only, 4:5 at 1080 by 1350 and 1:1 at 1080 square, because these cards are made for a feed, not for a slide.
 - Export PNG at 2x, copy to clipboard, GIF or WebP of the reveal, or a PDF.

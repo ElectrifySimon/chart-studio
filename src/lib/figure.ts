@@ -16,6 +16,18 @@ export async function hashSeries(series: [number, number][]): Promise<string> {
   return sha256(fingerprint(series))
 }
 
+/** A race hashes every entity at every step, to two decimals, in file order. */
+export function fingerprintFrames(frames: { t: number; values: { name: string; value: number }[] }[]): string {
+  return frames
+    .map((f) => f.t.toFixed(2) + ':' + f.values.map((v) => v.name + '=' + v.value.toFixed(2)).join('|'))
+    .join(';')
+}
+
+/** A sankey hashes its ribbons, which are the numbers the widths encode. */
+export function fingerprintLinks(links: { source: string; target: string; value: number }[]): string {
+  return links.map((l) => l.source + '>' + l.target + '=' + l.value.toFixed(2)).join(';')
+}
+
 function isAxis(v: unknown): boolean {
   const a = v as { min?: unknown; max?: unknown }
   return !!a && typeof a.min === 'number' && typeof a.max === 'number'
@@ -24,8 +36,16 @@ function isAxis(v: unknown): boolean {
 function validate(doc: FigureDoc) {
   const s = doc.sealed
   if (!s) throw new Error('No sealed block: this is not a figure file')
-  if (s.schema !== 1) throw new Error('Schema ' + String(s.schema) + ': this studio reads schema 1')
-  if (!Array.isArray(s.series) || s.series.length < 2) throw new Error('sealed.series is missing or too short')
+  if (s.schema !== 1 && s.schema !== 2) throw new Error('Schema ' + String(s.schema) + ': this studio reads schema 1 and 2')
+  if (s.chartType === 'race') {
+    if (!Array.isArray(s.frames) || s.frames.length < 2) throw new Error('a race needs sealed.frames, two steps or more')
+    if (!s.frames.every((f) => Array.isArray(f.values) && f.values.length > 1)) throw new Error('a race frame needs two entities or more')
+  } else if (s.chartType === 'sankey') {
+    if (!Array.isArray(s.nodes) || s.nodes.length < 2) throw new Error('a sankey needs sealed.nodes')
+    if (!Array.isArray(s.links) || s.links.length < 1) throw new Error('a sankey needs sealed.links')
+  } else if (!Array.isArray(s.series) || s.series.length < 2) {
+    throw new Error('sealed.series is missing or too short')
+  }
   if (!isAxis(s.x) || !isAxis(s.y)) throw new Error('sealed.x or sealed.y imports are not a min and max')
   if (!s.value) throw new Error('sealed.value is missing the number format')
   if (!s.id) throw new Error('sealed.id is missing')
@@ -40,7 +60,14 @@ export async function readFigure(text: string): Promise<FigureDoc> {
     throw new Error('Not valid JSON')
   }
   validate(doc)
-  const now = await hashSeries(doc.sealed.series)
+  const s = doc.sealed
+  const now = await sha256(
+    s.chartType === 'race'
+      ? fingerprintFrames(s.frames || [])
+      : s.chartType === 'sankey'
+        ? fingerprintLinks(s.links || [])
+        : fingerprint(s.series),
+  )
   if (doc.sealed.hash && doc.sealed.hash !== now) {
     throw new Error(
       'Series hash mismatch: the numbers in this file are not the numbers the card was built on (' +

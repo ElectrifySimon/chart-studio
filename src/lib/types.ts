@@ -1,4 +1,4 @@
-export type ChartType = 'line' | 'area' | 'bar'
+export type ChartType = 'line' | 'area' | 'bar' | 'race' | 'sankey'
 export type Format = '4:5' | '1:1' | '9:16' | '16:9'
 export type FontId = 'inter' | 'grotesk' | 'serif' | 'mono' | 'system'
 export type Effect =
@@ -96,15 +96,27 @@ export const GROUNDS = ['#FFFFFF', '#F4F5F2', '#0E1116', '#151A21']
 export type Axis = { min: number; max: number; step: number }
 
 /** Authored by the chart kit, read only here. */
+export type RaceFrame = { t: number; values: { name: string; value: number }[] }
+export type SankeyLink = { source: string; target: string; value: number }
+
 export type Sealed = {
   id: string
-  schema: 1
+  schema: 1 | 2
   chartType: ChartType
+  /** line, area and bar read this; a race and a sankey carry their own payloads */
   series: [number, number][]
   x: Axis
   y: Axis
   value: { prefix: string; suffix: string; decimals: number }
   hash: string
+  /** race: one snapshot per step, entities named, values compared across the same step */
+  frames?: RaceFrame[]
+  /** sankey: nodes, links, and the column each node sits in */
+  nodes?: { name: string }[]
+  links?: SankeyLink[]
+  depth?: Record<string, number>
+  /** the entity the chart argues about, drawn in the accent */
+  highlight?: string
 }
 
 export type Card = {

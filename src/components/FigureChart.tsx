@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import * as echarts from 'echarts/core'
-import { BarChart, LineChart, ScatterChart } from 'echarts/charts'
+import { BarChart, LineChart, ScatterChart, SankeyChart } from 'echarts/charts'
 import { GridComponent } from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
 import { rgba } from '../lib/theme'
+import { raceOption, sankeyOption } from '../lib/special'
 import type { Card, Sealed } from '../lib/types'
 
-echarts.use([LineChart, BarChart, ScatterChart, GridComponent, CanvasRenderer])
+echarts.use([LineChart, BarChart, ScatterChart, SankeyChart, GridComponent, CanvasRenderer])
 
 export type Head = { x: number; y: number; label: string } | null
 
@@ -57,6 +58,16 @@ export function FigureChart({ sealed, card, u, t, onHead, headLabel }: Props) {
     const c = chart.current
     if (!c) return
     const { series, x, y, chartType } = sealed
+    if (chartType === 'race' || chartType === 'sankey') {
+      const family = getComputedStyle(host.current as HTMLElement).fontFamily || 'sans-serif'
+      const tick = Math.max(10, Math.round(13 * u * (card.axisScale || 1)))
+      c.setOption(
+        (chartType === 'race' ? raceOption : sankeyOption)(sealed, card, u, t, family, tick) as never,
+        true,
+      )
+      onHead(null)
+      return
+    }
     const frac = clamp01((t - FROM) / (TO - FROM))
     const n = series.length
     // Bars step by whole category, but a line should crawl: the head is placed on a

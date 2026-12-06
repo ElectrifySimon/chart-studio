@@ -18,7 +18,13 @@ import { DIMS, type Card, type FigureDoc } from './lib/types'
 
 const mb = (n: number) => (n / 1048576).toFixed(1) + ' MB'
 
-export default function App() {
+function countSealed(s: { chartType: string; series: unknown[]; frames?: unknown[]; links?: unknown[] }): string {
+  if (s.chartType === 'race') return String((s.frames || []).length) + ' steps'
+  if (s.chartType === 'sankey') return String((s.links || []).length) + ' ribbons'
+  return String(s.series.length) + ' points'
+}
+
+function App() {
   // a link can carry a figure, which beats whatever this browser last saved
   const linked = useMemo(() => new URLSearchParams(location.search).get('fig'), [])
   const saved = useMemo(() => (linked ? null : loadSaved()), [linked])
@@ -64,7 +70,7 @@ export default function App() {
       const next = await readFigure(await r.text())
       setDoc(next)
       setCard(cardFrom(next))
-      setToast('Opened ' + next.sealed.id + ', ' + next.sealed.series.length + ' points sealed')
+      setToast('Opened ' + next.sealed.id + ', ' + countSealed(next.sealed) + ' sealed')
     } catch (e) {
       setToast('Refused: ' + (e instanceof Error ? e.message : String(e)))
     } finally {
@@ -105,7 +111,7 @@ export default function App() {
       const next = await loadFigure(file)
       setDoc(next)
       setCard(cardFrom(next))
-      setToast('Opened ' + next.sealed.id + ', ' + next.sealed.series.length + ' points sealed')
+      setToast('Opened ' + next.sealed.id + ', ' + countSealed(next.sealed) + ' sealed')
     } catch (err) {
       setToast('Refused: ' + (err instanceof Error ? err.message : String(err)))
     } finally {
@@ -244,3 +250,5 @@ export default function App() {
     </div>
   )
 }
+
+export default App

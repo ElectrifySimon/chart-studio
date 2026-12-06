@@ -1,0 +1,6662 @@
+{
+ "schema": 1,
+ "sealed": {
+  "id": "eu-da-price-race-20261206",
+  "schema": 2,
+  "chartType": "race",
+  "series": [],
+  "x": {
+   "min": 0,
+   "max": 96,
+   "step": 24
+  },
+  "y": {
+   "min": 0,
+   "max": 900,
+   "step": 100
+  },
+  "value": {
+   "prefix": "",
+   "suffix": "eur",
+   "decimals": 0
+  },
+  "hash": "90bfe149d3642979d014b7cba8ac9fac99609108910555177d0f5bac23aa3e61",
+  "frames": [
+   {
+    "t": 0.0,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 248.0
+     },
+     {
+      "name": "France",
+      "value": 245.56
+     },
+     {
+      "name": "Netherlands",
+      "value": 236.87
+     },
+     {
+      "name": "Belgium",
+      "value": 243.82
+     },
+     {
+      "name": "Austria",
+      "value": 247.43
+     },
+     {
+      "name": "Poland",
+      "value": 226.29
+     },
+     {
+      "name": "Czechia",
+      "value": 247.88
+     },
+     {
+      "name": "Denmark West",
+      "value": 220.58
+     },
+     {
+      "name": "Denmark East",
+      "value": 224.63
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 120.75
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 204.26
+     },
+     {
+      "name": "Norway NO2",
+      "value": 212.99
+     },
+     {
+      "name": "Finland",
+      "value": 4.89
+     },
+     {
+      "name": "Spain",
+      "value": 242.6
+     },
+     {
+      "name": "Switzerland",
+      "value": 249.29
+     },
+     {
+      "name": "Hungary",
+      "value": 247.7
+     }
+    ]
+   },
+   {
+    "t": 0.25,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 240.76
+     },
+     {
+      "name": "France",
+      "value": 240.18
+     },
+     {
+      "name": "Netherlands",
+      "value": 238.1
+     },
+     {
+      "name": "Belgium",
+      "value": 239.76
+     },
+     {
+      "name": "Austria",
+      "value": 240.63
+     },
+     {
+      "name": "Poland",
+      "value": 172.99
+     },
+     {
+      "name": "Czechia",
+      "value": 240.73
+     },
+     {
+      "name": "Denmark West",
+      "value": 234.26
+     },
+     {
+      "name": "Denmark East",
+      "value": 238.56
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 109.99
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 186.47
+     },
+     {
+      "name": "Norway NO2",
+      "value": 213.84
+     },
+     {
+      "name": "Finland",
+      "value": 4.77
+     },
+     {
+      "name": "Spain",
+      "value": 240.18
+     },
+     {
+      "name": "Switzerland",
+      "value": 244.49
+     },
+     {
+      "name": "Hungary",
+      "value": 240.69
+     }
+    ]
+   },
+   {
+    "t": 0.5,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 238.36
+     },
+     {
+      "name": "France",
+      "value": 237.7
+     },
+     {
+      "name": "Netherlands",
+      "value": 235.83
+     },
+     {
+      "name": "Belgium",
+      "value": 237.22
+     },
+     {
+      "name": "Austria",
+      "value": 238.21
+     },
+     {
+      "name": "Poland",
+      "value": 167.33
+     },
+     {
+      "name": "Czechia",
+      "value": 238.32
+     },
+     {
+      "name": "Denmark West",
+      "value": 233.32
+     },
+     {
+      "name": "Denmark East",
+      "value": 237.6
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 138.27
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 233.45
+     },
+     {
+      "name": "Norway NO2",
+      "value": 213.6
+     },
+     {
+      "name": "Finland",
+      "value": 4.88
+     },
+     {
+      "name": "Spain",
+      "value": 237.7
+     },
+     {
+      "name": "Switzerland",
+      "value": 240.81
+     },
+     {
+      "name": "Hungary",
+      "value": 238.27
+     }
+    ]
+   },
+   {
+    "t": 0.75,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 234.16
+     },
+     {
+      "name": "France",
+      "value": 233.11
+     },
+     {
+      "name": "Netherlands",
+      "value": 230.14
+     },
+     {
+      "name": "Belgium",
+      "value": 232.34
+     },
+     {
+      "name": "Austria",
+      "value": 233.91
+     },
+     {
+      "name": "Poland",
+      "value": 128.46
+     },
+     {
+      "name": "Czechia",
+      "value": 234.09
+     },
+     {
+      "name": "Denmark West",
+      "value": 226.16
+     },
+     {
+      "name": "Denmark East",
+      "value": 230.31
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 136.16
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 229.73
+     },
+     {
+      "name": "Norway NO2",
+      "value": 213.3
+     },
+     {
+      "name": "Finland",
+      "value": 4.69
+     },
+     {
+      "name": "Spain",
+      "value": 233.11
+     },
+     {
+      "name": "Switzerland",
+      "value": 236.12
+     },
+     {
+      "name": "Hungary",
+      "value": 234.02
+     }
+    ]
+   },
+   {
+    "t": 1.0,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 239.49
+     },
+     {
+      "name": "France",
+      "value": 239.49
+     },
+     {
+      "name": "Netherlands",
+      "value": 239.49
+     },
+     {
+      "name": "Belgium",
+      "value": 239.49
+     },
+     {
+      "name": "Austria",
+      "value": 239.49
+     },
+     {
+      "name": "Poland",
+      "value": 159.22
+     },
+     {
+      "name": "Czechia",
+      "value": 239.49
+     },
+     {
+      "name": "Denmark West",
+      "value": 239.49
+     },
+     {
+      "name": "Denmark East",
+      "value": 243.89
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 138.72
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 233.89
+     },
+     {
+      "name": "Norway NO2",
+      "value": 214.32
+     },
+     {
+      "name": "Finland",
+      "value": 4.91
+     },
+     {
+      "name": "Spain",
+      "value": 233.71
+     },
+     {
+      "name": "Switzerland",
+      "value": 241.58
+     },
+     {
+      "name": "Hungary",
+      "value": 239.49
+     }
+    ]
+   },
+   {
+    "t": 1.25,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 232.89
+     },
+     {
+      "name": "France",
+      "value": 232.89
+     },
+     {
+      "name": "Netherlands",
+      "value": 232.89
+     },
+     {
+      "name": "Belgium",
+      "value": 232.89
+     },
+     {
+      "name": "Austria",
+      "value": 232.89
+     },
+     {
+      "name": "Poland",
+      "value": 191.11
+     },
+     {
+      "name": "Czechia",
+      "value": 232.89
+     },
+     {
+      "name": "Denmark West",
+      "value": 232.89
+     },
+     {
+      "name": "Denmark East",
+      "value": 232.9
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 126.28
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 213.0
+     },
+     {
+      "name": "Norway NO2",
+      "value": 214.02
+     },
+     {
+      "name": "Finland",
+      "value": 4.69
+     },
+     {
+      "name": "Spain",
+      "value": 228.04
+     },
+     {
+      "name": "Switzerland",
+      "value": 237.98
+     },
+     {
+      "name": "Hungary",
+      "value": 232.89
+     }
+    ]
+   },
+   {
+    "t": 1.5,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 230.46
+     },
+     {
+      "name": "France",
+      "value": 230.46
+     },
+     {
+      "name": "Netherlands",
+      "value": 230.46
+     },
+     {
+      "name": "Belgium",
+      "value": 230.46
+     },
+     {
+      "name": "Austria",
+      "value": 230.46
+     },
+     {
+      "name": "Poland",
+      "value": 183.38
+     },
+     {
+      "name": "Czechia",
+      "value": 230.46
+     },
+     {
+      "name": "Denmark West",
+      "value": 230.46
+     },
+     {
+      "name": "Denmark East",
+      "value": 230.47
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 125.89
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 212.17
+     },
+     {
+      "name": "Norway NO2",
+      "value": 213.92
+     },
+     {
+      "name": "Finland",
+      "value": 4.34
+     },
+     {
+      "name": "Spain",
+      "value": 225.0
+     },
+     {
+      "name": "Switzerland",
+      "value": 236.99
+     },
+     {
+      "name": "Hungary",
+      "value": 230.46
+     }
+    ]
+   },
+   {
+    "t": 1.75,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 223.52
+     },
+     {
+      "name": "France",
+      "value": 223.52
+     },
+     {
+      "name": "Netherlands",
+      "value": 223.52
+     },
+     {
+      "name": "Belgium",
+      "value": 223.52
+     },
+     {
+      "name": "Austria",
+      "value": 223.52
+     },
+     {
+      "name": "Poland",
+      "value": 164.34
+     },
+     {
+      "name": "Czechia",
+      "value": 223.52
+     },
+     {
+      "name": "Denmark West",
+      "value": 223.52
+     },
+     {
+      "name": "Denmark East",
+      "value": 223.53
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 125.2
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 211.01
+     },
+     {
+      "name": "Norway NO2",
+      "value": 213.81
+     },
+     {
+      "name": "Finland",
+      "value": 4.06
+     },
+     {
+      "name": "Spain",
+      "value": 216.45
+     },
+     {
+      "name": "Switzerland",
+      "value": 231.45
+     },
+     {
+      "name": "Hungary",
+      "value": 223.52
+     }
+    ]
+   },
+   {
+    "t": 2.0,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 231.87
+     },
+     {
+      "name": "France",
+      "value": 231.87
+     },
+     {
+      "name": "Netherlands",
+      "value": 231.87
+     },
+     {
+      "name": "Belgium",
+      "value": 231.87
+     },
+     {
+      "name": "Austria",
+      "value": 231.87
+     },
+     {
+      "name": "Poland",
+      "value": 167.88
+     },
+     {
+      "name": "Czechia",
+      "value": 231.87
+     },
+     {
+      "name": "Denmark West",
+      "value": 231.87
+     },
+     {
+      "name": "Denmark East",
+      "value": 231.88
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 134.86
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 226.42
+     },
+     {
+      "name": "Norway NO2",
+      "value": 211.81
+     },
+     {
+      "name": "Finland",
+      "value": 4.55
+     },
+     {
+      "name": "Spain",
+      "value": 218.65
+     },
+     {
+      "name": "Switzerland",
+      "value": 236.71
+     },
+     {
+      "name": "Hungary",
+      "value": 231.87
+     }
+    ]
+   },
+   {
+    "t": 2.25,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 226.04
+     },
+     {
+      "name": "France",
+      "value": 226.04
+     },
+     {
+      "name": "Netherlands",
+      "value": 226.04
+     },
+     {
+      "name": "Belgium",
+      "value": 226.04
+     },
+     {
+      "name": "Austria",
+      "value": 226.04
+     },
+     {
+      "name": "Poland",
+      "value": 152.99
+     },
+     {
+      "name": "Czechia",
+      "value": 226.04
+     },
+     {
+      "name": "Denmark West",
+      "value": 226.04
+     },
+     {
+      "name": "Denmark East",
+      "value": 226.05
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 131.46
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 220.72
+     },
+     {
+      "name": "Norway NO2",
+      "value": 211.71
+     },
+     {
+      "name": "Finland",
+      "value": 4.32
+     },
+     {
+      "name": "Spain",
+      "value": 210.0
+     },
+     {
+      "name": "Switzerland",
+      "value": 234.75
+     },
+     {
+      "name": "Hungary",
+      "value": 226.04
+     }
+    ]
+   },
+   {
+    "t": 2.5,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 221.49
+     },
+     {
+      "name": "France",
+      "value": 221.49
+     },
+     {
+      "name": "Netherlands",
+      "value": 221.49
+     },
+     {
+      "name": "Belgium",
+      "value": 221.49
+     },
+     {
+      "name": "Austria",
+      "value": 221.49
+     },
+     {
+      "name": "Poland",
+      "value": 180.01
+     },
+     {
+      "name": "Czechia",
+      "value": 221.49
+     },
+     {
+      "name": "Denmark West",
+      "value": 221.49
+     },
+     {
+      "name": "Denmark East",
+      "value": 221.5
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 128.84
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 216.28
+     },
+     {
+      "name": "Norway NO2",
+      "value": 211.62
+     },
+     {
+      "name": "Finland",
+      "value": 4.14
+     },
+     {
+      "name": "Spain",
+      "value": 207.54
+     },
+     {
+      "name": "Switzerland",
+      "value": 232.87
+     },
+     {
+      "name": "Hungary",
+      "value": 221.49
+     }
+    ]
+   },
+   {
+    "t": 2.75,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 219.8
+     },
+     {
+      "name": "France",
+      "value": 219.8
+     },
+     {
+      "name": "Netherlands",
+      "value": 219.8
+     },
+     {
+      "name": "Belgium",
+      "value": 219.8
+     },
+     {
+      "name": "Austria",
+      "value": 219.8
+     },
+     {
+      "name": "Poland",
+      "value": 180.0
+     },
+     {
+      "name": "Czechia",
+      "value": 219.8
+     },
+     {
+      "name": "Denmark West",
+      "value": 219.8
+     },
+     {
+      "name": "Denmark East",
+      "value": 219.81
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 127.83
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 214.62
+     },
+     {
+      "name": "Norway NO2",
+      "value": 211.61
+     },
+     {
+      "name": "Finland",
+      "value": 4.14
+     },
+     {
+      "name": "Spain",
+      "value": 205.0
+     },
+     {
+      "name": "Switzerland",
+      "value": 232.28
+     },
+     {
+      "name": "Hungary",
+      "value": 219.8
+     }
+    ]
+   },
+   {
+    "t": 3.0,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 216.82
+     },
+     {
+      "name": "France",
+      "value": 216.82
+     },
+     {
+      "name": "Netherlands",
+      "value": 216.82
+     },
+     {
+      "name": "Belgium",
+      "value": 216.82
+     },
+     {
+      "name": "Austria",
+      "value": 216.82
+     },
+     {
+      "name": "Poland",
+      "value": 177.21
+     },
+     {
+      "name": "Czechia",
+      "value": 216.82
+     },
+     {
+      "name": "Denmark West",
+      "value": 216.82
+     },
+     {
+      "name": "Denmark East",
+      "value": 216.83
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 125.38
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 211.72
+     },
+     {
+      "name": "Norway NO2",
+      "value": 209.26
+     },
+     {
+      "name": "Finland",
+      "value": 4.29
+     },
+     {
+      "name": "Spain",
+      "value": 200.0
+     },
+     {
+      "name": "Switzerland",
+      "value": 228.43
+     },
+     {
+      "name": "Hungary",
+      "value": 216.82
+     }
+    ]
+   },
+   {
+    "t": 3.25,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 215.59
+     },
+     {
+      "name": "France",
+      "value": 215.59
+     },
+     {
+      "name": "Netherlands",
+      "value": 215.59
+     },
+     {
+      "name": "Belgium",
+      "value": 215.59
+     },
+     {
+      "name": "Austria",
+      "value": 215.59
+     },
+     {
+      "name": "Poland",
+      "value": 175.04
+     },
+     {
+      "name": "Czechia",
+      "value": 215.59
+     },
+     {
+      "name": "Denmark West",
+      "value": 215.59
+     },
+     {
+      "name": "Denmark East",
+      "value": 215.6
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 124.8
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 210.51
+     },
+     {
+      "name": "Norway NO2",
+      "value": 208.1
+     },
+     {
+      "name": "Finland",
+      "value": 4.23
+     },
+     {
+      "name": "Spain",
+      "value": 198.2
+     },
+     {
+      "name": "Switzerland",
+      "value": 230.56
+     },
+     {
+      "name": "Hungary",
+      "value": 215.59
+     }
+    ]
+   },
+   {
+    "t": 3.5,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 215.03
+     },
+     {
+      "name": "France",
+      "value": 215.03
+     },
+     {
+      "name": "Netherlands",
+      "value": 215.03
+     },
+     {
+      "name": "Belgium",
+      "value": 215.03
+     },
+     {
+      "name": "Austria",
+      "value": 215.03
+     },
+     {
+      "name": "Poland",
+      "value": 164.69
+     },
+     {
+      "name": "Czechia",
+      "value": 215.03
+     },
+     {
+      "name": "Denmark West",
+      "value": 215.03
+     },
+     {
+      "name": "Denmark East",
+      "value": 215.04
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 124.48
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 209.96
+     },
+     {
+      "name": "Norway NO2",
+      "value": 207.56
+     },
+     {
+      "name": "Finland",
+      "value": 4.23
+     },
+     {
+      "name": "Spain",
+      "value": 198.2
+     },
+     {
+      "name": "Switzerland",
+      "value": 227.72
+     },
+     {
+      "name": "Hungary",
+      "value": 215.03
+     }
+    ]
+   },
+   {
+    "t": 3.75,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 216.45
+     },
+     {
+      "name": "France",
+      "value": 214.08
+     },
+     {
+      "name": "Netherlands",
+      "value": 216.1
+     },
+     {
+      "name": "Belgium",
+      "value": 215.83
+     },
+     {
+      "name": "Austria",
+      "value": 220.89
+     },
+     {
+      "name": "Poland",
+      "value": 163.94
+     },
+     {
+      "name": "Czechia",
+      "value": 218.39
+     },
+     {
+      "name": "Denmark West",
+      "value": 216.21
+     },
+     {
+      "name": "Denmark East",
+      "value": 216.69
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 128.57
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 216.05
+     },
+     {
+      "name": "Norway NO2",
+      "value": 208.7
+     },
+     {
+      "name": "Finland",
+      "value": 4.27
+     },
+     {
+      "name": "Spain",
+      "value": 198.2
+     },
+     {
+      "name": "Switzerland",
+      "value": 227.94
+     },
+     {
+      "name": "Hungary",
+      "value": 219.57
+     }
+    ]
+   },
+   {
+    "t": 4.0,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 218.22
+     },
+     {
+      "name": "France",
+      "value": 216.12
+     },
+     {
+      "name": "Netherlands",
+      "value": 217.86
+     },
+     {
+      "name": "Belgium",
+      "value": 217.61
+     },
+     {
+      "name": "Austria",
+      "value": 227.83
+     },
+     {
+      "name": "Poland",
+      "value": 167.26
+     },
+     {
+      "name": "Czechia",
+      "value": 222.45
+     },
+     {
+      "name": "Denmark West",
+      "value": 217.98
+     },
+     {
+      "name": "Denmark East",
+      "value": 218.78
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 125.24
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 213.39
+     },
+     {
+      "name": "Norway NO2",
+      "value": 207.01
+     },
+     {
+      "name": "Finland",
+      "value": 3.99
+     },
+     {
+      "name": "Spain",
+      "value": 195.5
+     },
+     {
+      "name": "Switzerland",
+      "value": 225.64
+     },
+     {
+      "name": "Hungary",
+      "value": 224.95
+     }
+    ]
+   },
+   {
+    "t": 4.25,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 214.49
+     },
+     {
+      "name": "France",
+      "value": 209.78
+     },
+     {
+      "name": "Netherlands",
+      "value": 213.77
+     },
+     {
+      "name": "Belgium",
+      "value": 213.23
+     },
+     {
+      "name": "Austria",
+      "value": 227.15
+     },
+     {
+      "name": "Poland",
+      "value": 172.47
+     },
+     {
+      "name": "Czechia",
+      "value": 220.09
+     },
+     {
+      "name": "Denmark West",
+      "value": 214.01
+     },
+     {
+      "name": "Denmark East",
+      "value": 215.21
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 125.13
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 213.21
+     },
+     {
+      "name": "Norway NO2",
+      "value": 206.57
+     },
+     {
+      "name": "Finland",
+      "value": 3.72
+     },
+     {
+      "name": "Spain",
+      "value": 192.87
+     },
+     {
+      "name": "Switzerland",
+      "value": 226.28
+     },
+     {
+      "name": "Hungary",
+      "value": 223.38
+     }
+    ]
+   },
+   {
+    "t": 4.5,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 214.66
+     },
+     {
+      "name": "France",
+      "value": 212.39
+     },
+     {
+      "name": "Netherlands",
+      "value": 214.19
+     },
+     {
+      "name": "Belgium",
+      "value": 213.97
+     },
+     {
+      "name": "Austria",
+      "value": 225.9
+     },
+     {
+      "name": "Poland",
+      "value": 180.92
+     },
+     {
+      "name": "Czechia",
+      "value": 219.6
+     },
+     {
+      "name": "Denmark West",
+      "value": 214.26
+     },
+     {
+      "name": "Denmark East",
+      "value": 215.31
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 127.05
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 216.52
+     },
+     {
+      "name": "Norway NO2",
+      "value": 206.78
+     },
+     {
+      "name": "Finland",
+      "value": 3.64
+     },
+     {
+      "name": "Spain",
+      "value": 192.5
+     },
+     {
+      "name": "Switzerland",
+      "value": 227.19
+     },
+     {
+      "name": "Hungary",
+      "value": 222.52
+     }
+    ]
+   },
+   {
+    "t": 4.75,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 216.28
+     },
+     {
+      "name": "France",
+      "value": 212.39
+     },
+     {
+      "name": "Netherlands",
+      "value": 214.85
+     },
+     {
+      "name": "Belgium",
+      "value": 214.86
+     },
+     {
+      "name": "Austria",
+      "value": 231.23
+     },
+     {
+      "name": "Poland",
+      "value": 181.5
+     },
+     {
+      "name": "Czechia",
+      "value": 222.86
+     },
+     {
+      "name": "Denmark West",
+      "value": 214.25
+     },
+     {
+      "name": "Denmark East",
+      "value": 217.24
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 128.19
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 218.43
+     },
+     {
+      "name": "Norway NO2",
+      "value": 206.79
+     },
+     {
+      "name": "Finland",
+      "value": 3.47
+     },
+     {
+      "name": "Spain",
+      "value": 192.37
+     },
+     {
+      "name": "Switzerland",
+      "value": 227.77
+     },
+     {
+      "name": "Hungary",
+      "value": 226.75
+     }
+    ]
+   },
+   {
+    "t": 5.0,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 217.47
+     },
+     {
+      "name": "France",
+      "value": 214.2
+     },
+     {
+      "name": "Netherlands",
+      "value": 215.06
+     },
+     {
+      "name": "Belgium",
+      "value": 215.22
+     },
+     {
+      "name": "Austria",
+      "value": 229.4
+     },
+     {
+      "name": "Poland",
+      "value": 187.87
+     },
+     {
+      "name": "Czechia",
+      "value": 221.14
+     },
+     {
+      "name": "Denmark West",
+      "value": 214.15
+     },
+     {
+      "name": "Denmark East",
+      "value": 218.09
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 125.77
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 218.44
+     },
+     {
+      "name": "Norway NO2",
+      "value": 205.99
+     },
+     {
+      "name": "Finland",
+      "value": 3.55
+     },
+     {
+      "name": "Spain",
+      "value": 192.37
+     },
+     {
+      "name": "Switzerland",
+      "value": 229.89
+     },
+     {
+      "name": "Hungary",
+      "value": 222.39
+     }
+    ]
+   },
+   {
+    "t": 5.25,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 220.02
+     },
+     {
+      "name": "France",
+      "value": 208.57
+     },
+     {
+      "name": "Netherlands",
+      "value": 216.1
+     },
+     {
+      "name": "Belgium",
+      "value": 214.84
+     },
+     {
+      "name": "Austria",
+      "value": 246.93
+     },
+     {
+      "name": "Poland",
+      "value": 160.01
+     },
+     {
+      "name": "Czechia",
+      "value": 228.42
+     },
+     {
+      "name": "Denmark West",
+      "value": 216.26
+     },
+     {
+      "name": "Denmark East",
+      "value": 220.23
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 127.51
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 221.48
+     },
+     {
+      "name": "Norway NO2",
+      "value": 206.17
+     },
+     {
+      "name": "Finland",
+      "value": 3.34
+     },
+     {
+      "name": "Spain",
+      "value": 192.37
+     },
+     {
+      "name": "Switzerland",
+      "value": 227.21
+     },
+     {
+      "name": "Hungary",
+      "value": 231.34
+     }
+    ]
+   },
+   {
+    "t": 5.5,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 220.97
+     },
+     {
+      "name": "France",
+      "value": 209.47
+     },
+     {
+      "name": "Netherlands",
+      "value": 216.5
+     },
+     {
+      "name": "Belgium",
+      "value": 215.42
+     },
+     {
+      "name": "Austria",
+      "value": 250.49
+     },
+     {
+      "name": "Poland",
+      "value": 144.84
+     },
+     {
+      "name": "Czechia",
+      "value": 230.15
+     },
+     {
+      "name": "Denmark West",
+      "value": 216.34
+     },
+     {
+      "name": "Denmark East",
+      "value": 220.32
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 127.57
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 221.57
+     },
+     {
+      "name": "Norway NO2",
+      "value": 206.12
+     },
+     {
+      "name": "Finland",
+      "value": 3.18
+     },
+     {
+      "name": "Spain",
+      "value": 192.49
+     },
+     {
+      "name": "Switzerland",
+      "value": 227.22
+     },
+     {
+      "name": "Hungary",
+      "value": 233.34
+     }
+    ]
+   },
+   {
+    "t": 5.75,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 216.89
+     },
+     {
+      "name": "France",
+      "value": 213.35
+     },
+     {
+      "name": "Netherlands",
+      "value": 213.99
+     },
+     {
+      "name": "Belgium",
+      "value": 213.99
+     },
+     {
+      "name": "Austria",
+      "value": 231.85
+     },
+     {
+      "name": "Poland",
+      "value": 202.35
+     },
+     {
+      "name": "Czechia",
+      "value": 221.46
+     },
+     {
+      "name": "Denmark West",
+      "value": 213.36
+     },
+     {
+      "name": "Denmark East",
+      "value": 217.28
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 125.8
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 218.54
+     },
+     {
+      "name": "Norway NO2",
+      "value": 205.93
+     },
+     {
+      "name": "Finland",
+      "value": 2.99
+     },
+     {
+      "name": "Spain",
+      "value": 192.51
+     },
+     {
+      "name": "Switzerland",
+      "value": 224.36
+     },
+     {
+      "name": "Hungary",
+      "value": 223.03
+     }
+    ]
+   },
+   {
+    "t": 6.0,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 227.7
+     },
+     {
+      "name": "France",
+      "value": 211.7
+     },
+     {
+      "name": "Netherlands",
+      "value": 214.9
+     },
+     {
+      "name": "Belgium",
+      "value": 213.44
+     },
+     {
+      "name": "Austria",
+      "value": 280.95
+     },
+     {
+      "name": "Poland",
+      "value": 218.06
+     },
+     {
+      "name": "Czechia",
+      "value": 244.78
+     },
+     {
+      "name": "Denmark West",
+      "value": 214.9
+     },
+     {
+      "name": "Denmark East",
+      "value": 218.86
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 123.4
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 220.2
+     },
+     {
+      "name": "Norway NO2",
+      "value": 206.38
+     },
+     {
+      "name": "Finland",
+      "value": 3.07
+     },
+     {
+      "name": "Spain",
+      "value": 192.5
+     },
+     {
+      "name": "Switzerland",
+      "value": 230.52
+     },
+     {
+      "name": "Hungary",
+      "value": 250.01
+     }
+    ]
+   },
+   {
+    "t": 6.25,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 223.91
+     },
+     {
+      "name": "France",
+      "value": 213.64
+     },
+     {
+      "name": "Netherlands",
+      "value": 214.74
+     },
+     {
+      "name": "Belgium",
+      "value": 214.41
+     },
+     {
+      "name": "Austria",
+      "value": 256.86
+     },
+     {
+      "name": "Poland",
+      "value": 185.25
+     },
+     {
+      "name": "Czechia",
+      "value": 234.47
+     },
+     {
+      "name": "Denmark West",
+      "value": 213.69
+     },
+     {
+      "name": "Denmark East",
+      "value": 217.62
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 122.71
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 218.96
+     },
+     {
+      "name": "Norway NO2",
+      "value": 206.21
+     },
+     {
+      "name": "Finland",
+      "value": 3.14
+     },
+     {
+      "name": "Spain",
+      "value": 195.0
+     },
+     {
+      "name": "Switzerland",
+      "value": 228.8
+     },
+     {
+      "name": "Hungary",
+      "value": 237.69
+     }
+    ]
+   },
+   {
+    "t": 6.5,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 218.53
+     },
+     {
+      "name": "France",
+      "value": 212.95
+     },
+     {
+      "name": "Netherlands",
+      "value": 214.63
+     },
+     {
+      "name": "Belgium",
+      "value": 214.63
+     },
+     {
+      "name": "Austria",
+      "value": 238.44
+     },
+     {
+      "name": "Poland",
+      "value": 149.22
+     },
+     {
+      "name": "Czechia",
+      "value": 224.95
+     },
+     {
+      "name": "Denmark West",
+      "value": 213.38
+     },
+     {
+      "name": "Denmark East",
+      "value": 217.31
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 119.96
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 213.84
+     },
+     {
+      "name": "Norway NO2",
+      "value": 205.93
+     },
+     {
+      "name": "Finland",
+      "value": 3.06
+     },
+     {
+      "name": "Spain",
+      "value": 195.5
+     },
+     {
+      "name": "Switzerland",
+      "value": 230.36
+     },
+     {
+      "name": "Hungary",
+      "value": 226.9
+     }
+    ]
+   },
+   {
+    "t": 6.75,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 222.02
+     },
+     {
+      "name": "France",
+      "value": 215.31
+     },
+     {
+      "name": "Netherlands",
+      "value": 216.16
+     },
+     {
+      "name": "Belgium",
+      "value": 216.18
+     },
+     {
+      "name": "Austria",
+      "value": 243.96
+     },
+     {
+      "name": "Poland",
+      "value": 142.51
+     },
+     {
+      "name": "Czechia",
+      "value": 229.07
+     },
+     {
+      "name": "Denmark West",
+      "value": 214.93
+     },
+     {
+      "name": "Denmark East",
+      "value": 218.89
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 121.83
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 217.24
+     },
+     {
+      "name": "Norway NO2",
+      "value": 207.42
+     },
+     {
+      "name": "Finland",
+      "value": 3.05
+     },
+     {
+      "name": "Spain",
+      "value": 192.87
+     },
+     {
+      "name": "Switzerland",
+      "value": 228.63
+     },
+     {
+      "name": "Hungary",
+      "value": 231.21
+     }
+    ]
+   },
+   {
+    "t": 7.0,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 229.46
+     },
+     {
+      "name": "France",
+      "value": 217.72
+     },
+     {
+      "name": "Netherlands",
+      "value": 219.48
+     },
+     {
+      "name": "Belgium",
+      "value": 220.65
+     },
+     {
+      "name": "Austria",
+      "value": 268.99
+     },
+     {
+      "name": "Poland",
+      "value": 194.18
+     },
+     {
+      "name": "Czechia",
+      "value": 242.05
+     },
+     {
+      "name": "Denmark West",
+      "value": 214.9
+     },
+     {
+      "name": "Denmark East",
+      "value": 218.86
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 121.99
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 220.24
+     },
+     {
+      "name": "Norway NO2",
+      "value": 207.35
+     },
+     {
+      "name": "Finland",
+      "value": 3.27
+     },
+     {
+      "name": "Spain",
+      "value": 192.55
+     },
+     {
+      "name": "Switzerland",
+      "value": 226.51
+     },
+     {
+      "name": "Hungary",
+      "value": 246.03
+     }
+    ]
+   },
+   {
+    "t": 7.25,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 226.42
+     },
+     {
+      "name": "France",
+      "value": 219.33
+     },
+     {
+      "name": "Netherlands",
+      "value": 219.88
+     },
+     {
+      "name": "Belgium",
+      "value": 220.9
+     },
+     {
+      "name": "Austria",
+      "value": 251.9
+     },
+     {
+      "name": "Poland",
+      "value": 152.67
+     },
+     {
+      "name": "Czechia",
+      "value": 234.42
+     },
+     {
+      "name": "Denmark West",
+      "value": 216.61
+     },
+     {
+      "name": "Denmark East",
+      "value": 220.6
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 122.95
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 222.01
+     },
+     {
+      "name": "Norway NO2",
+      "value": 208.99
+     },
+     {
+      "name": "Finland",
+      "value": 3.38
+     },
+     {
+      "name": "Spain",
+      "value": 200.0
+     },
+     {
+      "name": "Switzerland",
+      "value": 232.39
+     },
+     {
+      "name": "Hungary",
+      "value": 237.04
+     }
+    ]
+   },
+   {
+    "t": 7.5,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 224.92
+     },
+     {
+      "name": "France",
+      "value": 219.0
+     },
+     {
+      "name": "Netherlands",
+      "value": 218.8
+     },
+     {
+      "name": "Belgium",
+      "value": 219.29
+     },
+     {
+      "name": "Austria",
+      "value": 248.23
+     },
+     {
+      "name": "Poland",
+      "value": 141.48
+     },
+     {
+      "name": "Czechia",
+      "value": 232.04
+     },
+     {
+      "name": "Denmark West",
+      "value": 217.02
+     },
+     {
+      "name": "Denmark East",
+      "value": 221.01
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 123.15
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 222.45
+     },
+     {
+      "name": "Norway NO2",
+      "value": 209.38
+     },
+     {
+      "name": "Finland",
+      "value": 3.41
+     },
+     {
+      "name": "Spain",
+      "value": 203.54
+     },
+     {
+      "name": "Switzerland",
+      "value": 236.99
+     },
+     {
+      "name": "Hungary",
+      "value": 234.52
+     }
+    ]
+   },
+   {
+    "t": 7.75,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 231.2
+     },
+     {
+      "name": "France",
+      "value": 224.0
+     },
+     {
+      "name": "Netherlands",
+      "value": 226.14
+     },
+     {
+      "name": "Belgium",
+      "value": 226.04
+     },
+     {
+      "name": "Austria",
+      "value": 264.33
+     },
+     {
+      "name": "Poland",
+      "value": 162.94
+     },
+     {
+      "name": "Czechia",
+      "value": 241.38
+     },
+     {
+      "name": "Denmark West",
+      "value": 224.81
+     },
+     {
+      "name": "Denmark East",
+      "value": 228.95
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 127.54
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 230.44
+     },
+     {
+      "name": "Norway NO2",
+      "value": 210.6
+     },
+     {
+      "name": "Finland",
+      "value": 3.5
+     },
+     {
+      "name": "Spain",
+      "value": 208.05
+     },
+     {
+      "name": "Switzerland",
+      "value": 237.0
+     },
+     {
+      "name": "Hungary",
+      "value": 244.93
+     }
+    ]
+   },
+   {
+    "t": 8.0,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 230.76
+     },
+     {
+      "name": "France",
+      "value": 225.81
+     },
+     {
+      "name": "Netherlands",
+      "value": 227.13
+     },
+     {
+      "name": "Belgium",
+      "value": 227.25
+     },
+     {
+      "name": "Austria",
+      "value": 248.49
+     },
+     {
+      "name": "Poland",
+      "value": 114.54
+     },
+     {
+      "name": "Czechia",
+      "value": 236.46
+     },
+     {
+      "name": "Denmark West",
+      "value": 225.85
+     },
+     {
+      "name": "Denmark East",
+      "value": 230.01
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 127.73
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 231.44
+     },
+     {
+      "name": "Norway NO2",
+      "value": 210.78
+     },
+     {
+      "name": "Finland",
+      "value": 3.72
+     },
+     {
+      "name": "Spain",
+      "value": 225.81
+     },
+     {
+      "name": "Switzerland",
+      "value": 237.0
+     },
+     {
+      "name": "Hungary",
+      "value": 238.25
+     }
+    ]
+   },
+   {
+    "t": 8.25,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 235.96
+     },
+     {
+      "name": "France",
+      "value": 230.19
+     },
+     {
+      "name": "Netherlands",
+      "value": 232.43
+     },
+     {
+      "name": "Belgium",
+      "value": 232.1
+     },
+     {
+      "name": "Austria",
+      "value": 257.54
+     },
+     {
+      "name": "Poland",
+      "value": 134.9
+     },
+     {
+      "name": "Czechia",
+      "value": 242.91
+     },
+     {
+      "name": "Denmark West",
+      "value": 231.7
+     },
+     {
+      "name": "Denmark East",
+      "value": 235.98
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 131.05
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 237.44
+     },
+     {
+      "name": "Norway NO2",
+      "value": 210.91
+     },
+     {
+      "name": "Finland",
+      "value": 3.89
+     },
+     {
+      "name": "Spain",
+      "value": 227.36
+     },
+     {
+      "name": "Switzerland",
+      "value": 238.62
+     },
+     {
+      "name": "Hungary",
+      "value": 245.09
+     }
+    ]
+   },
+   {
+    "t": 8.5,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 238.85
+     },
+     {
+      "name": "France",
+      "value": 228.31
+     },
+     {
+      "name": "Netherlands",
+      "value": 231.52
+     },
+     {
+      "name": "Belgium",
+      "value": 231.52
+     },
+     {
+      "name": "Austria",
+      "value": 277.11
+     },
+     {
+      "name": "Poland",
+      "value": 209.61
+     },
+     {
+      "name": "Czechia",
+      "value": 251.17
+     },
+     {
+      "name": "Denmark West",
+      "value": 229.2
+     },
+     {
+      "name": "Denmark East",
+      "value": 238.87
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 132.68
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 240.35
+     },
+     {
+      "name": "Norway NO2",
+      "value": 211.0
+     },
+     {
+      "name": "Finland",
+      "value": 3.99
+     },
+     {
+      "name": "Spain",
+      "value": 225.8
+     },
+     {
+      "name": "Switzerland",
+      "value": 242.86
+     },
+     {
+      "name": "Hungary",
+      "value": 255.03
+     }
+    ]
+   },
+   {
+    "t": 8.75,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 239.5
+     },
+     {
+      "name": "France",
+      "value": 223.67
+     },
+     {
+      "name": "Netherlands",
+      "value": 228.48
+     },
+     {
+      "name": "Belgium",
+      "value": 228.48
+     },
+     {
+      "name": "Austria",
+      "value": 296.96
+     },
+     {
+      "name": "Poland",
+      "value": 255.03
+     },
+     {
+      "name": "Czechia",
+      "value": 258.0
+     },
+     {
+      "name": "Denmark West",
+      "value": 225.01
+     },
+     {
+      "name": "Denmark East",
+      "value": 243.02
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 135.09
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 244.5
+     },
+     {
+      "name": "Norway NO2",
+      "value": 211.03
+     },
+     {
+      "name": "Finland",
+      "value": 4.32
+     },
+     {
+      "name": "Spain",
+      "value": 215.98
+     },
+     {
+      "name": "Switzerland",
+      "value": 241.52
+     },
+     {
+      "name": "Hungary",
+      "value": 263.79
+     }
+    ]
+   },
+   {
+    "t": 9.0,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 246.89
+     },
+     {
+      "name": "France",
+      "value": 237.29
+     },
+     {
+      "name": "Netherlands",
+      "value": 240.16
+     },
+     {
+      "name": "Belgium",
+      "value": 240.16
+     },
+     {
+      "name": "Austria",
+      "value": 280.97
+     },
+     {
+      "name": "Poland",
+      "value": 255.97
+     },
+     {
+      "name": "Czechia",
+      "value": 257.74
+     },
+     {
+      "name": "Denmark West",
+      "value": 243.52
+     },
+     {
+      "name": "Denmark East",
+      "value": 248.0
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 137.65
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 249.45
+     },
+     {
+      "name": "Norway NO2",
+      "value": 211.21
+     },
+     {
+      "name": "Finland",
+      "value": 4.29
+     },
+     {
+      "name": "Spain",
+      "value": 215.0
+     },
+     {
+      "name": "Switzerland",
+      "value": 244.49
+     },
+     {
+      "name": "Hungary",
+      "value": 261.2
+     }
+    ]
+   },
+   {
+    "t": 9.25,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 245.62
+     },
+     {
+      "name": "France",
+      "value": 232.0
+     },
+     {
+      "name": "Netherlands",
+      "value": 234.95
+     },
+     {
+      "name": "Belgium",
+      "value": 234.95
+     },
+     {
+      "name": "Austria",
+      "value": 290.65
+     },
+     {
+      "name": "Poland",
+      "value": 257.58
+     },
+     {
+      "name": "Czechia",
+      "value": 259.91
+     },
+     {
+      "name": "Denmark West",
+      "value": 238.26
+     },
+     {
+      "name": "Denmark East",
+      "value": 245.64
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 136.4
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 247.08
+     },
+     {
+      "name": "Norway NO2",
+      "value": 211.14
+     },
+     {
+      "name": "Finland",
+      "value": 4.4
+     },
+     {
+      "name": "Spain",
+      "value": 198.22
+     },
+     {
+      "name": "Switzerland",
+      "value": 242.32
+     },
+     {
+      "name": "Hungary",
+      "value": 264.48
+     }
+    ]
+   },
+   {
+    "t": 9.5,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 244.49
+     },
+     {
+      "name": "France",
+      "value": 220.31
+     },
+     {
+      "name": "Netherlands",
+      "value": 226.17
+     },
+     {
+      "name": "Belgium",
+      "value": 226.17
+     },
+     {
+      "name": "Austria",
+      "value": 307.16
+     },
+     {
+      "name": "Poland",
+      "value": 260.99
+     },
+     {
+      "name": "Czechia",
+      "value": 264.43
+     },
+     {
+      "name": "Denmark West",
+      "value": 233.43
+     },
+     {
+      "name": "Denmark East",
+      "value": 248.21
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 137.92
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 249.65
+     },
+     {
+      "name": "Norway NO2",
+      "value": 211.17
+     },
+     {
+      "name": "Finland",
+      "value": 4.69
+     },
+     {
+      "name": "Spain",
+      "value": 198.22
+     },
+     {
+      "name": "Switzerland",
+      "value": 240.25
+     },
+     {
+      "name": "Hungary",
+      "value": 269.62
+     }
+    ]
+   },
+   {
+    "t": 9.75,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 240.86
+     },
+     {
+      "name": "France",
+      "value": 213.19
+     },
+     {
+      "name": "Netherlands",
+      "value": 221.6
+     },
+     {
+      "name": "Belgium",
+      "value": 221.6
+     },
+     {
+      "name": "Austria",
+      "value": 305.31
+     },
+     {
+      "name": "Poland",
+      "value": 257.79
+     },
+     {
+      "name": "Czechia",
+      "value": 261.47
+     },
+     {
+      "name": "Denmark West",
+      "value": 233.23
+     },
+     {
+      "name": "Denmark East",
+      "value": 244.92
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 136.12
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 246.36
+     },
+     {
+      "name": "Norway NO2",
+      "value": 211.25
+     },
+     {
+      "name": "Finland",
+      "value": 4.96
+     },
+     {
+      "name": "Spain",
+      "value": 198.0
+     },
+     {
+      "name": "Switzerland",
+      "value": 236.94
+     },
+     {
+      "name": "Hungary",
+      "value": 266.04
+     }
+    ]
+   },
+   {
+    "t": 10.0,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 248.71
+     },
+     {
+      "name": "France",
+      "value": 240.27
+     },
+     {
+      "name": "Netherlands",
+      "value": 245.09
+     },
+     {
+      "name": "Belgium",
+      "value": 243.6
+     },
+     {
+      "name": "Austria",
+      "value": 282.77
+     },
+     {
+      "name": "Poland",
+      "value": 257.94
+     },
+     {
+      "name": "Czechia",
+      "value": 259.79
+     },
+     {
+      "name": "Denmark West",
+      "value": 246.04
+     },
+     {
+      "name": "Denmark East",
+      "value": 250.57
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 138.29
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 252.06
+     },
+     {
+      "name": "Norway NO2",
+      "value": 213.19
+     },
+     {
+      "name": "Finland",
+      "value": 4.91
+     },
+     {
+      "name": "Spain",
+      "value": 198.36
+     },
+     {
+      "name": "Switzerland",
+      "value": 246.9
+     },
+     {
+      "name": "Hungary",
+      "value": 263.22
+     }
+    ]
+   },
+   {
+    "t": 10.25,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 240.87
+     },
+     {
+      "name": "France",
+      "value": 225.51
+     },
+     {
+      "name": "Netherlands",
+      "value": 230.28
+     },
+     {
+      "name": "Belgium",
+      "value": 230.28
+     },
+     {
+      "name": "Austria",
+      "value": 296.97
+     },
+     {
+      "name": "Poland",
+      "value": 256.58
+     },
+     {
+      "name": "Czechia",
+      "value": 259.5
+     },
+     {
+      "name": "Denmark West",
+      "value": 233.19
+     },
+     {
+      "name": "Denmark East",
+      "value": 244.52
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 134.94
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 246.0
+     },
+     {
+      "name": "Norway NO2",
+      "value": 213.02
+     },
+     {
+      "name": "Finland",
+      "value": 5.0
+     },
+     {
+      "name": "Spain",
+      "value": 192.16
+     },
+     {
+      "name": "Switzerland",
+      "value": 244.49
+     },
+     {
+      "name": "Hungary",
+      "value": 265.8
+     }
+    ]
+   },
+   {
+    "t": 10.5,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 242.28
+     },
+     {
+      "name": "France",
+      "value": 222.0
+     },
+     {
+      "name": "Netherlands",
+      "value": 229.23
+     },
+     {
+      "name": "Belgium",
+      "value": 229.23
+     },
+     {
+      "name": "Austria",
+      "value": 307.23
+     },
+     {
+      "name": "Poland",
+      "value": 259.97
+     },
+     {
+      "name": "Czechia",
+      "value": 263.41
+     },
+     {
+      "name": "Denmark West",
+      "value": 229.29
+     },
+     {
+      "name": "Denmark East",
+      "value": 246.45
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 136.07
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 247.94
+     },
+     {
+      "name": "Norway NO2",
+      "value": 213.2
+     },
+     {
+      "name": "Finland",
+      "value": 5.17
+     },
+     {
+      "name": "Spain",
+      "value": 189.0
+     },
+     {
+      "name": "Switzerland",
+      "value": 243.74
+     },
+     {
+      "name": "Hungary",
+      "value": 269.93
+     }
+    ]
+   },
+   {
+    "t": 10.75,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 240.64
+     },
+     {
+      "name": "France",
+      "value": 217.44
+     },
+     {
+      "name": "Netherlands",
+      "value": 230.0
+     },
+     {
+      "name": "Belgium",
+      "value": 228.6
+     },
+     {
+      "name": "Austria",
+      "value": 297.25
+     },
+     {
+      "name": "Poland",
+      "value": 256.22
+     },
+     {
+      "name": "Czechia",
+      "value": 259.26
+     },
+     {
+      "name": "Denmark West",
+      "value": 238.37
+     },
+     {
+      "name": "Denmark East",
+      "value": 244.13
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 134.9
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 245.64
+     },
+     {
+      "name": "Norway NO2",
+      "value": 213.42
+     },
+     {
+      "name": "Finland",
+      "value": 5.28
+     },
+     {
+      "name": "Spain",
+      "value": 184.0
+     },
+     {
+      "name": "Switzerland",
+      "value": 239.05
+     },
+     {
+      "name": "Hungary",
+      "value": 265.04
+     }
+    ]
+   },
+   {
+    "t": 11.0,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 244.5
+     },
+     {
+      "name": "France",
+      "value": 229.74
+     },
+     {
+      "name": "Netherlands",
+      "value": 239.37
+     },
+     {
+      "name": "Belgium",
+      "value": 236.99
+     },
+     {
+      "name": "Austria",
+      "value": 292.4
+     },
+     {
+      "name": "Poland",
+      "value": 257.22
+     },
+     {
+      "name": "Czechia",
+      "value": 259.56
+     },
+     {
+      "name": "Denmark West",
+      "value": 242.52
+     },
+     {
+      "name": "Denmark East",
+      "value": 246.98
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 136.35
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 248.45
+     },
+     {
+      "name": "Norway NO2",
+      "value": 212.88
+     },
+     {
+      "name": "Finland",
+      "value": 5.18
+     },
+     {
+      "name": "Spain",
+      "value": 183.2
+     },
+     {
+      "name": "Switzerland",
+      "value": 246.89
+     },
+     {
+      "name": "Hungary",
+      "value": 265.08
+     }
+    ]
+   },
+   {
+    "t": 11.25,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 244.49
+     },
+     {
+      "name": "France",
+      "value": 222.46
+     },
+     {
+      "name": "Netherlands",
+      "value": 238.4
+     },
+     {
+      "name": "Belgium",
+      "value": 234.95
+     },
+     {
+      "name": "Austria",
+      "value": 298.3
+     },
+     {
+      "name": "Poland",
+      "value": 258.46
+     },
+     {
+      "name": "Czechia",
+      "value": 261.17
+     },
+     {
+      "name": "Denmark West",
+      "value": 243.83
+     },
+     {
+      "name": "Denmark East",
+      "value": 248.32
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 137.23
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 249.79
+     },
+     {
+      "name": "Norway NO2",
+      "value": 212.95
+     },
+     {
+      "name": "Finland",
+      "value": 5.18
+     },
+     {
+      "name": "Spain",
+      "value": 180.0
+     },
+     {
+      "name": "Switzerland",
+      "value": 244.5
+     },
+     {
+      "name": "Hungary",
+      "value": 266.79
+     }
+    ]
+   },
+   {
+    "t": 11.5,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 244.14
+     },
+     {
+      "name": "France",
+      "value": 220.41
+     },
+     {
+      "name": "Netherlands",
+      "value": 237.59
+     },
+     {
+      "name": "Belgium",
+      "value": 233.87
+     },
+     {
+      "name": "Austria",
+      "value": 302.02
+     },
+     {
+      "name": "Poland",
+      "value": 259.6
+     },
+     {
+      "name": "Czechia",
+      "value": 262.47
+     },
+     {
+      "name": "Denmark West",
+      "value": 243.46
+     },
+     {
+      "name": "Denmark East",
+      "value": 247.94
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 137.15
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 249.42
+     },
+     {
+      "name": "Norway NO2",
+      "value": 213.09
+     },
+     {
+      "name": "Finland",
+      "value": 5.29
+     },
+     {
+      "name": "Spain",
+      "value": 179.0
+     },
+     {
+      "name": "Switzerland",
+      "value": 245.19
+     },
+     {
+      "name": "Hungary",
+      "value": 269.12
+     }
+    ]
+   },
+   {
+    "t": 11.75,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 243.61
+     },
+     {
+      "name": "France",
+      "value": 224.74
+     },
+     {
+      "name": "Netherlands",
+      "value": 238.28
+     },
+     {
+      "name": "Belgium",
+      "value": 235.29
+     },
+     {
+      "name": "Austria",
+      "value": 291.36
+     },
+     {
+      "name": "Poland",
+      "value": 255.99
+     },
+     {
+      "name": "Czechia",
+      "value": 258.39
+     },
+     {
+      "name": "Denmark West",
+      "value": 243.03
+     },
+     {
+      "name": "Denmark East",
+      "value": 248.0
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 137.17
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 249.51
+     },
+     {
+      "name": "Norway NO2",
+      "value": 213.38
+     },
+     {
+      "name": "Finland",
+      "value": 5.89
+     },
+     {
+      "name": "Spain",
+      "value": 174.95
+     },
+     {
+      "name": "Switzerland",
+      "value": 244.38
+     },
+     {
+      "name": "Hungary",
+      "value": 263.39
+     }
+    ]
+   },
+   {
+    "t": 12.0,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 243.01
+     },
+     {
+      "name": "France",
+      "value": 237.86
+     },
+     {
+      "name": "Netherlands",
+      "value": 241.14
+     },
+     {
+      "name": "Belgium",
+      "value": 241.14
+     },
+     {
+      "name": "Austria",
+      "value": 296.22
+     },
+     {
+      "name": "Poland",
+      "value": 264.97
+     },
+     {
+      "name": "Czechia",
+      "value": 267.64
+     },
+     {
+      "name": "Denmark West",
+      "value": 243.01
+     },
+     {
+      "name": "Denmark East",
+      "value": 249.71
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 137.95
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 251.19
+     },
+     {
+      "name": "Norway NO2",
+      "value": 213.93
+     },
+     {
+      "name": "Finland",
+      "value": 5.16
+     },
+     {
+      "name": "Spain",
+      "value": 169.0
+     },
+     {
+      "name": "Switzerland",
+      "value": 246.48
+     },
+     {
+      "name": "Hungary",
+      "value": 282.52
+     }
+    ]
+   },
+   {
+    "t": 12.25,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 241.86
+     },
+     {
+      "name": "France",
+      "value": 235.97
+     },
+     {
+      "name": "Netherlands",
+      "value": 240.3
+     },
+     {
+      "name": "Belgium",
+      "value": 239.35
+     },
+     {
+      "name": "Austria",
+      "value": 276.25
+     },
+     {
+      "name": "Poland",
+      "value": 253.96
+     },
+     {
+      "name": "Czechia",
+      "value": 255.7
+     },
+     {
+      "name": "Denmark West",
+      "value": 241.86
+     },
+     {
+      "name": "Denmark East",
+      "value": 247.2
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 136.63
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 248.68
+     },
+     {
+      "name": "Norway NO2",
+      "value": 213.97
+     },
+     {
+      "name": "Finland",
+      "value": 5.62
+     },
+     {
+      "name": "Spain",
+      "value": 166.6
+     },
+     {
+      "name": "Switzerland",
+      "value": 244.49
+     },
+     {
+      "name": "Hungary",
+      "value": 262.96
+     }
+    ]
+   },
+   {
+    "t": 12.5,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 244.49
+     },
+     {
+      "name": "France",
+      "value": 241.77
+     },
+     {
+      "name": "Netherlands",
+      "value": 242.5
+     },
+     {
+      "name": "Belgium",
+      "value": 242.5
+     },
+     {
+      "name": "Austria",
+      "value": 278.58
+     },
+     {
+      "name": "Poland",
+      "value": 256.81
+     },
+     {
+      "name": "Czechia",
+      "value": 258.51
+     },
+     {
+      "name": "Denmark West",
+      "value": 244.49
+     },
+     {
+      "name": "Denmark East",
+      "value": 250.28
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 138.32
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 251.76
+     },
+     {
+      "name": "Norway NO2",
+      "value": 214.13
+     },
+     {
+      "name": "Finland",
+      "value": 5.99
+     },
+     {
+      "name": "Spain",
+      "value": 169.0
+     },
+     {
+      "name": "Switzerland",
+      "value": 244.35
+     },
+     {
+      "name": "Hungary",
+      "value": 266.11
+     }
+    ]
+   },
+   {
+    "t": 12.75,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 242.33
+     },
+     {
+      "name": "France",
+      "value": 235.3
+     },
+     {
+      "name": "Netherlands",
+      "value": 241.1
+     },
+     {
+      "name": "Belgium",
+      "value": 240.37
+     },
+     {
+      "name": "Austria",
+      "value": 287.23
+     },
+     {
+      "name": "Poland",
+      "value": 260.75
+     },
+     {
+      "name": "Czechia",
+      "value": 263.03
+     },
+     {
+      "name": "Denmark West",
+      "value": 243.5
+     },
+     {
+      "name": "Denmark East",
+      "value": 248.44
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 137.29
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 249.94
+     },
+     {
+      "name": "Norway NO2",
+      "value": 214.75
+     },
+     {
+      "name": "Finland",
+      "value": 6.32
+     },
+     {
+      "name": "Spain",
+      "value": 171.93
+     },
+     {
+      "name": "Switzerland",
+      "value": 236.99
+     },
+     {
+      "name": "Hungary",
+      "value": 275.43
+     }
+    ]
+   },
+   {
+    "t": 13.0,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 245.04
+     },
+     {
+      "name": "France",
+      "value": 239.33
+     },
+     {
+      "name": "Netherlands",
+      "value": 242.74
+     },
+     {
+      "name": "Belgium",
+      "value": 241.63
+     },
+     {
+      "name": "Austria",
+      "value": 268.2
+     },
+     {
+      "name": "Poland",
+      "value": 251.3
+     },
+     {
+      "name": "Czechia",
+      "value": 252.54
+     },
+     {
+      "name": "Denmark West",
+      "value": 244.82
+     },
+     {
+      "name": "Denmark East",
+      "value": 249.33
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 137.71
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 250.78
+     },
+     {
+      "name": "Norway NO2",
+      "value": 216.78
+     },
+     {
+      "name": "Finland",
+      "value": 5.91
+     },
+     {
+      "name": "Spain",
+      "value": 173.86
+     },
+     {
+      "name": "Switzerland",
+      "value": 239.59
+     },
+     {
+      "name": "Hungary",
+      "value": 254.92
+     }
+    ]
+   },
+   {
+    "t": 13.25,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 242.69
+     },
+     {
+      "name": "France",
+      "value": 225.55
+     },
+     {
+      "name": "Netherlands",
+      "value": 238.07
+     },
+     {
+      "name": "Belgium",
+      "value": 235.42
+     },
+     {
+      "name": "Austria",
+      "value": 280.13
+     },
+     {
+      "name": "Poland",
+      "value": 253.02
+     },
+     {
+      "name": "Czechia",
+      "value": 255.04
+     },
+     {
+      "name": "Denmark West",
+      "value": 242.17
+     },
+     {
+      "name": "Denmark East",
+      "value": 248.75
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 137.26
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 250.23
+     },
+     {
+      "name": "Norway NO2",
+      "value": 217.05
+     },
+     {
+      "name": "Finland",
+      "value": 5.99
+     },
+     {
+      "name": "Spain",
+      "value": 175.0
+     },
+     {
+      "name": "Switzerland",
+      "value": 240.85
+     },
+     {
+      "name": "Hungary",
+      "value": 259.0
+     }
+    ]
+   },
+   {
+    "t": 13.5,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 246.89
+     },
+     {
+      "name": "France",
+      "value": 217.41
+     },
+     {
+      "name": "Netherlands",
+      "value": 239.38
+     },
+     {
+      "name": "Belgium",
+      "value": 234.94
+     },
+     {
+      "name": "Austria",
+      "value": 305.38
+     },
+     {
+      "name": "Poland",
+      "value": 263.11
+     },
+     {
+      "name": "Czechia",
+      "value": 266.27
+     },
+     {
+      "name": "Denmark West",
+      "value": 246.03
+     },
+     {
+      "name": "Denmark East",
+      "value": 258.53
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 142.47
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 260.04
+     },
+     {
+      "name": "Norway NO2",
+      "value": 217.76
+     },
+     {
+      "name": "Finland",
+      "value": 6.0
+     },
+     {
+      "name": "Spain",
+      "value": 176.55
+     },
+     {
+      "name": "Switzerland",
+      "value": 244.49
+     },
+     {
+      "name": "Hungary",
+      "value": 272.5
+     }
+    ]
+   },
+   {
+    "t": 13.75,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 254.77
+     },
+     {
+      "name": "France",
+      "value": 215.84
+     },
+     {
+      "name": "Netherlands",
+      "value": 244.95
+     },
+     {
+      "name": "Belgium",
+      "value": 239.12
+     },
+     {
+      "name": "Austria",
+      "value": 330.64
+     },
+     {
+      "name": "Poland",
+      "value": 275.82
+     },
+     {
+      "name": "Czechia",
+      "value": 279.92
+     },
+     {
+      "name": "Denmark West",
+      "value": 253.64
+     },
+     {
+      "name": "Denmark East",
+      "value": 260.59
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 143.55
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 262.12
+     },
+     {
+      "name": "Norway NO2",
+      "value": 218.67
+     },
+     {
+      "name": "Finland",
+      "value": 6.31
+     },
+     {
+      "name": "Spain",
+      "value": 179.5
+     },
+     {
+      "name": "Switzerland",
+      "value": 246.9
+     },
+     {
+      "name": "Hungary",
+      "value": 288.01
+     }
+    ]
+   },
+   {
+    "t": 14.0,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 236.47
+     },
+     {
+      "name": "France",
+      "value": 222.67
+     },
+     {
+      "name": "Netherlands",
+      "value": 233.07
+     },
+     {
+      "name": "Belgium",
+      "value": 229.84
+     },
+     {
+      "name": "Austria",
+      "value": 258.91
+     },
+     {
+      "name": "Poland",
+      "value": 242.23
+     },
+     {
+      "name": "Czechia",
+      "value": 243.54
+     },
+     {
+      "name": "Denmark West",
+      "value": 236.21
+     },
+     {
+      "name": "Denmark East",
+      "value": 240.55
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 133.6
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 241.86
+     },
+     {
+      "name": "Norway NO2",
+      "value": 223.68
+     },
+     {
+      "name": "Finland",
+      "value": 6.28
+     },
+     {
+      "name": "Spain",
+      "value": 179.0
+     },
+     {
+      "name": "Switzerland",
+      "value": 244.5
+     },
+     {
+      "name": "Hungary",
+      "value": 245.01
+     }
+    ]
+   },
+   {
+    "t": 14.25,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 246.93
+     },
+     {
+      "name": "France",
+      "value": 222.29
+     },
+     {
+      "name": "Netherlands",
+      "value": 240.62
+     },
+     {
+      "name": "Belgium",
+      "value": 234.94
+     },
+     {
+      "name": "Austria",
+      "value": 289.58
+     },
+     {
+      "name": "Poland",
+      "value": 257.94
+     },
+     {
+      "name": "Czechia",
+      "value": 260.44
+     },
+     {
+      "name": "Denmark West",
+      "value": 246.42
+     },
+     {
+      "name": "Denmark East",
+      "value": 253.87
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 140.86
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 255.26
+     },
+     {
+      "name": "Norway NO2",
+      "value": 226.09
+     },
+     {
+      "name": "Finland",
+      "value": 6.29
+     },
+     {
+      "name": "Spain",
+      "value": 180.0
+     },
+     {
+      "name": "Switzerland",
+      "value": 246.89
+     },
+     {
+      "name": "Hungary",
+      "value": 263.29
+     }
+    ]
+   },
+   {
+    "t": 14.5,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 256.03
+     },
+     {
+      "name": "France",
+      "value": 222.76
+     },
+     {
+      "name": "Netherlands",
+      "value": 247.22
+     },
+     {
+      "name": "Belgium",
+      "value": 239.66
+     },
+     {
+      "name": "Austria",
+      "value": 316.52
+     },
+     {
+      "name": "Poland",
+      "value": 271.72
+     },
+     {
+      "name": "Czechia",
+      "value": 275.26
+     },
+     {
+      "name": "Denmark West",
+      "value": 255.29
+     },
+     {
+      "name": "Denmark East",
+      "value": 267.27
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 148.13
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 268.73
+     },
+     {
+      "name": "Norway NO2",
+      "value": 226.75
+     },
+     {
+      "name": "Finland",
+      "value": 6.31
+     },
+     {
+      "name": "Spain",
+      "value": 179.0
+     },
+     {
+      "name": "Switzerland",
+      "value": 250.84
+     },
+     {
+      "name": "Hungary",
+      "value": 279.36
+     }
+    ]
+   },
+   {
+    "t": 14.75,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 274.54
+     },
+     {
+      "name": "France",
+      "value": 250.48
+     },
+     {
+      "name": "Netherlands",
+      "value": 266.87
+     },
+     {
+      "name": "Belgium",
+      "value": 261.89
+     },
+     {
+      "name": "Austria",
+      "value": 331.31
+     },
+     {
+      "name": "Poland",
+      "value": 289.57
+     },
+     {
+      "name": "Czechia",
+      "value": 292.91
+     },
+     {
+      "name": "Denmark West",
+      "value": 273.77
+     },
+     {
+      "name": "Denmark East",
+      "value": 279.31
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 153.79
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 281.11
+     },
+     {
+      "name": "Norway NO2",
+      "value": 230.12
+     },
+     {
+      "name": "Finland",
+      "value": 6.36
+     },
+     {
+      "name": "Spain",
+      "value": 179.0
+     },
+     {
+      "name": "Switzerland",
+      "value": 255.63
+     },
+     {
+      "name": "Hungary",
+      "value": 297.03
+     }
+    ]
+   },
+   {
+    "t": 15.0,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 261.43
+     },
+     {
+      "name": "France",
+      "value": 225.83
+     },
+     {
+      "name": "Netherlands",
+      "value": 251.83
+     },
+     {
+      "name": "Belgium",
+      "value": 243.8
+     },
+     {
+      "name": "Austria",
+      "value": 328.81
+     },
+     {
+      "name": "Poland",
+      "value": 278.94
+     },
+     {
+      "name": "Czechia",
+      "value": 282.94
+     },
+     {
+      "name": "Denmark West",
+      "value": 260.64
+     },
+     {
+      "name": "Denmark East",
+      "value": 265.44
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 148.65
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 266.7
+     },
+     {
+      "name": "Norway NO2",
+      "value": 231.44
+     },
+     {
+      "name": "Finland",
+      "value": 5.84
+     },
+     {
+      "name": "Spain",
+      "value": 175.0
+     },
+     {
+      "name": "Switzerland",
+      "value": 263.49
+     },
+     {
+      "name": "Hungary",
+      "value": 287.59
+     }
+    ]
+   },
+   {
+    "t": 15.25,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 280.37
+     },
+     {
+      "name": "France",
+      "value": 253.78
+     },
+     {
+      "name": "Netherlands",
+      "value": 271.99
+     },
+     {
+      "name": "Belgium",
+      "value": 266.46
+     },
+     {
+      "name": "Austria",
+      "value": 342.92
+     },
+     {
+      "name": "Poland",
+      "value": 296.9
+     },
+     {
+      "name": "Czechia",
+      "value": 300.63
+     },
+     {
+      "name": "Denmark West",
+      "value": 279.56
+     },
+     {
+      "name": "Denmark East",
+      "value": 284.71
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 157.89
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 286.28
+     },
+     {
+      "name": "Norway NO2",
+      "value": 244.97
+     },
+     {
+      "name": "Finland",
+      "value": 5.99
+     },
+     {
+      "name": "Spain",
+      "value": 180.0
+     },
+     {
+      "name": "Switzerland",
+      "value": 272.89
+     },
+     {
+      "name": "Hungary",
+      "value": 305.18
+     }
+    ]
+   },
+   {
+    "t": 15.5,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 295.45
+     },
+     {
+      "name": "France",
+      "value": 268.7
+     },
+     {
+      "name": "Netherlands",
+      "value": 287.54
+     },
+     {
+      "name": "Belgium",
+      "value": 281.77
+     },
+     {
+      "name": "Austria",
+      "value": 353.13
+     },
+     {
+      "name": "Poland",
+      "value": 310.6
+     },
+     {
+      "name": "Czechia",
+      "value": 314.03
+     },
+     {
+      "name": "Denmark West",
+      "value": 294.73
+     },
+     {
+      "name": "Denmark East",
+      "value": 297.77
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 164.39
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 299.58
+     },
+     {
+      "name": "Norway NO2",
+      "value": 250.02
+     },
+     {
+      "name": "Finland",
+      "value": 6.13
+     },
+     {
+      "name": "Spain",
+      "value": 183.24
+     },
+     {
+      "name": "Switzerland",
+      "value": 289.02
+     },
+     {
+      "name": "Hungary",
+      "value": 318.15
+     }
+    ]
+   },
+   {
+    "t": 15.75,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 312.85
+     },
+     {
+      "name": "France",
+      "value": 292.65
+     },
+     {
+      "name": "Netherlands",
+      "value": 305.83
+     },
+     {
+      "name": "Belgium",
+      "value": 301.87
+     },
+     {
+      "name": "Austria",
+      "value": 366.96
+     },
+     {
+      "name": "Poland",
+      "value": 327.27
+     },
+     {
+      "name": "Czechia",
+      "value": 330.49
+     },
+     {
+      "name": "Denmark West",
+      "value": 312.11
+     },
+     {
+      "name": "Denmark East",
+      "value": 315.95
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 171.33
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 312.83
+     },
+     {
+      "name": "Norway NO2",
+      "value": 254.99
+     },
+     {
+      "name": "Finland",
+      "value": 8.26
+     },
+     {
+      "name": "Spain",
+      "value": 190.0
+     },
+     {
+      "name": "Switzerland",
+      "value": 294.59
+     },
+     {
+      "name": "Hungary",
+      "value": 334.54
+     }
+    ]
+   },
+   {
+    "t": 16.0,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 288.35
+     },
+     {
+      "name": "France",
+      "value": 231.25
+     },
+     {
+      "name": "Netherlands",
+      "value": 276.08
+     },
+     {
+      "name": "Belgium",
+      "value": 261.97
+     },
+     {
+      "name": "Austria",
+      "value": 365.15
+     },
+     {
+      "name": "Poland",
+      "value": 309.56
+     },
+     {
+      "name": "Czechia",
+      "value": 314.47
+     },
+     {
+      "name": "Denmark West",
+      "value": 288.08
+     },
+     {
+      "name": "Denmark East",
+      "value": 293.51
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 165.95
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 295.05
+     },
+     {
+      "name": "Norway NO2",
+      "value": 254.71
+     },
+     {
+      "name": "Finland",
+      "value": 5.0
+     },
+     {
+      "name": "Spain",
+      "value": 192.16
+     },
+     {
+      "name": "Switzerland",
+      "value": 274.8
+     },
+     {
+      "name": "Hungary",
+      "value": 319.61
+     }
+    ]
+   },
+   {
+    "t": 16.25,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 306.42
+     },
+     {
+      "name": "France",
+      "value": 269.74
+     },
+     {
+      "name": "Netherlands",
+      "value": 297.42
+     },
+     {
+      "name": "Belgium",
+      "value": 288.79
+     },
+     {
+      "name": "Austria",
+      "value": 366.55
+     },
+     {
+      "name": "Poland",
+      "value": 323.3
+     },
+     {
+      "name": "Czechia",
+      "value": 327.16
+     },
+     {
+      "name": "Denmark West",
+      "value": 306.06
+     },
+     {
+      "name": "Denmark East",
+      "value": 310.43
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 175.09
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 312.12
+     },
+     {
+      "name": "Norway NO2",
+      "value": 262.92
+     },
+     {
+      "name": "Finland",
+      "value": 5.3
+     },
+     {
+      "name": "Spain",
+      "value": 198.54
+     },
+     {
+      "name": "Switzerland",
+      "value": 282.13
+     },
+     {
+      "name": "Hungary",
+      "value": 331.48
+     }
+    ]
+   },
+   {
+    "t": 16.5,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 317.74
+     },
+     {
+      "name": "France",
+      "value": 285.76
+     },
+     {
+      "name": "Netherlands",
+      "value": 310.87
+     },
+     {
+      "name": "Belgium",
+      "value": 302.97
+     },
+     {
+      "name": "Austria",
+      "value": 360.75
+     },
+     {
+      "name": "Poland",
+      "value": 329.62
+     },
+     {
+      "name": "Czechia",
+      "value": 332.37
+     },
+     {
+      "name": "Denmark West",
+      "value": 317.59
+     },
+     {
+      "name": "Denmark East",
+      "value": 320.65
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 180.27
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 322.53
+     },
+     {
+      "name": "Norway NO2",
+      "value": 268.03
+     },
+     {
+      "name": "Finland",
+      "value": 6.61
+     },
+     {
+      "name": "Spain",
+      "value": 228.04
+     },
+     {
+      "name": "Switzerland",
+      "value": 299.2
+     },
+     {
+      "name": "Hungary",
+      "value": 335.25
+     }
+    ]
+   },
+   {
+    "t": 16.75,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 327.04
+     },
+     {
+      "name": "France",
+      "value": 300.16
+     },
+     {
+      "name": "Netherlands",
+      "value": 321.27
+     },
+     {
+      "name": "Belgium",
+      "value": 314.62
+     },
+     {
+      "name": "Austria",
+      "value": 363.2
+     },
+     {
+      "name": "Poland",
+      "value": 337.03
+     },
+     {
+      "name": "Czechia",
+      "value": 339.34
+     },
+     {
+      "name": "Denmark West",
+      "value": 326.92
+     },
+     {
+      "name": "Denmark East",
+      "value": 329.49
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 197.43
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 331.54
+     },
+     {
+      "name": "Norway NO2",
+      "value": 272.81
+     },
+     {
+      "name": "Finland",
+      "value": 8.43
+     },
+     {
+      "name": "Spain",
+      "value": 235.99
+     },
+     {
+      "name": "Switzerland",
+      "value": 299.84
+     },
+     {
+      "name": "Hungary",
+      "value": 341.76
+     }
+    ]
+   },
+   {
+    "t": 17.0,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 333.94
+     },
+     {
+      "name": "France",
+      "value": 250.0
+     },
+     {
+      "name": "Netherlands",
+      "value": 325.22
+     },
+     {
+      "name": "Belgium",
+      "value": 301.49
+     },
+     {
+      "name": "Austria",
+      "value": 354.46
+     },
+     {
+      "name": "Poland",
+      "value": 337.54
+     },
+     {
+      "name": "Czechia",
+      "value": 338.74
+     },
+     {
+      "name": "Denmark West",
+      "value": 335.62
+     },
+     {
+      "name": "Denmark East",
+      "value": 336.1
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 199.23
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 334.94
+     },
+     {
+      "name": "Norway NO2",
+      "value": 278.58
+     },
+     {
+      "name": "Finland",
+      "value": 5.27
+     },
+     {
+      "name": "Spain",
+      "value": 238.0
+     },
+     {
+      "name": "Switzerland",
+      "value": 299.2
+     },
+     {
+      "name": "Hungary",
+      "value": 337.49
+     }
+    ]
+   },
+   {
+    "t": 17.25,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 328.99
+     },
+     {
+      "name": "France",
+      "value": 290.7
+     },
+     {
+      "name": "Netherlands",
+      "value": 323.73
+     },
+     {
+      "name": "Belgium",
+      "value": 313.36
+     },
+     {
+      "name": "Austria",
+      "value": 351.98
+     },
+     {
+      "name": "Poland",
+      "value": 334.74
+     },
+     {
+      "name": "Czechia",
+      "value": 336.17
+     },
+     {
+      "name": "Denmark West",
+      "value": 329.56
+     },
+     {
+      "name": "Denmark East",
+      "value": 330.87
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 184.84
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 331.44
+     },
+     {
+      "name": "Norway NO2",
+      "value": 276.75
+     },
+     {
+      "name": "Finland",
+      "value": 5.3
+     },
+     {
+      "name": "Spain",
+      "value": 227.36
+     },
+     {
+      "name": "Switzerland",
+      "value": 307.81
+     },
+     {
+      "name": "Hungary",
+      "value": 336.9
+     }
+    ]
+   },
+   {
+    "t": 17.5,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 327.64
+     },
+     {
+      "name": "France",
+      "value": 312.78
+     },
+     {
+      "name": "Netherlands",
+      "value": 325.01
+     },
+     {
+      "name": "Belgium",
+      "value": 321.19
+     },
+     {
+      "name": "Austria",
+      "value": 342.9
+     },
+     {
+      "name": "Poland",
+      "value": 331.79
+     },
+     {
+      "name": "Czechia",
+      "value": 332.75
+     },
+     {
+      "name": "Denmark West",
+      "value": 327.77
+     },
+     {
+      "name": "Denmark East",
+      "value": 328.79
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 182.67
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 326.99
+     },
+     {
+      "name": "Norway NO2",
+      "value": 274.2
+     },
+     {
+      "name": "Finland",
+      "value": 6.38
+     },
+     {
+      "name": "Spain",
+      "value": 237.7
+     },
+     {
+      "name": "Switzerland",
+      "value": 312.77
+     },
+     {
+      "name": "Hungary",
+      "value": 333.63
+     }
+    ]
+   },
+   {
+    "t": 17.75,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 330.62
+     },
+     {
+      "name": "France",
+      "value": 314.12
+     },
+     {
+      "name": "Netherlands",
+      "value": 328.15
+     },
+     {
+      "name": "Belgium",
+      "value": 323.75
+     },
+     {
+      "name": "Austria",
+      "value": 342.66
+     },
+     {
+      "name": "Poland",
+      "value": 333.74
+     },
+     {
+      "name": "Czechia",
+      "value": 334.49
+     },
+     {
+      "name": "Denmark West",
+      "value": 330.83
+     },
+     {
+      "name": "Denmark East",
+      "value": 331.58
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 180.72
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 323.37
+     },
+     {
+      "name": "Norway NO2",
+      "value": 270.85
+     },
+     {
+      "name": "Finland",
+      "value": 8.01
+     },
+     {
+      "name": "Spain",
+      "value": 240.1
+     },
+     {
+      "name": "Switzerland",
+      "value": 316.18
+     },
+     {
+      "name": "Hungary",
+      "value": 335.01
+     }
+    ]
+   },
+   {
+    "t": 18.0,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 330.96
+     },
+     {
+      "name": "France",
+      "value": 305.92
+     },
+     {
+      "name": "Netherlands",
+      "value": 329.75
+     },
+     {
+      "name": "Belgium",
+      "value": 321.92
+     },
+     {
+      "name": "Austria",
+      "value": 325.9
+     },
+     {
+      "name": "Poland",
+      "value": 328.64
+     },
+     {
+      "name": "Czechia",
+      "value": 328.29
+     },
+     {
+      "name": "Denmark West",
+      "value": 331.66
+     },
+     {
+      "name": "Denmark East",
+      "value": 330.91
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 193.51
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 325.66
+     },
+     {
+      "name": "Norway NO2",
+      "value": 272.08
+     },
+     {
+      "name": "Finland",
+      "value": 6.32
+     },
+     {
+      "name": "Spain",
+      "value": 237.36
+     },
+     {
+      "name": "Switzerland",
+      "value": 327.75
+     },
+     {
+      "name": "Hungary",
+      "value": 326.86
+     }
+    ]
+   },
+   {
+    "t": 18.25,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 328.35
+     },
+     {
+      "name": "France",
+      "value": 310.5
+     },
+     {
+      "name": "Netherlands",
+      "value": 327.49
+     },
+     {
+      "name": "Belgium",
+      "value": 321.91
+     },
+     {
+      "name": "Austria",
+      "value": 324.75
+     },
+     {
+      "name": "Poland",
+      "value": 326.7
+     },
+     {
+      "name": "Czechia",
+      "value": 326.45
+     },
+     {
+      "name": "Denmark West",
+      "value": 328.85
+     },
+     {
+      "name": "Denmark East",
+      "value": 328.32
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 179.79
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 323.7
+     },
+     {
+      "name": "Norway NO2",
+      "value": 270.37
+     },
+     {
+      "name": "Finland",
+      "value": 6.13
+     },
+     {
+      "name": "Spain",
+      "value": 239.28
+     },
+     {
+      "name": "Switzerland",
+      "value": 314.07
+     },
+     {
+      "name": "Hungary",
+      "value": 325.43
+     }
+    ]
+   },
+   {
+    "t": 18.5,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 324.73
+     },
+     {
+      "name": "France",
+      "value": 319.97
+     },
+     {
+      "name": "Netherlands",
+      "value": 324.5
+     },
+     {
+      "name": "Belgium",
+      "value": 323.01
+     },
+     {
+      "name": "Austria",
+      "value": 323.77
+     },
+     {
+      "name": "Poland",
+      "value": 324.29
+     },
+     {
+      "name": "Czechia",
+      "value": 324.22
+     },
+     {
+      "name": "Denmark West",
+      "value": 324.86
+     },
+     {
+      "name": "Denmark East",
+      "value": 324.74
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 178.49
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 321.28
+     },
+     {
+      "name": "Norway NO2",
+      "value": 268.47
+     },
+     {
+      "name": "Finland",
+      "value": 6.0
+     },
+     {
+      "name": "Spain",
+      "value": 240.0
+     },
+     {
+      "name": "Switzerland",
+      "value": 309.66
+     },
+     {
+      "name": "Hungary",
+      "value": 323.95
+     }
+    ]
+   },
+   {
+    "t": 18.75,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 323.15
+     },
+     {
+      "name": "France",
+      "value": 323.15
+     },
+     {
+      "name": "Netherlands",
+      "value": 323.15
+     },
+     {
+      "name": "Belgium",
+      "value": 323.15
+     },
+     {
+      "name": "Austria",
+      "value": 323.15
+     },
+     {
+      "name": "Poland",
+      "value": 323.15
+     },
+     {
+      "name": "Czechia",
+      "value": 323.15
+     },
+     {
+      "name": "Denmark West",
+      "value": 323.15
+     },
+     {
+      "name": "Denmark East",
+      "value": 323.17
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 177.85
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 320.12
+     },
+     {
+      "name": "Norway NO2",
+      "value": 267.24
+     },
+     {
+      "name": "Finland",
+      "value": 6.33
+     },
+     {
+      "name": "Spain",
+      "value": 240.1
+     },
+     {
+      "name": "Switzerland",
+      "value": 309.29
+     },
+     {
+      "name": "Hungary",
+      "value": 323.15
+     }
+    ]
+   },
+   {
+    "t": 19.0,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 319.06
+     },
+     {
+      "name": "France",
+      "value": 306.55
+     },
+     {
+      "name": "Netherlands",
+      "value": 314.81
+     },
+     {
+      "name": "Belgium",
+      "value": 312.34
+     },
+     {
+      "name": "Austria",
+      "value": 351.95
+     },
+     {
+      "name": "Poland",
+      "value": 328.64
+     },
+     {
+      "name": "Czechia",
+      "value": 330.64
+     },
+     {
+      "name": "Denmark West",
+      "value": 318.78
+     },
+     {
+      "name": "Denmark East",
+      "value": 321.24
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 174.86
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 314.53
+     },
+     {
+      "name": "Norway NO2",
+      "value": 264.46
+     },
+     {
+      "name": "Finland",
+      "value": 6.0
+     },
+     {
+      "name": "Spain",
+      "value": 239.28
+     },
+     {
+      "name": "Switzerland",
+      "value": 310.98
+     },
+     {
+      "name": "Hungary",
+      "value": 333.3
+     }
+    ]
+   },
+   {
+    "t": 19.25,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 317.75
+     },
+     {
+      "name": "France",
+      "value": 308.17
+     },
+     {
+      "name": "Netherlands",
+      "value": 314.49
+     },
+     {
+      "name": "Belgium",
+      "value": 312.6
+     },
+     {
+      "name": "Austria",
+      "value": 342.97
+     },
+     {
+      "name": "Poland",
+      "value": 325.1
+     },
+     {
+      "name": "Czechia",
+      "value": 326.64
+     },
+     {
+      "name": "Denmark West",
+      "value": 317.54
+     },
+     {
+      "name": "Denmark East",
+      "value": 319.43
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 177.87
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 320.77
+     },
+     {
+      "name": "Norway NO2",
+      "value": 268.01
+     },
+     {
+      "name": "Finland",
+      "value": 6.0
+     },
+     {
+      "name": "Spain",
+      "value": 239.28
+     },
+     {
+      "name": "Switzerland",
+      "value": 311.58
+     },
+     {
+      "name": "Hungary",
+      "value": 328.67
+     }
+    ]
+   },
+   {
+    "t": 19.5,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 315.85
+     },
+     {
+      "name": "France",
+      "value": 305.55
+     },
+     {
+      "name": "Netherlands",
+      "value": 312.35
+     },
+     {
+      "name": "Belgium",
+      "value": 310.32
+     },
+     {
+      "name": "Austria",
+      "value": 342.96
+     },
+     {
+      "name": "Poland",
+      "value": 323.75
+     },
+     {
+      "name": "Czechia",
+      "value": 325.4
+     },
+     {
+      "name": "Denmark West",
+      "value": 315.62
+     },
+     {
+      "name": "Denmark East",
+      "value": 317.66
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 177.07
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 319.55
+     },
+     {
+      "name": "Norway NO2",
+      "value": 266.01
+     },
+     {
+      "name": "Finland",
+      "value": 6.0
+     },
+     {
+      "name": "Spain",
+      "value": 240.0
+     },
+     {
+      "name": "Switzerland",
+      "value": 311.49
+     },
+     {
+      "name": "Hungary",
+      "value": 327.59
+     }
+    ]
+   },
+   {
+    "t": 19.75,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 323.79
+     },
+     {
+      "name": "France",
+      "value": 309.23
+     },
+     {
+      "name": "Netherlands",
+      "value": 318.84
+     },
+     {
+      "name": "Belgium",
+      "value": 315.97
+     },
+     {
+      "name": "Austria",
+      "value": 362.12
+     },
+     {
+      "name": "Poland",
+      "value": 334.96
+     },
+     {
+      "name": "Czechia",
+      "value": 337.29
+     },
+     {
+      "name": "Denmark West",
+      "value": 323.47
+     },
+     {
+      "name": "Denmark East",
+      "value": 326.34
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 180.0
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 324.99
+     },
+     {
+      "name": "Norway NO2",
+      "value": 269.54
+     },
+     {
+      "name": "Finland",
+      "value": 6.17
+     },
+     {
+      "name": "Spain",
+      "value": 240.1
+     },
+     {
+      "name": "Switzerland",
+      "value": 304.62
+     },
+     {
+      "name": "Hungary",
+      "value": 340.39
+     }
+    ]
+   },
+   {
+    "t": 20.0,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 329.04
+     },
+     {
+      "name": "France",
+      "value": 312.85
+     },
+     {
+      "name": "Netherlands",
+      "value": 323.17
+     },
+     {
+      "name": "Belgium",
+      "value": 320.07
+     },
+     {
+      "name": "Austria",
+      "value": 369.95
+     },
+     {
+      "name": "Poland",
+      "value": 340.63
+     },
+     {
+      "name": "Czechia",
+      "value": 343.12
+     },
+     {
+      "name": "Denmark West",
+      "value": 328.18
+     },
+     {
+      "name": "Denmark East",
+      "value": 331.28
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 182.12
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 328.05
+     },
+     {
+      "name": "Norway NO2",
+      "value": 278.69
+     },
+     {
+      "name": "Finland",
+      "value": 5.24
+     },
+     {
+      "name": "Spain",
+      "value": 240.0
+     },
+     {
+      "name": "Switzerland",
+      "value": 301.96
+     },
+     {
+      "name": "Hungary",
+      "value": 346.47
+     }
+    ]
+   },
+   {
+    "t": 20.25,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 324.62
+     },
+     {
+      "name": "France",
+      "value": 307.87
+     },
+     {
+      "name": "Netherlands",
+      "value": 318.54
+     },
+     {
+      "name": "Belgium",
+      "value": 315.34
+     },
+     {
+      "name": "Austria",
+      "value": 366.95
+     },
+     {
+      "name": "Poland",
+      "value": 336.61
+     },
+     {
+      "name": "Czechia",
+      "value": 339.19
+     },
+     {
+      "name": "Denmark West",
+      "value": 323.72
+     },
+     {
+      "name": "Denmark East",
+      "value": 326.93
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 175.81
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 316.58
+     },
+     {
+      "name": "Norway NO2",
+      "value": 267.8
+     },
+     {
+      "name": "Finland",
+      "value": 5.41
+     },
+     {
+      "name": "Spain",
+      "value": 240.86
+     },
+     {
+      "name": "Switzerland",
+      "value": 295.79
+     },
+     {
+      "name": "Hungary",
+      "value": 342.65
+     }
+    ]
+   },
+   {
+    "t": 20.5,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 314.22
+     },
+     {
+      "name": "France",
+      "value": 299.29
+     },
+     {
+      "name": "Netherlands",
+      "value": 308.81
+     },
+     {
+      "name": "Belgium",
+      "value": 305.95
+     },
+     {
+      "name": "Austria",
+      "value": 351.94
+     },
+     {
+      "name": "Poland",
+      "value": 324.91
+     },
+     {
+      "name": "Czechia",
+      "value": 327.21
+     },
+     {
+      "name": "Denmark West",
+      "value": 313.42
+     },
+     {
+      "name": "Denmark East",
+      "value": 316.29
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 172.47
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 310.54
+     },
+     {
+      "name": "Norway NO2",
+      "value": 263.29
+     },
+     {
+      "name": "Finland",
+      "value": 5.78
+     },
+     {
+      "name": "Spain",
+      "value": 241.46
+     },
+     {
+      "name": "Switzerland",
+      "value": 287.98
+     },
+     {
+      "name": "Hungary",
+      "value": 330.29
+     }
+    ]
+   },
+   {
+    "t": 20.75,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 301.3
+     },
+     {
+      "name": "France",
+      "value": 284.79
+     },
+     {
+      "name": "Netherlands",
+      "value": 295.31
+     },
+     {
+      "name": "Belgium",
+      "value": 292.16
+     },
+     {
+      "name": "Austria",
+      "value": 343.0
+     },
+     {
+      "name": "Poland",
+      "value": 313.11
+     },
+     {
+      "name": "Czechia",
+      "value": 315.65
+     },
+     {
+      "name": "Denmark West",
+      "value": 300.42
+     },
+     {
+      "name": "Denmark East",
+      "value": 303.58
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 169.75
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 305.4
+     },
+     {
+      "name": "Norway NO2",
+      "value": 262.95
+     },
+     {
+      "name": "Finland",
+      "value": 6.38
+     },
+     {
+      "name": "Spain",
+      "value": 242.0
+     },
+     {
+      "name": "Switzerland",
+      "value": 290.28
+     },
+     {
+      "name": "Hungary",
+      "value": 319.06
+     }
+    ]
+   },
+   {
+    "t": 21.0,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 307.88
+     },
+     {
+      "name": "France",
+      "value": 293.79
+     },
+     {
+      "name": "Netherlands",
+      "value": 300.0
+     },
+     {
+      "name": "Belgium",
+      "value": 298.71
+     },
+     {
+      "name": "Austria",
+      "value": 342.98
+     },
+     {
+      "name": "Poland",
+      "value": 317.12
+     },
+     {
+      "name": "Czechia",
+      "value": 319.11
+     },
+     {
+      "name": "Denmark West",
+      "value": 307.66
+     },
+     {
+      "name": "Denmark East",
+      "value": 309.91
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 169.02
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 300.85
+     },
+     {
+      "name": "Norway NO2",
+      "value": 255.98
+     },
+     {
+      "name": "Finland",
+      "value": 5.75
+     },
+     {
+      "name": "Spain",
+      "value": 242.6
+     },
+     {
+      "name": "Switzerland",
+      "value": 274.8
+     },
+     {
+      "name": "Hungary",
+      "value": 321.72
+     }
+    ]
+   },
+   {
+    "t": 21.25,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 298.02
+     },
+     {
+      "name": "France",
+      "value": 281.48
+     },
+     {
+      "name": "Netherlands",
+      "value": 292.01
+     },
+     {
+      "name": "Belgium",
+      "value": 288.84
+     },
+     {
+      "name": "Austria",
+      "value": 342.92
+     },
+     {
+      "name": "Poland",
+      "value": 309.83
+     },
+     {
+      "name": "Czechia",
+      "value": 312.42
+     },
+     {
+      "name": "Denmark West",
+      "value": 297.13
+     },
+     {
+      "name": "Denmark East",
+      "value": 300.29
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 165.0
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 293.02
+     },
+     {
+      "name": "Norway NO2",
+      "value": 250.2
+     },
+     {
+      "name": "Finland",
+      "value": 5.26
+     },
+     {
+      "name": "Spain",
+      "value": 242.6
+     },
+     {
+      "name": "Switzerland",
+      "value": 273.16
+     },
+     {
+      "name": "Hungary",
+      "value": 315.82
+     }
+    ]
+   },
+   {
+    "t": 21.5,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 282.14
+     },
+     {
+      "name": "France",
+      "value": 275.77
+     },
+     {
+      "name": "Netherlands",
+      "value": 279.83
+     },
+     {
+      "name": "Belgium",
+      "value": 278.6
+     },
+     {
+      "name": "Austria",
+      "value": 299.44
+     },
+     {
+      "name": "Poland",
+      "value": 286.69
+     },
+     {
+      "name": "Czechia",
+      "value": 287.69
+     },
+     {
+      "name": "Denmark West",
+      "value": 281.8
+     },
+     {
+      "name": "Denmark East",
+      "value": 283.03
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 160.98
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 284.13
+     },
+     {
+      "name": "Norway NO2",
+      "value": 250.1
+     },
+     {
+      "name": "Finland",
+      "value": 5.47
+     },
+     {
+      "name": "Spain",
+      "value": 242.22
+     },
+     {
+      "name": "Switzerland",
+      "value": 271.72
+     },
+     {
+      "name": "Hungary",
+      "value": 289.0
+     }
+    ]
+   },
+   {
+    "t": 21.75,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 270.98
+     },
+     {
+      "name": "France",
+      "value": 266.46
+     },
+     {
+      "name": "Netherlands",
+      "value": 269.34
+     },
+     {
+      "name": "Belgium",
+      "value": 268.47
+     },
+     {
+      "name": "Austria",
+      "value": 283.25
+     },
+     {
+      "name": "Poland",
+      "value": 274.21
+     },
+     {
+      "name": "Czechia",
+      "value": 274.92
+     },
+     {
+      "name": "Denmark West",
+      "value": 270.74
+     },
+     {
+      "name": "Denmark East",
+      "value": 271.61
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 154.74
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 272.16
+     },
+     {
+      "name": "Norway NO2",
+      "value": 244.28
+     },
+     {
+      "name": "Finland",
+      "value": 5.24
+     },
+     {
+      "name": "Spain",
+      "value": 240.1
+     },
+     {
+      "name": "Switzerland",
+      "value": 260.32
+     },
+     {
+      "name": "Hungary",
+      "value": 275.85
+     }
+    ]
+   },
+   {
+    "t": 22.0,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 295.21
+     },
+     {
+      "name": "France",
+      "value": 276.79
+     },
+     {
+      "name": "Netherlands",
+      "value": 285.96
+     },
+     {
+      "name": "Belgium",
+      "value": 284.11
+     },
+     {
+      "name": "Austria",
+      "value": 342.94
+     },
+     {
+      "name": "Poland",
+      "value": 307.83
+     },
+     {
+      "name": "Czechia",
+      "value": 310.48
+     },
+     {
+      "name": "Denmark West",
+      "value": 294.96
+     },
+     {
+      "name": "Denmark East",
+      "value": 297.94
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 162.16
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 290.85
+     },
+     {
+      "name": "Norway NO2",
+      "value": 243.93
+     },
+     {
+      "name": "Finland",
+      "value": 7.66
+     },
+     {
+      "name": "Spain",
+      "value": 243.54
+     },
+     {
+      "name": "Switzerland",
+      "value": 266.56
+     },
+     {
+      "name": "Hungary",
+      "value": 314.07
+     }
+    ]
+   },
+   {
+    "t": 22.25,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 279.79
+     },
+     {
+      "name": "France",
+      "value": 265.48
+     },
+     {
+      "name": "Netherlands",
+      "value": 273.34
+     },
+     {
+      "name": "Belgium",
+      "value": 271.41
+     },
+     {
+      "name": "Austria",
+      "value": 317.47
+     },
+     {
+      "name": "Poland",
+      "value": 289.73
+     },
+     {
+      "name": "Czechia",
+      "value": 291.84
+     },
+     {
+      "name": "Denmark West",
+      "value": 279.35
+     },
+     {
+      "name": "Denmark East",
+      "value": 281.83
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 158.39
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 283.54
+     },
+     {
+      "name": "Norway NO2",
+      "value": 239.68
+     },
+     {
+      "name": "Finland",
+      "value": 6.8
+     },
+     {
+      "name": "Spain",
+      "value": 242.6
+     },
+     {
+      "name": "Switzerland",
+      "value": 260.85
+     },
+     {
+      "name": "Hungary",
+      "value": 294.69
+     }
+    ]
+   },
+   {
+    "t": 22.5,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 271.91
+     },
+     {
+      "name": "France",
+      "value": 271.91
+     },
+     {
+      "name": "Netherlands",
+      "value": 271.91
+     },
+     {
+      "name": "Belgium",
+      "value": 271.91
+     },
+     {
+      "name": "Austria",
+      "value": 271.91
+     },
+     {
+      "name": "Poland",
+      "value": 271.91
+     },
+     {
+      "name": "Czechia",
+      "value": 271.91
+     },
+     {
+      "name": "Denmark West",
+      "value": 271.91
+     },
+     {
+      "name": "Denmark East",
+      "value": 271.93
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 151.6
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 269.81
+     },
+     {
+      "name": "Norway NO2",
+      "value": 235.46
+     },
+     {
+      "name": "Finland",
+      "value": 5.75
+     },
+     {
+      "name": "Spain",
+      "value": 242.0
+     },
+     {
+      "name": "Switzerland",
+      "value": 258.19
+     },
+     {
+      "name": "Hungary",
+      "value": 271.91
+     }
+    ]
+   },
+   {
+    "t": 22.75,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 260.0
+     },
+     {
+      "name": "France",
+      "value": 260.0
+     },
+     {
+      "name": "Netherlands",
+      "value": 260.0
+     },
+     {
+      "name": "Belgium",
+      "value": 260.0
+     },
+     {
+      "name": "Austria",
+      "value": 260.0
+     },
+     {
+      "name": "Poland",
+      "value": 260.0
+     },
+     {
+      "name": "Czechia",
+      "value": 260.0
+     },
+     {
+      "name": "Denmark West",
+      "value": 260.0
+     },
+     {
+      "name": "Denmark East",
+      "value": 260.01
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 145.96
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 258.29
+     },
+     {
+      "name": "Norway NO2",
+      "value": 228.6
+     },
+     {
+      "name": "Finland",
+      "value": 5.12
+     },
+     {
+      "name": "Spain",
+      "value": 239.28
+     },
+     {
+      "name": "Switzerland",
+      "value": 254.39
+     },
+     {
+      "name": "Hungary",
+      "value": 260.0
+     }
+    ]
+   },
+   {
+    "t": 23.0,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 264.35
+     },
+     {
+      "name": "France",
+      "value": 264.76
+     },
+     {
+      "name": "Netherlands",
+      "value": 264.1
+     },
+     {
+      "name": "Belgium",
+      "value": 264.1
+     },
+     {
+      "name": "Austria",
+      "value": 305.06
+     },
+     {
+      "name": "Poland",
+      "value": 280.34
+     },
+     {
+      "name": "Czechia",
+      "value": 281.98
+     },
+     {
+      "name": "Denmark West",
+      "value": 265.38
+     },
+     {
+      "name": "Denmark East",
+      "value": 267.05
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 150.51
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 268.82
+     },
+     {
+      "name": "Norway NO2",
+      "value": 219.49
+     },
+     {
+      "name": "Finland",
+      "value": 7.66
+     },
+     {
+      "name": "Spain",
+      "value": 239.28
+     },
+     {
+      "name": "Switzerland",
+      "value": 251.0
+     },
+     {
+      "name": "Hungary",
+      "value": 292.93
+     }
+    ]
+   },
+   {
+    "t": 23.25,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 253.48
+     },
+     {
+      "name": "France",
+      "value": 253.65
+     },
+     {
+      "name": "Netherlands",
+      "value": 253.41
+     },
+     {
+      "name": "Belgium",
+      "value": 253.39
+     },
+     {
+      "name": "Austria",
+      "value": 269.91
+     },
+     {
+      "name": "Poland",
+      "value": 223.53
+     },
+     {
+      "name": "Czechia",
+      "value": 260.59
+     },
+     {
+      "name": "Denmark West",
+      "value": 253.88
+     },
+     {
+      "name": "Denmark East",
+      "value": 254.57
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 144.32
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 255.94
+     },
+     {
+      "name": "Norway NO2",
+      "value": 217.03
+     },
+     {
+      "name": "Finland",
+      "value": 6.24
+     },
+     {
+      "name": "Spain",
+      "value": 237.7
+     },
+     {
+      "name": "Switzerland",
+      "value": 249.3
+     },
+     {
+      "name": "Hungary",
+      "value": 265.01
+     }
+    ]
+   },
+   {
+    "t": 23.5,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 250.7
+     },
+     {
+      "name": "France",
+      "value": 250.75
+     },
+     {
+      "name": "Netherlands",
+      "value": 250.67
+     },
+     {
+      "name": "Belgium",
+      "value": 250.67
+     },
+     {
+      "name": "Austria",
+      "value": 256.06
+     },
+     {
+      "name": "Poland",
+      "value": 194.99
+     },
+     {
+      "name": "Czechia",
+      "value": 253.02
+     },
+     {
+      "name": "Denmark West",
+      "value": 250.83
+     },
+     {
+      "name": "Denmark East",
+      "value": 251.06
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 142.34
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 252.08
+     },
+     {
+      "name": "Norway NO2",
+      "value": 215.96
+     },
+     {
+      "name": "Finland",
+      "value": 5.1
+     },
+     {
+      "name": "Spain",
+      "value": 234.47
+     },
+     {
+      "name": "Switzerland",
+      "value": 246.9
+     },
+     {
+      "name": "Hungary",
+      "value": 254.46
+     }
+    ]
+   },
+   {
+    "t": 23.75,
+    "values": [
+     {
+      "name": "Germany",
+      "value": 248.96
+     },
+     {
+      "name": "France",
+      "value": 248.96
+     },
+     {
+      "name": "Netherlands",
+      "value": 248.96
+     },
+     {
+      "name": "Belgium",
+      "value": 248.96
+     },
+     {
+      "name": "Austria",
+      "value": 248.96
+     },
+     {
+      "name": "Poland",
+      "value": 203.88
+     },
+     {
+      "name": "Czechia",
+      "value": 248.96
+     },
+     {
+      "name": "Denmark West",
+      "value": 248.96
+     },
+     {
+      "name": "Denmark East",
+      "value": 248.97
+     },
+     {
+      "name": "Sweden SE3",
+      "value": 139.88
+     },
+     {
+      "name": "Sweden SE4",
+      "value": 247.14
+     },
+     {
+      "name": "Norway NO2",
+      "value": 214.56
+     },
+     {
+      "name": "Finland",
+      "value": 4.82
+     },
+     {
+      "name": "Spain",
+      "value": 232.28
+     },
+     {
+      "name": "Switzerland",
+      "value": 244.33
+     },
+     {
+      "name": "Hungary",
+      "value": 248.96
+     }
+    ]
+   }
+  ],
+  "highlight": "Finland"
+ },
+ "card": {
+  "kicker": "Day-ahead, Europe",
+  "headline": "Finland never rose above nine euro while Germany's floor was 214, so one auction cleared the same megawatt hour twenty five times apart at the closest point.",
+  "unit": "Day-ahead price by quarter hour (EUR/MWh), 16 European bidding zones, Sunday 6 December 2026.",
+  "source": "Source: Energy-Charts, Fraunhofer ISE (2026). EPEX SPOT day-ahead auction, quarter-hour settlement.",
+  "format": "1:1",
+  "reveal": 12,
+  "brandPlace": "header-right",
+  "tags": "#flexibility"
+ }
+}

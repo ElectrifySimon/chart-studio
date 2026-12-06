@@ -57,16 +57,16 @@ export function FigureCard({ sealed, card, w, h, t, live }: Props) {
         {card.brandPlace === 'header-right' ? brand : null}
       </div>
 
-      <h1 className="fig-head" style={{ fontSize: headSize, lineHeight: 1.16, ...text(0.02, 0.16) }}>
+      <h1 className="fig-head" style={{ fontSize: headSize, lineHeight: 1.16, ...text(0.02, 0.09) }}>
         {card.headline}
       </h1>
       {card.unit ? (
-        <p className="fig-unit" style={{ fontSize: Math.round(18 * u * unitScale), ...text(0.17, 0.25) }}>{card.unit}</p>
+        <p className="fig-unit" style={{ fontSize: Math.round(18 * u * unitScale), ...text(0.12, 0.20) }}>{card.unit}</p>
       ) : null}
 
       <div className="fig-plot" style={{ marginTop: Math.round(18 * u) }}>
         <FigureChart sealed={sealed} card={card} u={u} t={t} onHead={onHead} headLabel={label} />
-        {head && card.headPill !== 'none' && t > 0.25 ? (
+        {head && card.headPill !== 'none' && t > 0.20 ? (
           <div
             className="fig-pill"
             style={{

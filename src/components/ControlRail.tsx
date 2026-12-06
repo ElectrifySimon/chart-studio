@@ -201,7 +201,13 @@ export function ControlRail(props: {
           <div><dt>Chart</dt><dd>{sealed.chartType}</dd></div>
           <div>
             <dt>{sealed.chartType === 'sankey' ? 'Ribbons' : 'Points'}</dt>
-            <dd>{sealed.chartType === 'sankey' ? (sealed.links || []).length : sealed.series.length}</dd>
+            <dd>
+              {sealed.chartType === 'sankey'
+                ? (sealed.links || []).length
+                : sealed.chartType === 'line-race'
+                  ? (sealed.races || []).reduce((n, r) => n + r.points.length, 0)
+                  : sealed.series.length}
+            </dd>
           </div>
           <div><dt>Range</dt><dd>{sealed.x.min} to {sealed.x.max}</dd></div>
           <div><dt>Hash</dt><dd>{sealed.hash.slice(0, 10)}</dd></div>

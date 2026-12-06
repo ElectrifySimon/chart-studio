@@ -32,6 +32,35 @@ export function raceYear(sealed: Sealed, t: number): number | null {
 }
 
 /**
+ * The readout the card pill shows at timeline position t: the year, and the value of the
+ * emphasis stroke (or the first one) at that year, formatted with the sealed number rules.
+ */
+export function raceReadout(
+  sealed: Sealed,
+  t: number,
+): { year: number; text: string } | null {
+  const races = sealed.races || []
+  if (!races.length) return null
+  const year = raceYear(sealed, t)
+  if (year == null) return null
+  const race = races.find((r) => r.name === sealed.highlight) || races[0]
+  const pts = race.points
+  if (!pts.length) return null
+  let i = 0
+  while (i < pts.length - 2 && pts[i + 1][0] <= year) i++
+  const a = pts[i]
+  const b = pts[Math.min(pts.length - 1, i + 1)]
+  const f = b[0] === a[0] ? 0 : (year - a[0]) / (b[0] - a[0])
+  const v = a[1] + (b[1] - a[1]) * Math.max(0, Math.min(1, f))
+  const dp = sealed.value?.decimals ?? 2
+  const text =
+    (sealed.value?.prefix || '') +
+    v.toLocaleString('en-GB', { minimumFractionDigits: dp, maximumFractionDigits: dp }) +
+    (sealed.value?.suffix || '')
+  return { year, text }
+}
+
+/**
  * A line race: every stroke draws at once on one clock, each carrying its name and
  * current value at the head, with a single year counter. The comparison is the point,
  * so the labels get a reserved band on the right and are spread in pixel space; two
@@ -83,6 +112,21 @@ export function raceOption({ sealed, card, u, t, family, tick, chart }: Props) {
     order.forEach((i, k) => { offs[i] = want[k] - (py[i] as number) })
   }
 
+  // the plot runs the full width of the card; the band is only as wide as the widest
+  // label, measured in the same font, so nothing is reserved on a guess
+  const meter = document.createElement('canvas').getContext('2d')
+  let widest = 0
+  if (meter) {
+    meter.font = '600 ' + labelSize + 'px ' + family
+    races.forEach((r) => {
+      r.points.forEach((p) => {
+        const w = meter.measureText(r.name + '  ' + fmt(p[1])).width
+        if (w > widest) widest = w
+      })
+    })
+  }
+  const labelRight = Math.ceil((widest || 120) + gap + Math.round(6 * u))
+
   return {
     animation: false,
     backgroundColor: 'transparent',
@@ -90,7 +134,7 @@ export function raceOption({ sealed, card, u, t, family, tick, chart }: Props) {
     // the plot keeps a right band for the names, so no stroke runs under its own label
     grid: {
       left: 0,
-      right: '21%',
+      right: labelRight,
       top: Math.round(tick * 0.9),
       bottom: Math.round(tick * 2.1),
       containLabel: card.showYAxis !== false,
@@ -139,10 +183,14 @@ export function raceOption({ sealed, card, u, t, family, tick, chart }: Props) {
         type: 'line' as const,
         symbol: 'none',
         data: t >= FROM ? shown[i] : [],
-        lineStyle: { color: r.color, width: Math.max(2, Math.round(2.4 * u)), cap: 'round' as const },
-        itemStyle: { color: r.color },
+        lineStyle: {
+          color: r.name === sealed.highlight ? card.accent : r.color,
+          width: Math.max(2, Math.round((r.name === sealed.highlight ? 3.2 : 2.4) * u)),
+          cap: 'round' as const,
+        },
+        itemStyle: { color: r.name === sealed.highlight ? card.accent : r.color },
         emphasis: { focus: 'series' as const },
-        z: 2,
+        z: r.name === sealed.highlight ? 3 : 2,
       })),
       ...races.map((r, i) => ({
         id: 'head-' + r.name,
@@ -164,7 +212,11 @@ export function raceOption({ sealed, card, u, t, family, tick, chart }: Props) {
               {
                 type: 'circle',
                 shape: { cx: pt[0], cy: pt[1], r: Math.max(2.5, 3.4 * u) },
-                style: { fill: r.color, stroke: card.bg, lineWidth: Math.max(1, 1.6 * u) },
+                style: {
+                  fill: r.name === sealed.highlight ? card.accent : r.color,
+                  stroke: card.bg,
+                  lineWidth: Math.max(1, 1.6 * u),
+                },
               },
               {
                 type: 'text',
@@ -172,7 +224,7 @@ export function raceOption({ sealed, card, u, t, family, tick, chart }: Props) {
                   x: pt[0] + gap,
                   y: pt[1] + dy,
                   text: r.name + '  ' + fmt(heads[i][1]),
-                  fill: r.color,
+                  fill: r.name === sealed.highlight ? card.accent : r.color,
                   font: '600 ' + labelSize + 'px ' + family,
                   textAlign: 'left',
                   textVerticalAlign: 'middle',

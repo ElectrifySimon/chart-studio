@@ -5,7 +5,7 @@ import { GridComponent } from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
 import { rgba } from '../lib/theme'
 import { barBgOption, sankeyOption } from '../lib/special'
-import { raceOption, raceYear } from '../lib/race'
+import { raceOption, raceReadout } from '../lib/race'
 import type { Card, Sealed } from '../lib/types'
 
 echarts.use([LineChart, BarChart, ScatterChart, SankeyChart, CustomChart, GridComponent, CanvasRenderer])
@@ -72,15 +72,22 @@ export function FigureChart({ sealed, card, u, t, onHead, headLabel }: Props) {
     if (chartType === 'line-race') {
       const family = getComputedStyle(host.current as HTMLElement).fontFamily || 'sans-serif'
       const tick = Math.max(10, Math.round(13 * u * (card.axisScale || 1)))
-      const key = [tick, family, card.bg, card.ink, card.showGrid].join('|')
+      const key = [tick, family, card.bg, card.ink, card.showGrid, card.accent].join('|')
       const replace = styleKey.current !== key
       styleKey.current = key
       // the year counter is drawn inside the plot, so the card pill stays off
-      // the year counter is the card's own pill: HTML type beats canvas type, and it
-      // stays clear of the top y tick instead of printing over it
       c.setOption(raceOption({ sealed, card, u, t, family, tick, chart: c }) as never, replace)
-      const year = t > 0.17 ? raceYear(sealed, t) : null
-      onHead(year == null ? null : { x: 0, y: Math.round(tick * 1.2), label: String(Math.round(year)) })
+      // the pill follows the editor's Head readout choice, not a fixed string
+      const rd = t > 0.17 ? raceReadout(sealed, t) : null
+      const pill =
+        rd == null || card.headPill === 'none'
+          ? null
+          : card.headPill === 'value'
+            ? rd.text
+            : card.headPill === 'year-value'
+              ? Math.round(rd.year) + '  ·  ' + rd.text
+              : String(Math.round(rd.year))
+      onHead(pill == null ? null : { x: 0, y: Math.round(tick * 1.2), label: pill })
       return
     }
     const frac = clamp01((t - FROM) / (TO - FROM))

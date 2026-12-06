@@ -112,7 +112,14 @@ export function FigureChart({ sealed, card, u, t, onHead, headLabel }: Props) {
         backgroundColor: 'transparent',
         textStyle: { fontFamily: family },
         // the x labels sit clear of the zero line on the y axis, and grow with the tick size
-        grid: { left: 0, right: 0, top: Math.round(tick * 0.9), bottom: Math.round(tick * 2.1), containLabel: true },
+        grid: {
+          left: 0,
+          right: 0,
+          top: Math.round(tick * 0.9),
+          bottom: Math.round(tick * 2.1),
+          // a hidden y axis hands its gutter back: the plot starts at the content edge
+          containLabel: card.showYAxis !== false,
+        },
         xAxis: {
           type: chartType === 'bar' ? 'category' : 'value',
           data: chartType === 'bar' ? series.map((p) => String(p[0])) : undefined,
@@ -128,7 +135,8 @@ export function FigureChart({ sealed, card, u, t, onHead, headLabel }: Props) {
             ...axisText,
             // the last value is always labelled: it is the reading the card is arguing about
             showMaxLabel: true,
-            margin: Math.round(tick * 0.62),
+            // a hidden axis must not keep the gutter its labels used to need
+            margin: card.showYAxis === false ? 0 : Math.round(tick * 0.62),
             // the padded end of the axis is still the authored last value
             formatter: (v: number | string) =>
               chartType === 'bar' ? String(v) : String(Math.round(Math.min(Number(v), x.max))),

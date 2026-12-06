@@ -32,7 +32,15 @@ export function barBgOption(sealed: Sealed, card: Card, u: number, t: number, fa
     animation: false,
     backgroundColor: 'transparent',
     textStyle: { fontFamily: family },
-    grid: { left: 0, right: 0, top: Math.round(tick * 1.4), bottom: Math.round(tick * 1.1), containLabel: true },
+    grid: {
+      left: 0,
+      right: 0,
+      top: Math.round(tick * 1.4),
+      bottom: Math.round(tick * 1.1),
+      // containLabel reserves room for labels; with no y labels the plot must run to the
+      // content edge, and the rotated names under the first and last band live in the padding
+      containLabel: card.showYAxis !== false,
+    },
     xAxis: {
       type: 'category',
       data: labels,
@@ -57,7 +65,13 @@ export function barBgOption(sealed: Sealed, card: Card, u: number, t: number, fa
       axisLine: { show: false },
       axisTick: { show: false },
       splitLine: { show: card.showGrid, lineStyle: { color: rgba(card.ink, 0.08) } },
-      axisLabel: { show: card.showYAxis !== false, fontSize: tick, fontFamily: family, color: rgba(card.ink, 0.62) },
+      axisLabel: {
+        show: card.showYAxis !== false,
+        margin: card.showYAxis === false ? 0 : 8,
+        fontSize: tick,
+        fontFamily: family,
+        color: rgba(card.ink, 0.62),
+      },
     },
     series: [
       {

@@ -23,6 +23,13 @@ export function fingerprintLinks(links: { source: string; target: string; value:
   return links.map((l) => l.source + '>' + l.target + '=' + l.value.toFixed(2)).join(';')
 }
 
+/** A race hashes every stroke: the name, its colour and its points are the figure. */
+export function fingerprintRaces(races: { name: string; points: [number, number][] }[]): string {
+  return races
+    .map((r) => r.name + '=' + r.points.map((p) => p[0].toFixed(2) + ',' + p[1].toFixed(2)).join(';'))
+    .join('|')
+}
+
 function isAxis(v: unknown): boolean {
   const a = v as { min?: unknown; max?: unknown }
   return !!a && typeof a.min === 'number' && typeof a.max === 'number'
@@ -31,10 +38,17 @@ function isAxis(v: unknown): boolean {
 function validate(doc: FigureDoc) {
   const s = doc.sealed
   if (!s) throw new Error('No sealed block: this is not a figure file')
-  if (s.schema !== 1 && s.schema !== 2) throw new Error('Schema ' + String(s.schema) + ': this studio reads schema 1 and 2')
+  if (s.schema !== 1 && s.schema !== 2 && s.schema !== 3) throw new Error('Schema ' + String(s.schema) + ': this studio reads schema 1, 2 and 3')
   if (s.chartType === 'sankey') {
     if (!Array.isArray(s.nodes) || s.nodes.length < 2) throw new Error('a sankey needs sealed.nodes')
     if (!Array.isArray(s.links) || s.links.length < 1) throw new Error('a sankey needs sealed.links')
+  } else if (s.chartType === 'line-race') {
+    if (!Array.isArray(s.races) || s.races.length < 2) throw new Error('a line race needs sealed.races')
+    s.races.forEach((r) => {
+      if (!r.name || !Array.isArray(r.points) || r.points.length < 2) {
+        throw new Error('a line race stroke needs a name and at least two points')
+      }
+    })
   } else if (!Array.isArray(s.series) || s.series.length < 2) {
     throw new Error('sealed.series is missing or too short')
   }
@@ -54,7 +68,11 @@ export async function readFigure(text: string): Promise<FigureDoc> {
   validate(doc)
   const s = doc.sealed
   const now = await sha256(
-    s.chartType === 'sankey' ? fingerprintLinks(s.links || []) : fingerprint(s.series, s.labels),
+    s.chartType === 'sankey'
+      ? fingerprintLinks(s.links || [])
+      : s.chartType === 'line-race'
+        ? fingerprintRaces(s.races || [])
+        : fingerprint(s.series, s.labels),
   )
   if (doc.sealed.hash && doc.sealed.hash !== now) {
     throw new Error(
@@ -72,7 +90,8 @@ export async function loadFigure(file: File): Promise<FigureDoc> {
 }
 
 export function cardFrom(doc: FigureDoc): Card {
-  const n = doc.sealed.series.length
+  const s = doc.sealed
+  const n = s.chartType === 'line-race' ? (s.races?.[0]?.points.length ?? 0) : s.series.length
   return { ...CARD_DEFAULTS, reveal: revealFor(n), ...doc.card }
 }
 

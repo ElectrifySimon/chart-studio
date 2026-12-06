@@ -1,0 +1,187 @@
+import type { Card, Sealed } from './types'
+
+const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v)
+
+/** The reveal starts once the headline and the unit line have landed. */
+const FROM = 0.17
+const TO = 1
+
+type Props = {
+  sealed: Sealed
+  card: Card
+  u: number
+  t: number
+  family: string
+  tick: number
+  /** the live chart, so label anchors can be measured in pixels */
+  chart: { convertToPixel: (finder: { gridIndex: number }, p: [number, number]) => number[] | null }
+}
+
+/** The year the strokes have reached at timeline position t. */
+export function raceYear(sealed: Sealed, t: number): number | null {
+  const races = sealed.races || []
+  if (races.length < 2) return null
+  const n = Math.min(...races.map((r) => r.points.length))
+  if (!n) return null
+  const frac = clamp01((t - FROM) / (TO - FROM))
+  const pos = Math.max(1, Math.min(n - 0.0001, frac * (n - 1) + 1))
+  const i0 = Math.floor(pos) - 1
+  const f = pos - 1 - i0
+  const years = races[0].points.map((p) => p[0])
+  return years[i0] + (years[Math.min(n - 1, i0 + 1)] - years[i0]) * f
+}
+
+/**
+ * A line race: every stroke draws at once on one clock, each carrying its name and
+ * current value at the head, with a single year counter. The comparison is the point,
+ * so the labels get a reserved band on the right and are spread in pixel space; two
+ * continents with the same rate would otherwise print on top of each other.
+ */
+export function raceOption({ sealed, card, u, t, family, tick, chart }: Props) {
+  const races = sealed.races || []
+  if (races.length < 2) return { series: [] }
+
+  const { x, y } = sealed
+  const n = Math.min(...races.map((r) => r.points.length))
+  const frac = clamp01((t - FROM) / (TO - FROM))
+  const pos = Math.max(1, Math.min(n - 0.0001, frac * (n - 1) + 1))
+  const i0 = Math.floor(pos) - 1
+  const f = pos - 1 - i0
+
+  const shown = races.map((r) => {
+    const slice = r.points.slice(0, i0 + 1)
+    const a = r.points[i0]
+    const b = r.points[Math.min(n - 1, i0 + 1)]
+    if (a && b && f > 0) slice.push([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f])
+    return slice
+  })
+
+  const dp = sealed.value?.decimals ?? 2
+  const fmt = (v: number) =>
+    (sealed.value?.prefix || '') +
+    v.toLocaleString('en-GB', { minimumFractionDigits: dp, maximumFractionDigits: dp }) +
+    (sealed.value?.suffix || '')
+
+  const labelSize = Math.max(9, Math.round(11.5 * u))
+  const gap = Math.round(9 * u)
+
+  // two strokes with the same value stack their labels on one pixel: nudge each
+  // name apart vertically, in pixel space, before drawing it
+  const gapPx = labelSize * 1.3
+  const heads = shown.map((s) => s[s.length - 1])
+  const py = heads.map((h) => {
+    const v = chart.convertToPixel({ gridIndex: 0 }, [h[0], h[1]])
+    return Array.isArray(v) ? v[1] : null
+  })
+  const offs = shown.map(() => 0)
+  if (py.every((v) => v != null)) {
+    const order = py.map((_, i) => i).sort((a, b) => (py[a] as number) - (py[b] as number))
+    const want = order.map((i) => py[i] as number)
+    for (let j = 1; j < want.length; j++) {
+      if (want[j] - want[j - 1] < gapPx) want[j] = want[j - 1] + gapPx
+    }
+    order.forEach((i, k) => { offs[i] = want[k] - (py[i] as number) })
+  }
+
+  return {
+    animation: false,
+    backgroundColor: 'transparent',
+    textStyle: { fontFamily: family },
+    // the plot keeps a right band for the names, so no stroke runs under its own label
+    grid: {
+      left: 0,
+      right: '21%',
+      top: Math.round(tick * 0.9),
+      bottom: Math.round(tick * 2.1),
+      containLabel: card.showYAxis !== false,
+    },
+    xAxis: {
+      type: 'value',
+      min: x.min,
+      max: x.max + (x.max - x.min) * 0.012,
+      interval: tick >= 38 ? x.step * 2 : x.step,
+      axisLine: { lineStyle: { color: card.ink, opacity: 0.18 } },
+      axisTick: { show: false },
+      splitLine: { show: false },
+      axisLabel: {
+        showMaxLabel: true,
+        fontSize: tick,
+        fontWeight: 500,
+        fontFamily: family,
+        color: card.ink,
+        opacity: 0.82,
+        margin: card.showYAxis === false ? 0 : Math.round(tick * 0.62),
+        formatter: (v: number) => String(Math.min(Math.round(v), x.max)),
+      },
+    },
+    yAxis: {
+      type: 'value',
+      min: y.min,
+      max: y.max,
+      interval: y.step,
+      axisLine: { show: false },
+      axisTick: { show: false },
+      splitLine: { show: card.showGrid, lineStyle: { color: card.ink, opacity: 0.09 } },
+      axisLabel: {
+        show: card.showYAxis !== false,
+        fontSize: tick,
+        fontWeight: 500,
+        fontFamily: family,
+        color: card.ink,
+        opacity: 0.82,
+        formatter: (v: number) => String(Math.round(v)),
+      },
+    },
+    series: [
+      ...races.map((r, i) => ({
+        id: 'race-' + r.name,
+        name: r.name,
+        type: 'line' as const,
+        symbol: 'none',
+        data: t >= FROM ? shown[i] : [],
+        lineStyle: { color: r.color, width: Math.max(2, Math.round(2.4 * u)), cap: 'round' as const },
+        itemStyle: { color: r.color },
+        emphasis: { focus: 'series' as const },
+        z: 2,
+      })),
+      ...races.map((r, i) => ({
+        id: 'head-' + r.name,
+        name: r.name,
+        type: 'custom' as const,
+        data: t >= FROM ? [[heads[i][0], heads[i][1], offs[i]]] : [],
+        clip: false,
+        silent: true,
+        z: 4,
+        renderItem: (params: unknown, api: {
+          coord: (p: [number, number]) => number[]
+          value: (k: number) => number
+        }) => {
+          const pt = api.coord([api.value(0), api.value(1)])
+          const dy = api.value(2)
+          return {
+            type: 'group',
+            children: [
+              {
+                type: 'circle',
+                shape: { cx: pt[0], cy: pt[1], r: Math.max(2.5, 3.4 * u) },
+                style: { fill: r.color, stroke: card.bg, lineWidth: Math.max(1, 1.6 * u) },
+              },
+              {
+                type: 'text',
+                style: {
+                  x: pt[0] + gap,
+                  y: pt[1] + dy,
+                  text: r.name + '  ' + fmt(heads[i][1]),
+                  fill: r.color,
+                  font: '600 ' + labelSize + 'px ' + family,
+                  textAlign: 'left',
+                  textVerticalAlign: 'middle',
+                },
+              },
+            ],
+          }
+        },
+      })),
+    ],
+  }
+}

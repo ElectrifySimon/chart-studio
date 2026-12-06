@@ -1,4 +1,4 @@
-export type ChartType = 'line' | 'area' | 'bar' | 'bar-bg' | 'sankey'
+export type ChartType = 'line' | 'area' | 'bar' | 'bar-bg' | 'sankey' | 'line-race'
 export type Format = '4:5' | '1:1' | '9:16' | '16:9'
 export type FontId = 'inter' | 'grotesk' | 'serif' | 'mono' | 'system'
 export type Effect =
@@ -98,9 +98,12 @@ export type Axis = { min: number; max: number; step: number }
 /** Authored by the chart kit, read only here. */
 export type SankeyLink = { source: string; target: string; value: number }
 
+/** One stroke of a line race: a name, its own colour, and its points. */
+export type RaceSeries = { name: string; color: string; points: [number, number][] }
+
 export type Sealed = {
   id: string
-  schema: 1 | 2
+  schema: 1 | 2 | 3
   chartType: ChartType
   /** line, area and bar read this; a race and a sankey carry their own payloads */
   series: [number, number][]
@@ -110,6 +113,8 @@ export type Sealed = {
   hash: string
   /** bar-bg: one name per column, so the axis reads as countries rather than numbers */
   labels?: string[]
+  /** line-race: many strokes on one shared x grid, each named and coloured */
+  races?: RaceSeries[]
   /** sankey: nodes, links, and the column each node sits in */
   nodes?: { name: string }[]
   links?: SankeyLink[]
@@ -150,7 +155,7 @@ export type Card = {
   reveal: number
 }
 
-export type FigureDoc = { schema: 1; sealed: Sealed; card: Partial<Card> }
+export type FigureDoc = { schema: 1 | 2 | 3; sealed: Sealed; card: Partial<Card> }
 
 export const CARD_DEFAULTS: Card = {
   showYAxis: true,

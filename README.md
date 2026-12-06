@@ -47,6 +47,7 @@ The engine is the one behind [card-studio](https://github.com/ElectrifySimon/car
 ## Limits
 
 - Series, chart type, axes and number format are read only. A wrong chart is rebuilt at the source, not patched here.
+- Schema 3 adds `line-race`: several named strokes on one shared x grid, each with its own colour and its name at the head, plus a year counter. `sealed.races` carries them and the sealed hash covers every stroke.
 - Nothing is uploaded. Cards live in the browser's local storage until you export them.
 - The published page is not gated; the figure files are yours to share.
 

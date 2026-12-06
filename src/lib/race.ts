@@ -112,10 +112,12 @@ export function raceOption({ sealed, card, u, t, family, tick, chart }: Props) {
     order.forEach((i, k) => { offs[i] = want[k] - (py[i] as number) })
   }
 
-  // the plot runs the full width of the card; the band is only as wide as the widest
-  // label, measured in the same font, so nothing is reserved on a guess
+  // the labels sit in headroom past the last year, inside the plot, so the axes span the
+  // whole card the way every other chart in the studio does
+  // how much empty axis to leave after the last year: exactly enough for the widest
+  // name and value in the label font, measured, so the axes still span the full card
   const meter = document.createElement('canvas').getContext('2d')
-  let widest = 0
+  let widest = 120
   if (meter) {
     meter.font = '600 ' + labelSize + 'px ' + family
     races.forEach((r) => {
@@ -125,7 +127,13 @@ export function raceOption({ sealed, card, u, t, family, tick, chart }: Props) {
       })
     })
   }
-  const labelRight = Math.ceil((widest || 120) + gap + Math.round(6 * u))
+  const plotW = Math.max(
+    240,
+    ((chart as unknown as { getWidth?: () => number })?.getWidth?.() || 900) - tick * 2,
+  )
+  const need = widest + gap
+  const span = x.max - x.min
+  const headroom = (need * span) / Math.max(80, plotW - need)
 
   return {
     animation: false,
@@ -134,7 +142,7 @@ export function raceOption({ sealed, card, u, t, family, tick, chart }: Props) {
     // the plot keeps a right band for the names, so no stroke runs under its own label
     grid: {
       left: 0,
-      right: labelRight,
+      right: Math.round(2 * u),
       top: Math.round(tick * 0.9),
       bottom: Math.round(tick * 2.1),
       containLabel: card.showYAxis !== false,
@@ -142,20 +150,20 @@ export function raceOption({ sealed, card, u, t, family, tick, chart }: Props) {
     xAxis: {
       type: 'value',
       min: x.min,
-      max: x.max + (x.max - x.min) * 0.012,
+      max: x.max + headroom,
       interval: tick >= 38 ? x.step * 2 : x.step,
       axisLine: { lineStyle: { color: card.ink, opacity: 0.18 } },
       axisTick: { show: false },
       splitLine: { show: false },
       axisLabel: {
-        showMaxLabel: true,
+        showMaxLabel: false,
         fontSize: tick,
         fontWeight: 500,
         fontFamily: family,
         color: card.ink,
         opacity: 0.82,
         margin: card.showYAxis === false ? 0 : Math.round(tick * 0.62),
-        formatter: (v: number) => String(Math.min(Math.round(v), x.max)),
+        formatter: (v: number) => (v > x.max + 0.001 ? '' : String(Math.round(v))),
       },
     },
     yAxis: {

@@ -5,7 +5,7 @@ import { GridComponent } from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
 import { rgba } from '../lib/theme'
 import { barBgOption, sankeyOption } from '../lib/special'
-import { raceOption, raceReadout } from '../lib/race'
+import { raceOption, raceYear } from '../lib/race'
 import type { Card, Sealed } from '../lib/types'
 
 echarts.use([LineChart, BarChart, ScatterChart, SankeyChart, CustomChart, GridComponent, CanvasRenderer])
@@ -77,17 +77,14 @@ export function FigureChart({ sealed, card, u, t, onHead, headLabel }: Props) {
       styleKey.current = key
       // the year counter is drawn inside the plot, so the card pill stays off
       c.setOption(raceOption({ sealed, card, u, t, family, tick, chart: c }) as never, replace)
-      // the pill follows the editor's Head readout choice, not a fixed string
-      const rd = t > 0.17 ? raceReadout(sealed, t) : null
-      const pill =
-        rd == null || card.headPill === 'none'
+      // the pill is the year only: the values live on the lines, at the head of each stroke
+      const year = t > 0.17 ? raceYear(sealed, t) : null
+      const wide = c.getWidth()
+      onHead(
+        year == null || card.headPill === 'none'
           ? null
-          : card.headPill === 'value'
-            ? rd.text
-            : card.headPill === 'year-value'
-              ? Math.round(rd.year) + '  ·  ' + rd.text
-              : String(Math.round(rd.year))
-      onHead(pill == null ? null : { x: 0, y: Math.round(tick * 1.2), label: pill })
+          : { x: wide - Math.round(tick * 0.4), y: Math.round(tick * 1.2), label: String(Math.round(year)) },
+      )
       return
     }
     const frac = clamp01((t - FROM) / (TO - FROM))

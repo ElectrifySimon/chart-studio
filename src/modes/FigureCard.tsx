@@ -80,7 +80,7 @@ export function FigureCard({ sealed, card, w, h, t, live }: Props) {
         {card.headline}
       </h1>
       {card.unit ? (
-        <p className="fig-unit" style={{ fontSize: Math.round(18 * u * unitScale), ...text(0.12, 0.20) }}>{card.unit}</p>
+        <p className="fig-unit" style={{ fontSize: Math.round(18 * u * unitScale), ...text(0.09, 0.16) }}>{card.unit}</p>
       ) : null}
 
       <div
@@ -104,7 +104,7 @@ export function FigureCard({ sealed, card, w, h, t, live }: Props) {
               borderColor: rgba(card.ink, 0.14),
               color: card.ink,
               // the readout arrives with the stroke, so it fades rather than popping
-              opacity: Math.max(0, Math.min(1, (t - 0.20) / 0.06)),
+              opacity: Math.max(0, Math.min(1, (t - 0.17) / 0.06)),
             }}
           >
             {head.label}

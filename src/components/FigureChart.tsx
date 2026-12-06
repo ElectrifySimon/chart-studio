@@ -16,9 +16,9 @@ const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v)
 const easeOut = (v: number) => 1 - Math.pow(1 - clamp01(v), 3)
 // the card reads in order: kicker, headline, unit line, axes, then the stroke.
 // The stroke still begins at the left end of the x axis.
-const AXIS_IN = 0.12
-const AXIS_OUT = 0.20
-const FROM = 0.20
+const AXIS_IN = 0.09
+const AXIS_OUT = 0.16
+const FROM = 0.17
 const TO = 1
 
 type Props = {

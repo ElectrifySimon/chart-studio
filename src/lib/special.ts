@@ -5,7 +5,7 @@ const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v)
 const smooth = (v: number) => { const t = clamp01(v); return t * t * (3 - 2 * t) }
 
 /** The reveal starts once the headline and the unit line have landed. */
-const FROM = 0.20
+const FROM = 0.17
 
 /**
  * Columns that hold a background track, grown one at a time with the number counting

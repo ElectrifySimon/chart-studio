@@ -602,7 +602,10 @@ body{overflow-y:auto;overflow-x:hidden}
   .stage{padding:12px}
   .rail{position:fixed;left:0;right:0;bottom:0;top:auto;max-height:86dvh;display:flex;flex-direction:column;
     gap:0;padding:0 0 24px;border-top:1px solid var(--line);border-radius:16px 16px 0 0;z-index:50;
-    transform:translateY(101%);transition:transform .24s ease;overflow-y:auto;box-shadow:0 -30px 60px -30px rgba(0,0,0,.9)}
+    transform:translateY(101%);transition:transform .24s ease;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    overscroll-behavior:contain;touch-action:pan-y;box-shadow:0 -30px 60px -30px rgba(0,0,0,.9)}
+  /* a tall panel must scroll the drawer, not squeeze itself into it */
+  .rail > *{flex:0 0 auto;min-height:0}
   .main.panel-open .rail{transform:none}
   .rail__head{position:sticky;top:0;padding:14px 16px 10px;border-radius:16px 16px 0 0}
   .rail__close{display:block}

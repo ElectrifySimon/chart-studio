@@ -77,14 +77,9 @@ export function FigureChart({ sealed, card, u, t, onHead, headLabel }: Props) {
       styleKey.current = key
       // the year counter is drawn inside the plot, so the card pill stays off
       c.setOption(raceOption({ sealed, card, u, t, family, tick, chart: c }) as never, replace)
-      // the pill repeats the highlighted line's own readout: same number, same formatting
+      // the pill carries the year only: the values live on the lines
       const rd = t > 0.17 ? raceReadout(sealed, t) : null
-      const pill =
-        rd == null || card.headPill === 'none'
-          ? null
-          : card.headPill === 'value'
-            ? rd.text
-            : Math.round(rd.year) + '  ·  ' + rd.text
+      const pill = rd == null || card.headPill === 'none' ? null : String(Math.round(rd.year))
       const wide = c.getWidth()
       onHead(pill == null ? null : { x: wide - Math.round(tick * 0.4), y: Math.round(tick * 1.2), label: pill })
       return

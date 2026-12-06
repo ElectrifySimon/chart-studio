@@ -137,6 +137,8 @@ export function raceOption({ sealed, card, u, t, family, tick, chart }: Props) {
   const headroom = (need * span) / Math.max(80, plotW - need)
 
   const effStep = tick >= 38 ? x.step * 2 : x.step
+  // the same gap the axis uses for its own numbers, so the end year sits on their line
+  const xMargin = card.showYAxis === false ? 0 : Math.round(tick * 0.62)
 
   return {
     animation: false,
@@ -165,7 +167,7 @@ export function raceOption({ sealed, card, u, t, family, tick, chart }: Props) {
         fontFamily: family,
         color: card.ink,
         opacity: 0.82,
-        margin: card.showYAxis === false ? 0 : Math.round(tick * 0.62),
+        margin: xMargin,
         formatter: (v: number) => (v > x.max - effStep * 0.45 ? '' : String(Math.round(v))),
       },
     },
@@ -262,7 +264,7 @@ export function raceOption({ sealed, card, u, t, family, tick, chart }: Props) {
             type: 'text',
             style: {
               x: pt[0],
-              y: pt[1] + Math.round(tick * 1.55),
+              y: pt[1] + xMargin,
               text: String(Math.round(x.max)),
               fill: card.ink,
               opacity: 0.82,

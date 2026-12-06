@@ -137,10 +137,11 @@ export async function recordWebp(
   onProgress?: (done: number, total: number) => void,
   holdFrames = 12,
   scale = 1,
+  cardW = 1080,
 ): Promise<{ blob: Blob; frames: number; w: number; h: number }> {
   const first = await frameBitmap(node, background)
-  const w = Math.round(first.width * scale)
-  const h = Math.round(first.height * scale)
+  const w = Math.round(cardW * scale)
+  const h = Math.round((first.height / first.width) * w)
   first.close()
 
   const cv = document.createElement('canvas')

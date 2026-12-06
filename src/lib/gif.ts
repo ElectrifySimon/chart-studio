@@ -6,7 +6,7 @@ import { cardBlob } from './export'
  * rAF is throttled to zero in a hidden tab, so it must never be the only
  * signal: the timer resolves the wait regardless of tab visibility.
  */
-function nextPaint(): Promise<void> {
+export function nextPaint(): Promise<void> {
   return new Promise((resolve) => {
     let done = false
     const finish = () => {
@@ -70,16 +70,19 @@ function ditherToPalette(data: Uint8ClampedArray, w: number, h: number, palette:
 
 export type GifResult = { blob: Blob; frames: number; w: number; h: number }
 
-type Pixels = { data: Uint8ClampedArray; w: number; h: number }
+export type Pixels = { data: Uint8ClampedArray; w: number; h: number }
 
-async function framePixels(node: HTMLElement, setT: (t: number) => void, t: number, scale = 1): Promise<Pixels> {
+export async function framePixels(node: HTMLElement, setT: (t: number) => void, t: number, scale = 1, cardW = 1080): Promise<Pixels> {
   setT(t)
   await nextPaint()
   const blob = await cardBlob(node, 'transparent')
   const bmp = await createImageBitmap(blob)
+  // cardBlob returns twice the card's pixels and the preview may be scaled by CSS,
+  // so size the canvas from the card's authored width and the requested fraction
+  const targetW = Math.max(2, Math.round(cardW * scale))
   const cv = document.createElement('canvas')
-  cv.width = Math.round(bmp.width * scale)
-  cv.height = Math.round(bmp.height * scale)
+  cv.width = targetW
+  cv.height = Math.max(2, Math.round((bmp.height / bmp.width) * targetW))
   const ctx = cv.getContext('2d', { willReadFrequently: true })
   if (!ctx) throw new Error('canvas unavailable')
   ctx.drawImage(bmp, 0, 0, cv.width, cv.height)
@@ -106,8 +109,9 @@ export async function recordGif(
   onProgress?: (done: number, total: number) => void,
   holdMs = 2000,
   scale = 1,
+  cardW = 1080,
 ): Promise<GifResult> {
-  const last = await framePixels(node, setT, 1, scale)
+  const last = await framePixels(node, setT, 1, scale, cardW)
   const palette = quantize(last.data, 256, { format: 'rgb565' })
   const gif = GIFEncoder()
   let w = last.w
@@ -119,7 +123,7 @@ export async function recordGif(
   }
 
   for (let i = 0; i < frames; i++) {
-    const pixels = await framePixels(node, setT, frames === 1 ? 1 : i / (frames - 1), scale)
+    const pixels = await framePixels(node, setT, frames === 1 ? 1 : i / (frames - 1), scale, cardW)
     w = pixels.w
     h = pixels.h
     write(pixels, delayMs)
@@ -129,7 +133,7 @@ export async function recordGif(
   // one held frame with a long delay: same rest for the eye, a fraction of the bytes
   if (holdMs > 0) {
     await nextPaint()
-    write(await framePixels(node, setT, 1, scale), holdMs)
+    write(await framePixels(node, setT, 1, scale, cardW), holdMs)
   }
   gif.finish()
   const bytes = gif.bytes()

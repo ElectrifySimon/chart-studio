@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 
-export type ExportKind = 'png' | 'copy' | 'gif' | 'webp' | 'pdf'
+export type ExportKind = 'png' | 'copy' | 'gif' | 'webp' | 'mp4' | 'pdf'
 
 export type LibraryEntry = { id: string; title: string; file: string; points?: number }
 
@@ -10,6 +10,7 @@ const EXPORTS: { id: ExportKind; label: string; note: string }[] = [
   { id: 'copy', label: 'Copy image', note: 'to the clipboard' },
   { id: 'gif', label: 'GIF', note: 'the reveal, looping' },
   { id: 'webp', label: 'WebP', note: 'smaller than the GIF' },
+  { id: 'mp4', label: 'MP4', note: 'the reveal, as video' },
   { id: 'pdf', label: 'PDF', note: 'one page, print size' },
 ]
 

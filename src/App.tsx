@@ -7,6 +7,7 @@ import { FigureCard } from './modes/FigureCard'
 import { cardBlob, copyPng, downloadBlob } from './lib/export'
 import { blobToJpeg, jpegsToPdf, type Jpeg } from './lib/pdf'
 import { recordGif } from './lib/gif'
+import { recordMp4 } from './lib/mp4'
 import { recordWebp } from './lib/anim'
 import { cardFrom, loadFigure, readFigure } from './lib/figure'
 import { slug } from './lib/format'
@@ -155,7 +156,7 @@ export default function App() {
     try {
       const fps = 25
       const frames = Math.round((revealMs(card.reveal) / 1000) * fps)
-      const r = await recordGif(node.current, setT, frames, Math.round(1000 / fps), card.bg, (d, total) => setToast('GIF ' + d + '/' + total), 2200, frames > 320 ? 0.7 : 0.8)
+      const r = await recordGif(node.current, setT, frames, Math.round(1000 / fps), card.bg, (d, total) => setToast('GIF ' + d + '/' + total), 2200, frames > 320 ? 0.7 : 0.8, dims.w)
       downloadBlob(r.blob, base + '.gif')
       setToast('GIF saved, ' + r.frames + ' frames, ' + mb(r.blob.size) + ', ' + r.w + ' x ' + r.h)
     } catch (err) { setToast('GIF failed: ' + (err instanceof Error ? err.message : String(err))) }
@@ -168,10 +169,23 @@ export default function App() {
     try {
       const fps = 30
       const frames = Math.round((revealMs(card.reveal) / 1000) * fps)
-      const r = await recordWebp(node.current, setT, frames, Math.round(1000 / fps), card.bg, (d, total) => setToast('WebP ' + d + '/' + total), fps, 0.75)
+      const r = await recordWebp(node.current, setT, frames, Math.round(1000 / fps), card.bg, (d, total) => setToast('WebP ' + d + '/' + total), fps, 0.75, dims.w)
       downloadBlob(r.blob, base + '.webp')
       setToast('WebP saved, ' + r.frames + ' frames, ' + mb(r.blob.size) + ', ' + r.w + ' x ' + r.h)
     } catch (err) { setToast('WebP failed: ' + (err instanceof Error ? err.message : String(err))) }
+    finally { setBusy(false); setT(1) }
+  }
+
+  async function onMp4() {
+    if (!node.current) return
+    setBusy(true)
+    try {
+      const fps = 30
+      const frames = Math.round((revealMs(card.reveal) / 1000) * fps)
+      const r = await recordMp4(node.current, setT, frames, fps, card.bg, (d, total) => setToast('MP4 ' + d + '/' + total), 2000, 1, dims.w)
+      downloadBlob(r.blob, base + '.mp4')
+      setToast('MP4 saved, ' + r.frames + ' frames, ' + mb(r.blob.size) + ', ' + r.w + ' x ' + r.h + ', ' + (r.durationMs / 1000).toFixed(1) + ' s')
+    } catch (err) { setToast('MP4 failed: ' + (err instanceof Error ? err.message : String(err))) }
     finally { setBusy(false); setT(1) }
   }
 
@@ -192,6 +206,7 @@ export default function App() {
     if (kind === 'copy') return void onCopy()
     if (kind === 'gif') return void onGif()
     if (kind === 'webp') return void onWebp()
+    if (kind === 'mp4') return void onMp4()
     return void onPdf()
   }
 

@@ -91,7 +91,8 @@ export function raceOption({ sealed, card, u, t, family, tick, chart }: Props) {
     v.toLocaleString('en-GB', { minimumFractionDigits: dp, maximumFractionDigits: dp }) +
     (sealed.value?.suffix || '')
 
-  const labelSize = Math.max(9, Math.round(11.5 * u))
+  // the per-line readout follows the card's Readout size, the same slider the pill uses
+  const labelSize = Math.max(9, Math.round(11.5 * u * (card.readoutScale || 1)))
   const gap = Math.round(9 * u)
 
   // two strokes with the same value stack their labels on one pixel: nudge each
@@ -135,6 +136,8 @@ export function raceOption({ sealed, card, u, t, family, tick, chart }: Props) {
   const span = x.max - x.min
   const headroom = (need * span) / Math.max(80, plotW - need)
 
+  const effStep = tick >= 38 ? x.step * 2 : x.step
+
   return {
     animation: false,
     backgroundColor: 'transparent',
@@ -151,7 +154,7 @@ export function raceOption({ sealed, card, u, t, family, tick, chart }: Props) {
       type: 'value',
       min: x.min,
       max: x.max + headroom,
-      interval: tick >= 38 ? x.step * 2 : x.step,
+      interval: effStep,
       axisLine: { lineStyle: { color: card.ink, opacity: 0.18 } },
       axisTick: { show: false },
       splitLine: { show: false },
@@ -163,7 +166,7 @@ export function raceOption({ sealed, card, u, t, family, tick, chart }: Props) {
         color: card.ink,
         opacity: 0.82,
         margin: card.showYAxis === false ? 0 : Math.round(tick * 0.62),
-        formatter: (v: number) => (v > x.max + 0.001 ? '' : String(Math.round(v))),
+        formatter: (v: number) => (v > x.max - effStep * 0.45 ? '' : String(Math.round(v))),
       },
     },
     yAxis: {
@@ -242,6 +245,34 @@ export function raceOption({ sealed, card, u, t, family, tick, chart }: Props) {
           }
         },
       })),
+      // the axis needs its last year named: ticks stop short of it, so the end is drawn
+      {
+        id: 'axis-end',
+        type: 'custom' as const,
+        data: [[x.max, y.min]],
+        clip: false,
+        silent: true,
+        z: 5,
+        renderItem: (
+          _p: unknown,
+          api: { coord: (p: [number, number]) => number[]; value: (k: number) => number },
+        ) => {
+          const pt = api.coord([api.value(0), api.value(1)])
+          return {
+            type: 'text',
+            style: {
+              x: pt[0],
+              y: pt[1] + Math.round(tick * 1.55),
+              text: String(Math.round(x.max)),
+              fill: card.ink,
+              opacity: 0.82,
+              font: '500 ' + tick + 'px ' + family,
+              textAlign: 'center',
+              textVerticalAlign: 'top',
+            },
+          }
+        },
+      },
     ],
   }
 }

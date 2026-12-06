@@ -39,9 +39,14 @@ const figureIndexPlugin = {
           points:
             sealed.chartType === 'sankey'
               ? (sealed.links || []).length
-              : Array.isArray(sealed.series)
-                ? sealed.series.length
-                : undefined,
+              : sealed.chartType === 'line-race'
+                ? (sealed.races || []).reduce(
+                    (n: number, r: { points?: unknown[] }) => n + (r.points || []).length,
+                    0,
+                  )
+                : Array.isArray(sealed.series)
+                  ? sealed.series.length
+                  : undefined,
           kind: sealed.chartType,
         }
       })

@@ -418,8 +418,8 @@
  },
  "card": {
   "kicker": "Day-ahead, France",
-  "headline": "France's day-ahead price never left a 130 euro band on Saturday, from 213 at four in the morning to 343 at six in the evening.",
-  "unit": "Day-ahead price by quarter hour, EUR/MWh, 0 to 24 h, Saturday 5 December 2026.",
+  "headline": "France's day-ahead price held inside a 130 euro band for all 96 quarters of Saturday, and the 6 p.m. peak cleared just 61 percent above the 4 a.m. low.",
+  "unit": "Day-ahead price by quarter hour (EUR/MWh), France, Saturday 5 December 2026.",
   "source": "Source: Energy-Charts, Fraunhofer ISE (2026). EPEX day-ahead auction, FR, quarter-hour settlement.",
   "accent": "#FFB020",
   "ink": "#0E1116",

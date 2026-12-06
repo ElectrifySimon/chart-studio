@@ -121,6 +121,8 @@ export type Sealed = {
 export type Card = {
   /** a kicker is furniture: it can be switched off without touching the figure */
   showKicker: boolean
+  /** y axis tick labels are readable furniture: they can be switched off */
+  showYAxis: boolean
   kicker: string
   headline: string
   unit: string
@@ -151,6 +153,7 @@ export type Card = {
 export type FigureDoc = { schema: 1; sealed: Sealed; card: Partial<Card> }
 
 export const CARD_DEFAULTS: Card = {
+  showYAxis: true,
   showKicker: true,
   kicker: 'Figure',
   headline: '',

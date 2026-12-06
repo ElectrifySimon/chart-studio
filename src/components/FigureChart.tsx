@@ -142,7 +142,7 @@ export function FigureChart({ sealed, card, u, t, onHead, headLabel }: Props) {
           axisLine: { show: false },
           axisTick: { show: false },
           splitLine: { show: card.showGrid, lineStyle: { color: rgba(card.ink, 0.09 * fade) } },
-          axisLabel: { ...axisText, formatter: (v: number) => String(Math.round(v)) },
+          axisLabel: { ...axisText, show: card.showYAxis !== false, formatter: (v: number) => String(Math.round(v)) },
         },
         series: [
           {

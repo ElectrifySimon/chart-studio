@@ -168,6 +168,14 @@ export function ControlRail(props: {
           <input type="checkbox" checked={card.showGrid} onChange={(e) => set({ showGrid: e.target.checked })} />
           <span>Gridlines</span>
         </label>
+        <label className="check">
+          <input
+            type="checkbox"
+            checked={card.showYAxis !== false}
+            onChange={(e) => set({ showYAxis: e.target.checked })}
+          />
+          <span>Y axis labels</span>
+        </label>
         <Field label="Head readout">
           <select value={card.headPill} onChange={(e) => set({ headPill: e.target.value as Card['headPill'] })}>
             <option value="year-value">Year and value</option>

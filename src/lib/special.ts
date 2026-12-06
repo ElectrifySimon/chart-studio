@@ -57,7 +57,7 @@ export function barBgOption(sealed: Sealed, card: Card, u: number, t: number, fa
       axisLine: { show: false },
       axisTick: { show: false },
       splitLine: { show: card.showGrid, lineStyle: { color: rgba(card.ink, 0.08) } },
-      axisLabel: { fontSize: tick, fontFamily: family, color: rgba(card.ink, 0.62) },
+      axisLabel: { show: card.showYAxis !== false, fontSize: tick, fontFamily: family, color: rgba(card.ink, 0.62) },
     },
     series: [
       {

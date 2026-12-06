@@ -58,7 +58,22 @@ export function ControlRail(props: {
       </div>
 
       <Panel title="Content" open meta={words(card.headline) + ' words'}>
-        <Field label="Kicker"><input value={card.kicker} onChange={(e) => set({ kicker: e.target.value })} /></Field>
+        <Field label="Kicker">
+          <input
+            value={card.kicker}
+            onChange={(e) => set({ kicker: e.target.value })}
+            disabled={card.showKicker === false}
+            placeholder="no kicker"
+          />
+          <label className="check">
+            <input
+              type="checkbox"
+              checked={card.showKicker !== false}
+              onChange={(e) => set({ showKicker: e.target.checked })}
+            />
+            <span>Show kicker</span>
+          </label>
+        </Field>
         <Field label="Headline">
           <textarea rows={4} value={card.headline} onChange={(e) => set({ headline: e.target.value })} />
         </Field>

@@ -96,7 +96,7 @@
   "value": {
    "prefix": "",
    "suffix": "%",
-   "decimals": 0
+   "decimals": 1
   },
   "hash": "789cb3e41d513d308c036b8e5febc00d4b645178f16124447e384d7fe244ed53"
  },
@@ -108,6 +108,7 @@
   "format": "16:9",
   "reveal": 11,
   "brandPlace": "header-right",
-  "tags": "#flexibility"
+  "tags": "#flexibility",
+  "showKicker": true
  }
 }

@@ -72,7 +72,7 @@ export function FigureCard({ sealed, card, w, h, t, live }: Props) {
       }}
     >
       <div className="fig-top" style={text(0, 0.18)}>
-        <span className="fig-kicker">{card.kicker}</span>
+        {card.showKicker !== false ? <span className="fig-kicker">{card.kicker}</span> : null}
         {right(card.brandPlace === 'header-right' ? brand : null, tagAtTop ? tag : null)}
       </div>
 

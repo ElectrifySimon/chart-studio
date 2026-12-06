@@ -8,9 +8,9 @@ const smooth = (v: number) => { const t = clamp01(v); return t * t * (3 - 2 * t)
 const FROM = 0.20
 
 /**
- * Columns that hold a background track, grown one at a time so the eye reads each
- * value as it lands rather than taking fifteen numbers at once. The track is the
- * whole axis, which is the point: every bar is measured against the same ceiling.
+ * Columns that hold a background track, grown one at a time with the number counting
+ * up as the bar rises. Each column owns its own slice of the reveal, so bar two cannot
+ * start before bar one is finished: the reader takes one value, then the next.
  */
 export function barBgOption(sealed: Sealed, card: Card, u: number, t: number, family: string, tick: number) {
   const series = sealed.series || []
@@ -18,9 +18,12 @@ export function barBgOption(sealed: Sealed, card: Card, u: number, t: number, fa
   const labels = sealed.labels || series.map((p) => String(p[0]))
   const n = series.length
   const tt = clamp01((t - FROM) / (1 - FROM))
-  // one bar at a time: each starts a slice after its neighbour and takes a short window to rise
-  const start = (i: number) => (i / Math.max(1, n)) * 0.72
-  const grow = (i: number) => smooth((tt - start(i)) / 0.26)
+  // a strict queue: bar i owns the window from i/n to (i+1)/n of the reveal
+  const grow = (i: number) => {
+    const local = clamp01(tt * n - i)
+    return 1 - Math.pow(1 - local, 3)
+  }
+  const dp = sealed.value?.decimals ?? 1
   const top = (sealed.y?.max ?? Math.max(...series.map((p) => p[1]))) || 1
   const valueSize = Math.max(10, Math.round(12 * u * (card.readoutScale || 1) * 0.9))
   const nameSize = Math.max(9, Math.round(12 * u))
@@ -72,11 +75,11 @@ export function barBgOption(sealed: Sealed, card: Card, u: number, t: number, fa
           fontWeight: 700,
           fontFamily: family,
           color: rgba(card.ink, 0.92),
-          formatter: (p: { dataIndex: number }) => {
-            const g = grow(p.dataIndex)
-            if (g < 0.85) return ''
-            const v = series[p.dataIndex][1]
-            return (sealed.value?.prefix || '') + (Math.round(v * 10) / 10) + (sealed.value?.suffix || '')
+          // the number is the bar, not a caption: it counts up as the column rises
+          formatter: (p: { dataIndex: number; value: number }) => {
+            // a column that has not started yet carries no number, not a zero
+            if (grow(p.dataIndex) <= 0) return ''
+            return (sealed.value?.prefix || '') + p.value.toFixed(dp) + (sealed.value?.suffix || '')
           },
         },
       },

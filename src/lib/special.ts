@@ -8,69 +8,79 @@ const smooth = (v: number) => { const t = clamp01(v); return t * t * (3 - 2 * t)
 const FROM = 0.20
 
 /**
- * A bar race, driven by the same progress value as every other chart, so the
- * preview, the PNG, the GIF and the MP4 all show the same order at the same
- * moment. Order is computed here rather than by ECharts realtimeSort, which
- * only works on a live animation and would fight the frame capture.
+ * Columns that hold a background track, grown one at a time so the eye reads each
+ * value as it lands rather than taking fifteen numbers at once. The track is the
+ * whole axis, which is the point: every bar is measured against the same ceiling.
  */
-export function raceOption(sealed: Sealed, card: Card, u: number, t: number, family: string, tick: number) {
-  const frames = sealed.frames || []
-  if (!frames.length) return { series: [] }
-  const pos = clamp01((t - FROM) / (1 - FROM)) * (frames.length - 1)
-  const i0 = Math.min(frames.length - 1, Math.floor(pos))
-  const i1 = Math.min(frames.length - 1, i0 + 1)
-  const f = pos - i0
-  const a = frames[i0]
-  const b = frames[i1]
-  const rows = a.values.map((v, k) => ({
-    name: v.name,
-    value: v.value + ((b.values[k]?.value ?? v.value) - v.value) * f,
-  }))
-  rows.sort((x, y) => y.value - x.value)
-  const top = Math.max(...rows.map((r) => r.value), 1)
-  const shown = t >= FROM
-  const valueSize = Math.max(11, Math.round(13 * u * (card.readoutScale || 1) * 0.8))
-  const nameSize = Math.max(11, Math.round(14 * u))
+export function barBgOption(sealed: Sealed, card: Card, u: number, t: number, family: string, tick: number) {
+  const series = sealed.series || []
+  if (!series.length) return { series: [] }
+  const labels = sealed.labels || series.map((p) => String(p[0]))
+  const n = series.length
+  const tt = clamp01((t - FROM) / (1 - FROM))
+  // one bar at a time: each starts a slice after its neighbour and takes a short window to rise
+  const start = (i: number) => (i / Math.max(1, n)) * 0.72
+  const grow = (i: number) => smooth((tt - start(i)) / 0.26)
+  const top = (sealed.y?.max ?? Math.max(...series.map((p) => p[1]))) || 1
+  const valueSize = Math.max(10, Math.round(12 * u * (card.readoutScale || 1) * 0.9))
+  const nameSize = Math.max(9, Math.round(12 * u))
 
   return {
     animation: false,
     backgroundColor: 'transparent',
     textStyle: { fontFamily: family },
-    grid: { left: 4, right: Math.round(78 * u), top: Math.round(6 * u), bottom: Math.round(6 * u), containLabel: true },
-    xAxis: { type: 'value', max: top * 1.08, show: false },
-    yAxis: {
+    grid: { left: 0, right: 0, top: Math.round(tick * 1.4), bottom: Math.round(tick * 1.1), containLabel: true },
+    xAxis: {
       type: 'category',
-      inverse: true,
-      data: rows.map((r) => r.name),
+      data: labels,
+      axisLine: { lineStyle: { color: rgba(card.ink, 0.18) } },
+      axisTick: { show: false },
+      axisLabel: {
+        fontSize: nameSize,
+        fontFamily: family,
+        fontWeight: 600,
+        color: rgba(card.ink, 0.86),
+        margin: Math.round(tick * 0.5),
+        // every name is part of the reading, so ECharts is not allowed to thin them out
+        interval: 0,
+        rotate: n > 10 ? 38 : 0,
+      },
+    },
+    yAxis: {
+      type: 'value',
+      min: 0,
+      max: top,
+      interval: top > 50 ? 25 : undefined,
       axisLine: { show: false },
       axisTick: { show: false },
-      axisLabel: { fontSize: nameSize, fontWeight: 600, fontFamily: family, color: rgba(card.ink, 0.9), margin: Math.round(14 * u) },
+      splitLine: { show: card.showGrid, lineStyle: { color: rgba(card.ink, 0.08) } },
+      axisLabel: { fontSize: tick, fontFamily: family, color: rgba(card.ink, 0.62) },
     },
     series: [
       {
         type: 'bar',
-        data: rows.map((r) => r.value),
-        barWidth: '58%',
-        itemStyle: {
-          borderRadius: [0, 2, 2, 0],
-          color: (p: { dataIndex: number }) => {
-            const name = rows[p.dataIndex]?.name
-            return name === sealed.highlight ? card.accent : rgba(card.accent, 0.42)
-          },
-        },
+        showBackground: true,
+        backgroundStyle: { color: rgba(card.ink, 0.055), borderRadius: [2, 2, 0, 0] },
+        data: series.map((p, i) => ({ value: p[1] * grow(i) })),
+        barMaxWidth: Math.round(46 * u),
+        itemStyle: { color: card.accent, borderRadius: [2, 2, 0, 0] },
         label: {
           show: true,
-          position: 'right',
-          distance: Math.round(8 * u),
+          position: 'top',
+          distance: Math.round(5 * u),
           fontSize: valueSize,
-          fontWeight: 650,
+          fontWeight: 700,
           fontFamily: family,
           color: rgba(card.ink, 0.92),
-          formatter: (p: { value: number }) => Math.round(p.value) + ' ' + (sealed.value?.suffix || ''),
+          formatter: (p: { dataIndex: number }) => {
+            const g = grow(p.dataIndex)
+            if (g < 0.85) return ''
+            const v = series[p.dataIndex][1]
+            return (sealed.value?.prefix || '') + (Math.round(v * 10) / 10) + (sealed.value?.suffix || '')
+          },
         },
       },
     ],
-    silent: !shown,
   }
 }
 

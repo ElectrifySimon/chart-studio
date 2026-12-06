@@ -3,8 +3,10 @@ import { CARD_DEFAULTS } from './types'
 import { revealFor } from './timeline'
 
 /** Same string on both sides of the contract: "1955.00,3.22;1955.10,3.22;..." */
-export function fingerprint(series: [number, number][]): string {
-  return series.map((p) => p[0].toFixed(2) + ',' + p[1].toFixed(2)).join(';')
+export function fingerprint(series: [number, number][], labels?: string[]): string {
+  const base = series.map((p) => p[0].toFixed(2) + ',' + p[1].toFixed(2)).join(';')
+  // a column chart is read through its names, so the names are part of what is sealed
+  return labels && labels.length ? base + '|' + labels.join(',') : base
 }
 
 export async function sha256(text: string): Promise<string> {
@@ -14,13 +16,6 @@ export async function sha256(text: string): Promise<string> {
 
 export async function hashSeries(series: [number, number][]): Promise<string> {
   return sha256(fingerprint(series))
-}
-
-/** A race hashes every entity at every step, to two decimals, in file order. */
-export function fingerprintFrames(frames: { t: number; values: { name: string; value: number }[] }[]): string {
-  return frames
-    .map((f) => f.t.toFixed(2) + ':' + f.values.map((v) => v.name + '=' + v.value.toFixed(2)).join('|'))
-    .join(';')
 }
 
 /** A sankey hashes its ribbons, which are the numbers the widths encode. */
@@ -37,10 +32,7 @@ function validate(doc: FigureDoc) {
   const s = doc.sealed
   if (!s) throw new Error('No sealed block: this is not a figure file')
   if (s.schema !== 1 && s.schema !== 2) throw new Error('Schema ' + String(s.schema) + ': this studio reads schema 1 and 2')
-  if (s.chartType === 'race') {
-    if (!Array.isArray(s.frames) || s.frames.length < 2) throw new Error('a race needs sealed.frames, two steps or more')
-    if (!s.frames.every((f) => Array.isArray(f.values) && f.values.length > 1)) throw new Error('a race frame needs two entities or more')
-  } else if (s.chartType === 'sankey') {
+  if (s.chartType === 'sankey') {
     if (!Array.isArray(s.nodes) || s.nodes.length < 2) throw new Error('a sankey needs sealed.nodes')
     if (!Array.isArray(s.links) || s.links.length < 1) throw new Error('a sankey needs sealed.links')
   } else if (!Array.isArray(s.series) || s.series.length < 2) {
@@ -62,11 +54,7 @@ export async function readFigure(text: string): Promise<FigureDoc> {
   validate(doc)
   const s = doc.sealed
   const now = await sha256(
-    s.chartType === 'race'
-      ? fingerprintFrames(s.frames || [])
-      : s.chartType === 'sankey'
-        ? fingerprintLinks(s.links || [])
-        : fingerprint(s.series),
+    s.chartType === 'sankey' ? fingerprintLinks(s.links || []) : fingerprint(s.series, s.labels),
   )
   if (doc.sealed.hash && doc.sealed.hash !== now) {
     throw new Error(

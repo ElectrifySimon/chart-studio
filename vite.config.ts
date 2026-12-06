@@ -37,13 +37,11 @@ const figureIndexPlugin = {
           title: label.length > 52 ? label.slice(0, 49).trimEnd() + '...' : label,
           file: 'figures/' + f,
           points:
-            sealed.chartType === 'race'
-              ? (sealed.frames || []).length
-              : sealed.chartType === 'sankey'
-                ? (sealed.links || []).length
-                : Array.isArray(sealed.series)
-                  ? sealed.series.length
-                  : undefined,
+            sealed.chartType === 'sankey'
+              ? (sealed.links || []).length
+              : Array.isArray(sealed.series)
+                ? sealed.series.length
+                : undefined,
           kind: sealed.chartType,
         }
       })

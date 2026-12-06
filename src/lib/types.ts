@@ -1,4 +1,4 @@
-export type ChartType = 'line' | 'area' | 'bar' | 'race' | 'sankey'
+export type ChartType = 'line' | 'area' | 'bar' | 'bar-bg' | 'sankey'
 export type Format = '4:5' | '1:1' | '9:16' | '16:9'
 export type FontId = 'inter' | 'grotesk' | 'serif' | 'mono' | 'system'
 export type Effect =
@@ -96,7 +96,6 @@ export const GROUNDS = ['#FFFFFF', '#F4F5F2', '#0E1116', '#151A21']
 export type Axis = { min: number; max: number; step: number }
 
 /** Authored by the chart kit, read only here. */
-export type RaceFrame = { t: number; values: { name: string; value: number }[] }
 export type SankeyLink = { source: string; target: string; value: number }
 
 export type Sealed = {
@@ -109,8 +108,8 @@ export type Sealed = {
   y: Axis
   value: { prefix: string; suffix: string; decimals: number }
   hash: string
-  /** race: one snapshot per step, entities named, values compared across the same step */
-  frames?: RaceFrame[]
+  /** bar-bg: one name per column, so the axis reads as countries rather than numbers */
+  labels?: string[]
   /** sankey: nodes, links, and the column each node sits in */
   nodes?: { name: string }[]
   links?: SankeyLink[]

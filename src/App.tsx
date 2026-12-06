@@ -18,8 +18,7 @@ import { DIMS, type Card, type FigureDoc } from './lib/types'
 
 const mb = (n: number) => (n / 1048576).toFixed(1) + ' MB'
 
-function countSealed(s: { chartType: string; series: unknown[]; frames?: unknown[]; links?: unknown[] }): string {
-  if (s.chartType === 'race') return String((s.frames || []).length) + ' steps'
+function countSealed(s: { chartType: string; series: unknown[]; links?: unknown[] }): string {
   if (s.chartType === 'sankey') return String((s.links || []).length) + ' ribbons'
   return String(s.series.length) + ' points'
 }

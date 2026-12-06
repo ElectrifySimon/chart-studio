@@ -4,7 +4,7 @@ import { BarChart, LineChart, ScatterChart, SankeyChart } from 'echarts/charts'
 import { GridComponent } from 'echarts/components'
 import { CanvasRenderer } from 'echarts/renderers'
 import { rgba } from '../lib/theme'
-import { raceOption, sankeyOption } from '../lib/special'
+import { barBgOption, sankeyOption } from '../lib/special'
 import type { Card, Sealed } from '../lib/types'
 
 echarts.use([LineChart, BarChart, ScatterChart, SankeyChart, GridComponent, CanvasRenderer])
@@ -58,11 +58,11 @@ export function FigureChart({ sealed, card, u, t, onHead, headLabel }: Props) {
     const c = chart.current
     if (!c) return
     const { series, x, y, chartType } = sealed
-    if (chartType === 'race' || chartType === 'sankey') {
+    if (chartType === 'bar-bg' || chartType === 'sankey') {
       const family = getComputedStyle(host.current as HTMLElement).fontFamily || 'sans-serif'
       const tick = Math.max(10, Math.round(13 * u * (card.axisScale || 1)))
       c.setOption(
-        (chartType === 'race' ? raceOption : sankeyOption)(sealed, card, u, t, family, tick) as never,
+        (chartType === 'bar-bg' ? barBgOption : sankeyOption)(sealed, card, u, t, family, tick) as never,
         true,
       )
       onHead(null)

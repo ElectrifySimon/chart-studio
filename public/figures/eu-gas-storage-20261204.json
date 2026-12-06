@@ -1,0 +1,113 @@
+{
+ "schema": 1,
+ "sealed": {
+  "id": "eu-gas-storage-20261204",
+  "schema": 2,
+  "chartType": "bar-bg",
+  "series": [
+   [
+    0,
+    95.51
+   ],
+   [
+    1,
+    86.97
+   ],
+   [
+    2,
+    79.93
+   ],
+   [
+    3,
+    77.89
+   ],
+   [
+    4,
+    76.83
+   ],
+   [
+    5,
+    75.96
+   ],
+   [
+    6,
+    67.29
+   ],
+   [
+    7,
+    64.49
+   ],
+   [
+    8,
+    63.0
+   ],
+   [
+    9,
+    61.44
+   ],
+   [
+    10,
+    60.69
+   ],
+   [
+    11,
+    57.3
+   ],
+   [
+    12,
+    52.64
+   ],
+   [
+    13,
+    48.43
+   ],
+   [
+    14,
+    41.58
+   ]
+  ],
+  "labels": [
+   "Portugal",
+   "Poland",
+   "Italy",
+   "Denmark",
+   "Romania",
+   "Spain",
+   "Hungary",
+   "Bulgaria",
+   "Belgium",
+   "France",
+   "Czechia",
+   "Austria",
+   "Netherlands",
+   "Germany",
+   "Slovakia"
+  ],
+  "x": {
+   "min": 0,
+   "max": 14,
+   "step": 1
+  },
+  "y": {
+   "min": 0,
+   "max": 100,
+   "step": 25
+  },
+  "value": {
+   "prefix": "",
+   "suffix": "%",
+   "decimals": 0
+  },
+  "hash": "789cb3e41d513d308c036b8e5febc00d4b645178f16124447e384d7fe244ed53"
+ },
+ "card": {
+  "kicker": "Gas in store, Europe",
+  "headline": "Poland enters the winter 87 per cent full and Germany 48, a 39 point gap inside one market.",
+  "unit": "Gas in store as a share of working volume (%), 15 European countries, Friday 4 December 2026.",
+  "source": "Source: Gas Infrastructure Europe (2026). AGSI+ aggregated gas storage inventory [Data set]. https://agsi.gie.eu/",
+  "format": "16:9",
+  "reveal": 11,
+  "brandPlace": "header-right",
+  "tags": "#flexibility"
+ }
+}

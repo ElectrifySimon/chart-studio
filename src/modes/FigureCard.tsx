@@ -66,7 +66,7 @@ export function FigureCard({ sealed, card, w, h, t, live }: Props) {
 
       <div className="fig-plot" style={{ marginTop: Math.round(18 * u) }}>
         <FigureChart sealed={sealed} card={card} u={u} t={t} onHead={onHead} headLabel={label} />
-        {head && card.headPill !== 'none' && t > 0.20 ? (
+        {head && card.headPill !== 'none' ? (
           <div
             className="fig-pill"
             style={{
@@ -77,6 +77,8 @@ export function FigureCard({ sealed, card, w, h, t, live }: Props) {
               padding: Math.round(4 * u * readoutScale) + 'px ' + Math.round(10 * u * readoutScale) + 'px',
               borderColor: rgba(card.ink, 0.14),
               color: card.ink,
+              // the readout arrives with the stroke, so it fades rather than popping
+              opacity: Math.max(0, Math.min(1, (t - 0.20) / 0.06)),
             }}
           >
             {head.label}

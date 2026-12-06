@@ -27,8 +27,10 @@ export function FigureCard({ sealed, card, w, h, t, live }: Props) {
   }, [])
   const label = useCallback((x: number, y: number) => headText(sealed, card.headPill, x, y), [sealed, card.headPill])
 
-  // type is authored at 1080; a landscape card scales by height so the plot keeps its room
-  const u = Math.min(w / 1080, h / 1000)
+  // type is authored at 1080; a landscape card scales by height so the plot keeps its room,
+  // while a tall story card lifts the type, since it is read full screen on a phone
+  const tall = h / w > 1.45
+  const u = Math.min(w / 1080, h / 1000) * (tall ? 1.14 : 1)
   const pad = Math.round(64 * u)
   // a card saved before a field existed must not produce NaN sizes
   const headlineScale = card.headlineScale || 1
@@ -58,8 +60,16 @@ export function FigureCard({ sealed, card, w, h, t, live }: Props) {
 
   return (
     <div
-      className={'figcard eff-' + card.effect}
-      style={{ width: w, height: h, padding: pad, ...cardVars(card), background: card.bg }}
+      className={'figcard eff-' + card.effect + (tall ? ' tall' : '')}
+      style={{
+        width: w,
+        height: h,
+        padding: pad,
+        // a story keeps its lowest line clear of the platform's reply bar
+        paddingBottom: tall ? pad + Math.round(w * 0.13) : pad,
+        ...cardVars(card),
+        background: card.bg,
+      }}
     >
       <div className="fig-top" style={text(0, 0.18)}>
         <span className="fig-kicker">{card.kicker}</span>
@@ -73,7 +83,14 @@ export function FigureCard({ sealed, card, w, h, t, live }: Props) {
         <p className="fig-unit" style={{ fontSize: Math.round(18 * u * unitScale), ...text(0.12, 0.20) }}>{card.unit}</p>
       ) : null}
 
-      <div className="fig-plot" style={{ marginTop: Math.round(18 * u) }}>
+      <div
+        className="fig-plot"
+        style={{
+          marginTop: tall ? 'auto' : Math.round(18 * u),
+          marginBottom: tall ? 'auto' : 0,
+          maxHeight: Math.round(Math.min(w * 1.15, h * 0.70)),
+        }}
+      >
         <FigureChart sealed={sealed} card={card} u={u} t={t} onHead={onHead} headLabel={label} />
         {head && card.headPill !== 'none' ? (
           <div

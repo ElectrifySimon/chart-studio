@@ -624,7 +624,8 @@ body{overflow-y:auto;overflow-x:hidden}
 .fig-date{font-size:13px;color:var(--fig-muted)}
 .fig-head{text-wrap:balance;margin:.34em 0 .22em;font-weight:700;letter-spacing:-.012em;color:var(--fig-ink)}
 .fig-unit{margin:0;color:var(--fig-muted);line-height:1.35}
-.fig-plot{flex:1;min-height:0;position:relative}
+.fig-plot{flex:1 1 auto;min-height:0;position:relative}
+
 .fig-foot{display:flex;align-items:baseline;gap:16px;margin-top:12px}
 .fig-source{flex:0 1 auto;min-width:0;color:var(--fig-muted);line-height:1.25}
 .fig-by{color:var(--fig-muted)}

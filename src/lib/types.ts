@@ -1,5 +1,5 @@
 export type ChartType = 'line' | 'area' | 'bar'
-export type Format = '4:5' | '1:1' | '16:9'
+export type Format = '4:5' | '1:1' | '9:16' | '16:9'
 export type FontId = 'inter' | 'grotesk' | 'serif' | 'mono' | 'system'
 export type Effect =
   | 'none' | 'grid' | 'dots' | 'wash'
@@ -16,12 +16,14 @@ export type PaletteId =
 export const DIMS: Record<Format, { w: number; h: number }> = {
   '4:5': { w: 1080, h: 1350 },
   '1:1': { w: 1080, h: 1080 },
+  '9:16': { w: 1080, h: 1920 },
   '16:9': { w: 1600, h: 900 },
 }
 
 export const FORMATS: { id: Format; label: string }[] = [
   { id: '4:5', label: '4:5 portrait' },
   { id: '1:1', label: '1:1 square' },
+  { id: '9:16', label: '9:16 story' },
   { id: '16:9', label: '16:9 landscape' },
 ]
 

@@ -630,7 +630,9 @@ body{overflow-y:auto;overflow-x:hidden}
 .fig-by{color:var(--fig-muted)}
 .fig-brand{display:inline-flex;align-items:center;align-self:flex-end;white-space:nowrap;line-height:1;color:var(--fig-ink);font-weight:650;letter-spacing:-.005em}
 .fig-brand.at-footer-right{margin-left:auto}
-.fig-brand.at-header-right{margin-left:auto;align-self:center}
+.fig-brand.at-header-right{align-self:center}
+.fig-right{margin-left:auto;display:inline-flex;align-items:baseline;gap:18px}
+.fig-tag{color:var(--fig-accent);font-weight:650;letter-spacing:.02em;white-space:nowrap}
 .fig-brand.at-footer-left{margin-left:16px}
 .fig-brand span:last-child{opacity:.92}
 .fig-pill{position:absolute;background:var(--fig-bg);border:1px solid;border-radius:6px;padding:3px 8px;

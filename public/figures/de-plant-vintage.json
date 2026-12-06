@@ -2603,8 +2603,9 @@
   "palette": "paper",
   "brandName": "Simon Benmarraze",
   "brandMark": true,
-  "brandPlace": "footer-right",
-  "font": "inter"
+  "brandPlace": "header-right",
+  "font": "inter",
+  "tags": "#flexibility"
  },
  "title": "Germany, capacity commissioned by year"
 }

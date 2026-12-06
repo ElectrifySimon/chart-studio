@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react'
+import React, { useCallback, useRef, useState } from 'react'
 import { FigureChart, type Head } from '../components/FigureChart'
 import { headText } from '../lib/figure'
 import { cardVars, rgba } from '../lib/theme'
@@ -41,6 +41,15 @@ export function FigureCard({ sealed, card, w, h, t, live }: Props) {
       <span>{card.brandName}</span>
     </span>
   ) : null
+  // the hashtag always takes the corner the signature leaves empty
+  const tagAtTop = card.brandPlace === 'footer-right'
+  const tag = card.tags ? (
+    <span className="fig-tag" style={{ fontSize: Math.round(13 * u) }}>{card.tags}</span>
+  ) : null
+  const right = (...items: (React.ReactNode | null)[]) => {
+    const live = items.filter(Boolean) as React.ReactNode[]
+    return live.length ? <span className="fig-right">{live}</span> : null
+  }
 
   const text = (a: number, b: number) => ({
     opacity: easeOut(clamp01((t - a) / (b - a))),
@@ -54,7 +63,7 @@ export function FigureCard({ sealed, card, w, h, t, live }: Props) {
     >
       <div className="fig-top" style={text(0, 0.18)}>
         <span className="fig-kicker">{card.kicker}</span>
-        {card.brandPlace === 'header-right' ? brand : null}
+        {right(card.brandPlace === 'header-right' ? brand : null, tagAtTop ? tag : null)}
       </div>
 
       <h1 className="fig-head" style={{ fontSize: headSize, lineHeight: 1.16, ...text(0.02, 0.09) }}>
@@ -90,7 +99,7 @@ export function FigureCard({ sealed, card, w, h, t, live }: Props) {
         <span className="fig-source" style={{ fontSize: Math.round(13 * u) }}>
           {card.source}
         </span>
-        {card.brandPlace === 'footer-right' ? brand : null}
+        {right(card.brandPlace === 'footer-right' ? brand : null, tagAtTop ? null : tag)}
       </div>
 
       {live ? <div className="fig-frame" /> : null}

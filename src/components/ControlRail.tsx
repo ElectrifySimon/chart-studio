@@ -107,11 +107,16 @@ export function ControlRail(props: {
         </label>
         <Field label="Placement">
           <select value={card.brandPlace} onChange={(e) => set({ brandPlace: e.target.value as BrandPlace })}>
-            <option value="footer-right">Footer, right</option>
             <option value="header-right">Top, right</option>
+            <option value="footer-right">Footer, right</option>
             <option value="none">Hidden</option>
           </select>
         </Field>
+        <Field label="Hashtag">
+          <input value={card.tags || ''} placeholder="#flexibility"
+            onChange={(e) => set({ tags: e.target.value })} />
+        </Field>
+        <p className="hint">Hashtag sits {card.brandPlace === 'footer-right' ? 'top right' : 'bottom right'}.</p>
       </Panel>
 
       <Panel title="Palette">

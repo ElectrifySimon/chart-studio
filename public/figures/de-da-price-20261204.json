@@ -429,6 +429,7 @@
   "effect": "none",
   "headPill": "value",
   "brand": "Simon Benmarraze",
-  "brandPlace": "footer-right"
+  "brandPlace": "header-right",
+  "tags": "#flexibility"
  }
 }

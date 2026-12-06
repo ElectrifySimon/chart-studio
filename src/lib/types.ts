@@ -120,6 +120,8 @@ export type Card = {
   brandName: string
   brandMark: boolean
   brandPlace: BrandPlace
+  /** hashtag line, sits in the corner opposite the signature */
+  tags: string
   format: Format
   headPill: HeadPill
   showGrid: boolean
@@ -147,7 +149,8 @@ export const CARD_DEFAULTS: Card = {
   palette: 'paper',
   brandName: 'Simon Benmarraze',
   brandMark: true,
-  brandPlace: 'footer-right',
+  brandPlace: 'header-right',
+  tags: '#flexibility',
   format: '4:5',
   headPill: 'year-value',
   showGrid: true,

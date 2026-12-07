@@ -113,38 +113,15 @@ export function raceOption({ sealed, card, u, t, family, tick, chart }: Props) {
     order.forEach((i, k) => { offs[i] = want[k] - (py[i] as number) })
   }
 
-  // the labels sit in headroom past the last year, inside the plot, so the axes span the
-  // whole card the way every other chart in the studio does
-  // how much empty axis to leave after the last year: exactly enough for the widest
-  // name and value in the label font, measured, so the axes still span the full card
-  const meter = document.createElement('canvas').getContext('2d')
-  let widest = 120
-  if (meter) {
-    meter.font = '600 ' + labelSize + 'px ' + family
-    races.forEach((r) => {
-      r.points.forEach((p) => {
-        const w = meter.measureText(r.name + '  ' + fmt(p[1])).width
-        if (w > widest) widest = w
-      })
-    })
-  }
-  const plotW = Math.max(
-    240,
-    ((chart as unknown as { getWidth?: () => number })?.getWidth?.() || 900) - tick * 2,
-  )
-  const need = widest + gap
-  const span = x.max - x.min
-  const headroom = (need * span) / Math.max(80, plotW - need)
-
-  const effStep = tick >= 38 ? x.step * 2 : x.step
-  // the same gap the axis uses for its own numbers, so the end year sits on their line
+  // the axis owns the whole width; the strokes stop at their last year and the names
+  // run on into the empty headroom past it
   const xMargin = card.showYAxis === false ? 0 : Math.round(tick * 0.62)
 
   return {
     animation: false,
     backgroundColor: 'transparent',
     textStyle: { fontFamily: family },
-    // the plot keeps a right band for the names, so no stroke runs under its own label
+    // the axis ends on the decade; the strokes stop at the last year
     grid: {
       left: 0,
       right: Math.round(2 * u),
@@ -155,8 +132,9 @@ export function raceOption({ sealed, card, u, t, family, tick, chart }: Props) {
     xAxis: {
       type: 'value',
       min: x.min,
-      max: x.max + headroom,
-      interval: effStep,
+      // clinical decades: 1950 to 2030, with room after the last tick for the names
+      max: Math.ceil(x.max / 10) * 10 + 20,
+      interval: 10,
       axisLine: { lineStyle: { color: card.ink, opacity: 0.18 } },
       axisTick: { show: false },
       splitLine: { show: false },
@@ -168,7 +146,7 @@ export function raceOption({ sealed, card, u, t, family, tick, chart }: Props) {
         color: card.ink,
         opacity: 0.82,
         margin: xMargin,
-        formatter: (v: number) => (v > x.max - effStep * 0.45 ? '' : String(Math.round(v))),
+        formatter: (v: number) => (v > Math.ceil(x.max / 10) * 10 ? '' : String(Math.round(v))),
       },
     },
     yAxis: {
@@ -247,34 +225,6 @@ export function raceOption({ sealed, card, u, t, family, tick, chart }: Props) {
           }
         },
       })),
-      // the axis needs its last year named: ticks stop short of it, so the end is drawn
-      {
-        id: 'axis-end',
-        type: 'custom' as const,
-        data: [[x.max, y.min]],
-        clip: false,
-        silent: true,
-        z: 5,
-        renderItem: (
-          _p: unknown,
-          api: { coord: (p: [number, number]) => number[]; value: (k: number) => number },
-        ) => {
-          const pt = api.coord([api.value(0), api.value(1)])
-          return {
-            type: 'text',
-            style: {
-              x: pt[0],
-              y: pt[1] + xMargin,
-              text: String(Math.round(x.max)),
-              fill: card.ink,
-              opacity: 0.82,
-              font: '500 ' + tick + 'px ' + family,
-              textAlign: 'center',
-              textVerticalAlign: 'top',
-            },
-          }
-        },
-      },
     ],
   }
 }

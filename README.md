@@ -4,7 +4,7 @@
 
 <h1 align="center">Chart studio</h1>
 
-<p align="center">A sealed chart, an editable card. The numbers arrive locked, everything around them is yours.</p>
+<p align="center">A sealed chart, an editable card.</p>
 
 <p align="center">
   <a href="https://electrifysimon.github.io/chart-studio/"><img alt="live" src="https://img.shields.io/badge/live-open-FFB020?style=flat-square&labelColor=3A434E"></a>
@@ -14,23 +14,33 @@
 </p>
 
 <p align="center">
-  <img src="assets/screenshot.png" alt="Screenshot of Chart studio" width="900">
+  <img src="assets/screenshot.png" alt="Chart studio with an open figure" width="900">
 </p>
 
-<p align="center"><sub>Interface, mark and palette follow the Ladder brand: graphite <code>#0E1116</code>, amber <code>#FFB020</code>, paper <code>#F4F5F2</code>, Space Grotesk and Inter.</sub></p>
+Chart studio opens a figure file and lets everything around the plot be rewritten while the numbers stay fixed. A `figure.json` carries two blocks, a sealed one with the series, axes, number format and a SHA-256 of the numbers, and a card block with the text and styling. Reading the sealed block and writing only the card, the studio refuses any file whose numbers no longer match the hash, so a card can be re-edited months later without the data moving underneath it.
 
-## What it does
+## Summary
 
-- Open a `figure.json` and the chart appears on a card, drawn once from left to right.
-- Rewrite the card around it: kicker, headline, unit line, source, date, palette, typeface, headline size, readout size, gridlines, head readout.
-- One palette control swaps ground, ink, accent, texture and gridlines together: paper, paper grid, paper dots, white, amber wash, graphite, graphite grid, panel, panel amber wash.
-- The series cannot be edited. Each file carries a SHA-256 of its numbers and the studio refuses one whose numbers have moved.
-- Three sizes: 4:5 at 1080 by 1350, 1:1 at 1080 square, 16:9 at 1600 by 900.
-- A signature block: your name, the Ladder mark, placed footer left, footer right or top right.
-- Export PNG at 2x, copy to clipboard, GIF or WebP of the reveal, or a PDF. The animated exports sample 150 frames at 70 ms, so a reveal runs about ten and a half seconds.
-- Live checks while you type: headline over 20 words, source with no year in brackets, unit line with no unit, ink or accent under 4.5:1.
+| Field | Value |
+|---|---|
+| What it is | Browser editor that wraps a sealed chart in an editable card |
+| Input | `figure.json` with a sealed series block and an editable card block |
+| Guard | SHA-256 of the numbers; a changed series is refused |
+| Sizes | 4:5 at 1080 by 1350, 1:1 at 1080 square, 16:9 at 1600 by 900 |
+| Output | PNG at 2x, clipboard, GIF or WebP of the reveal, PDF |
+| Live page | https://electrifysimon.github.io/chart-studio/ |
+| Build | `npm install`, then `npm run build` for one self-contained HTML file |
+| Server | None; no backend and no network calls |
 
-## Run it
+## Interface
+
+Card exposes kicker, headline, unit line, source, date, palette, typeface, headline size, readout size, gridlines and a head readout. One palette control swaps ground, ink, accent, texture and gridlines together across nine combinations, from paper to graphite. Checks run while typing, flagging a headline over 20 words, a source with no year in brackets, a unit line with no unit, and ink or accent below 4.5 to 1 contrast. A card that breaks the house rules is caught before export.
+
+## Data sources
+
+Figures arrive as `figure.json` files written by the chart kit in this account, and the studio holds no dataset of its own. Numbers live only in the sealed block, whose hash the studio checks before it draws anything on the card.
+
+## Local build
 
 ```bash
 npm install
@@ -38,21 +48,10 @@ npm run dev -- --port 5180    # http://127.0.0.1:5180/chart-studio/
 npm run build                 # one self-contained dist/index.html
 ```
 
-## How it works
+## Constraints
 
-React 19 and Vite, no backend, no network calls. A figure file carries two blocks: `sealed` (series, axes, number format, hash) and `card` (everything you can change). The studio reads the first and writes only the second, so a card can be re-edited months later without the numbers moving under it. The build inlines the script, the styles and the fonts into one HTML, which opens from disk as well as from Pages.
-
-The engine is the one behind [card-studio](https://github.com/ElectrifySimon/card-studio): same stage, timeline, capture, GIF, WebP and PDF code, with one mode instead of two families.
-
-## Limits
-
-- Series, chart type, axes and number format are read only. A wrong chart is rebuilt at the source, not patched here.
-- Schema 3 adds `line-race`: several named strokes on one shared x grid, each with its own colour and its name at the head, plus a year counter. `sealed.races` carries them and the sealed hash covers every stroke.
-- Nothing is uploaded. Cards live in the browser's local storage until you export them.
-- The published page is not gated; the figure files are yours to share.
+Series cannot be edited in the studio, by design, so a wrong number is fixed in the file that produced it. Animated exports sample 150 frames at 70 ms each, which fixes a full reveal at about ten and a half seconds. Palette combinations are closed at nine, and typefaces are closed at the fonts bundled with the build, which keeps a card portable between machines.
 
 ## Licence
 
-MIT. See `LICENSE`.
-
-Made by Simon Benmarraze in his own time, with Hermes, an AI assistant.
+This is a personal project, published for anyone to use under the MIT licence in LICENSE. The software is provided as is, without warranty and without liability, as set out there.

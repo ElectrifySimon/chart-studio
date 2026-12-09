@@ -7,10 +7,10 @@
 <p align="center">A sealed chart, an editable card. The numbers arrive locked, everything around them is yours.</p>
 
 <p align="center">
-  <a href="https://electrifysimon.github.io/chart-studio/"><img alt="live" src="https://img.shields.io/badge/live-open-FFB020?style=flat-square&labelColor=0E1116"></a>
-  <img alt="licence" src="https://img.shields.io/badge/licence-MIT-9AA3AD?style=flat-square&labelColor=0E1116">
-  <img alt="stack" src="https://img.shields.io/badge/React%2019%20%2B%20Vite-9AA3AD?style=flat-square&labelColor=0E1116">
-  <img alt="last commit" src="https://img.shields.io/github/last-commit/ElectrifySimon/chart-studio?style=flat-square&color=9AA3AD&labelColor=0E1116">
+  <a href="https://electrifysimon.github.io/chart-studio/"><img alt="live" src="https://img.shields.io/badge/live-open-FFB020?style=flat-square&labelColor=3A434E"></a>
+  <img alt="licence" src="https://img.shields.io/badge/licence-MIT-2A323C?style=flat-square&labelColor=3A434E">
+  <img alt="stack" src="https://img.shields.io/badge/React%2019%20%2B%20Vite-2A323C?style=flat-square&labelColor=3A434E">
+  <img alt="last commit" src="https://img.shields.io/github/last-commit/ElectrifySimon/chart-studio?style=flat-square&color=2A323C&labelColor=3A434E">
 </p>
 
 <p align="center">

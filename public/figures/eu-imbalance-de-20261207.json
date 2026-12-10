@@ -422,7 +422,7 @@
   "unit": "German imbalance settlement price by quarter hour, EUR/MWh, 0 to 24 h, Monday 7 December 2026.",
   "source": "Source: ENTSO-E Transparency Platform (2026). German imbalance settlement price, quarter-hour resolution, 7 December 2026.",
   "accent": "#FFB020",
-  "ink": "#0E1116",
+  "ink": "#F4F5F2",
   "bg": "#0E1116",
   "format": "9:16",
   "palette": "graphite",

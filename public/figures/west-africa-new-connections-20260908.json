@@ -47,8 +47,8 @@
   },
   "card": {
     "kicker": "Electrification, West Africa",
-    "headline": "Mini-grids can connect 111 million people in West Africa by 2030, almost two thirds of the new connections needed.",
-    "unit": "New electricity connections by technology in 2030 (millions), Burkina Faso, Mali, Nigeria and Senegal, Tier 5 demand, restricted grid expansion, optimistic mini-grid costs.",
+    "headline": "Mini-grids can connect 111 million people by 2030, almost two thirds of West Africa's new connections for universal electrification.",
+    "unit": "New electricity connections for universal electrification in 2030 (millions) by route, Burkina Faso, Mali, Nigeria and Senegal, Tier 5 demand, restricted grid expansion, optimistic mini-grid costs.",
     "source": "Source: IRENA (2026), Unlocking battery storage potential for sustainable mini-grid electrification in West Africa, Table 11 and chart data.",
     "format": "4:5",
     "palette": "paper",

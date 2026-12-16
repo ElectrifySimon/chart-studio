@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "sealed": {
+    "id": "west-africa-new-connections-20260908",
+    "schema": 2,
+    "chartType": "bar-bg",
+    "series": [
+      [
+        0,
+        110.84
+      ],
+      [
+        1,
+        50.03
+      ],
+      [
+        2,
+        11.17
+      ],
+      [
+        3,
+        0.15
+      ]
+    ],
+    "labels": [
+      "Mini-grids",
+      "Grid densification",
+      "Grid extension",
+      "Stand-alone solar"
+    ],
+    "x": {
+      "min": 0,
+      "max": 3,
+      "step": 1
+    },
+    "y": {
+      "min": 0,
+      "max": 125,
+      "step": 25
+    },
+    "value": {
+      "prefix": "",
+      "suffix": " M",
+      "decimals": 1
+    },
+    "hash": "0f27d985c0a76465793797739db113e721600bbc7895e8a95dbd2e9452025f75"
+  },
+  "card": {
+    "kicker": "Electrification, West Africa",
+    "headline": "When the grid grows slowly, mini-grids deliver almost two-thirds of West Africa's new connections by 2030.",
+    "unit": "New electricity connections by technology in 2030 (millions), Burkina Faso, Mali, Nigeria and Senegal, Tier 5 demand, restricted grid expansion, optimistic mini-grid costs.",
+    "source": "Source: IRENA (2026), Unlocking battery storage potential for sustainable mini-grid electrification in West Africa, Table 11 and chart data.",
+    "format": "4:5",
+    "palette": "paper",
+    "accent": "#0073AE",
+    "brandName": "ElectrifySimon",
+    "brandPlace": "header-right",
+    "tags": "#energyaccess #electrification",
+    "showKicker": true,
+    "headPill": "value",
+    "reveal": 10
+  }
+}

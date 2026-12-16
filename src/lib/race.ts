@@ -99,10 +99,18 @@ export function raceOption({ sealed, card, u, t, family, tick, chart }: Props) {
   // name apart vertically, in pixel space, before drawing it
   const gapPx = labelSize * 1.3
   const heads = shown.map((s) => s[s.length - 1])
-  const py = heads.map((h) => {
-    const v = chart.convertToPixel({ gridIndex: 0 }, [h[0], h[1]])
-    return Array.isArray(v) ? v[1] : null
-  })
+  // On first mount the chart has no grid model yet, so convertToPixel throws
+  // queryComponents. Leave the labels unstacked for that one frame; the next
+  // render has the grid and computes the offsets normally.
+  let py: (number | null)[] = shown.map(() => null)
+  try {
+    py = heads.map((h) => {
+      const v = chart.convertToPixel({ gridIndex: 0 }, [h[0], h[1]])
+      return Array.isArray(v) ? v[1] : null
+    })
+  } catch {
+    /* no coordinate system yet */
+  }
   const offs = shown.map(() => 0)
   if (py.every((v) => v != null)) {
     const order = py.map((_, i) => i).sort((a, b) => (py[a] as number) - (py[b] as number))

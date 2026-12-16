@@ -124,6 +124,13 @@ export function raceOption({ sealed, card, u, t, family, tick, chart }: Props) {
   // the axis owns the whole width; the strokes stop at their last year and the names
   // run on into the empty headroom past it
   const xMargin = card.showYAxis === false ? 0 : Math.round(tick * 0.62)
+  // ticks follow the declared step; short spans use whole years so both ends show.
+  const step = Math.max(1, Math.round(x.step || 10))
+  const span = Math.max(1, x.max - x.min)
+  const axisMin = Math.floor(x.min / step) * step
+  const pad = Math.max(step, Math.ceil(span * 0.3))
+  const axisMax = Math.ceil((x.max + pad) / step) * step
+  const labelCeiling = Math.ceil(x.max / step) * step
 
   return {
     animation: false,
@@ -139,10 +146,10 @@ export function raceOption({ sealed, card, u, t, family, tick, chart }: Props) {
     },
     xAxis: {
       type: 'value',
-      min: x.min,
-      // clinical decades: 1950 to 2030, with room after the last tick for the names
-      max: Math.ceil(x.max / 10) * 10 + 20,
-      interval: 10,
+      min: axisMin,
+      // the axis ends on a tick with room for the names after the last point
+      max: axisMax,
+      interval: step,
       axisLine: { lineStyle: { color: card.ink, opacity: 0.18 } },
       axisTick: { show: false },
       splitLine: { show: false },
@@ -154,7 +161,7 @@ export function raceOption({ sealed, card, u, t, family, tick, chart }: Props) {
         color: card.ink,
         opacity: 0.82,
         margin: xMargin,
-        formatter: (v: number) => (v > Math.ceil(x.max / 10) * 10 ? '' : String(Math.round(v))),
+        formatter: (v: number) => (v > labelCeiling ? '' : String(Math.round(v))),
       },
     },
     yAxis: {

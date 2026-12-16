@@ -67,7 +67,7 @@
     "x": {
       "min": 2023,
       "max": 2030,
-      "step": 10
+      "step": 1
     },
     "y": {
       "min": 0,
@@ -93,7 +93,7 @@
     "brandPlace": "header-right",
     "tags": "#energyaccess #electrification",
     "showKicker": true,
-    "headPill": "year-value",
+    "headPill": "none",
     "reveal": 10
   }
 }

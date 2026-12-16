@@ -1,0 +1,99 @@
+{
+  "schema": 3,
+  "sealed": {
+    "id": "west-africa-electrification-targets-20260908",
+    "schema": 3,
+    "chartType": "line-race",
+    "series": [],
+    "races": [
+      {
+        "name": "Burkina Faso",
+        "color": "#0073AE",
+        "points": [
+          [
+            2023,
+            21.7
+          ],
+          [
+            2030,
+            65
+          ]
+        ]
+      },
+      {
+        "name": "Mali",
+        "color": "#8b5cf6",
+        "points": [
+          [
+            2023,
+            54.5
+          ],
+          [
+            2030,
+            87
+          ]
+        ]
+      },
+      {
+        "name": "Nigeria",
+        "color": "#f3913a",
+        "points": [
+          [
+            2023,
+            61.2
+          ],
+          [
+            2030,
+            100
+          ]
+        ]
+      },
+      {
+        "name": "Senegal",
+        "color": "#14b8a6",
+        "points": [
+          [
+            2023,
+            74.2
+          ],
+          [
+            2030,
+            100
+          ]
+        ]
+      }
+    ],
+    "highlight": "Burkina Faso",
+    "x": {
+      "min": 2023,
+      "max": 2030,
+      "step": 10
+    },
+    "y": {
+      "min": 0,
+      "max": 100,
+      "step": 20
+    },
+    "value": {
+      "prefix": "",
+      "suffix": "%",
+      "decimals": 1
+    },
+    "hash": "782898788c620fbe3d86ea0bb0802806efe5b20d7bc19a0d8833c2cd07250e40"
+  },
+  "card": {
+    "kicker": "Electrification, West Africa",
+    "headline": "West Africa's 2030 electrification targets: Burkina Faso triples access, Nigeria and Senegal target universal access.",
+    "unit": "Share of people with electricity access in 2023 and national 2030 target (%), Burkina Faso, Mali, Nigeria and Senegal.",
+    "source": "Source: IRENA (2026), Unlocking battery storage potential for sustainable mini-grid electrification in West Africa, access table; 2023 values from Tracking SDG 7 (2025), Table A6.",
+    "format": "4:5",
+    "palette": "paper",
+    "accent": "#0073AE",
+    "brandName": "ElectrifySimon",
+    "brandPlace": "header-right",
+    "tags": "#energyaccess #electrification",
+    "showKicker": true,
+    "headPill": "year-value",
+    "reveal": 10
+  }
+}

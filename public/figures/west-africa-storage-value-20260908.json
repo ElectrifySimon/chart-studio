@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "sealed": {
+    "id": "west-africa-storage-value-20260908",
+    "schema": 2,
+    "chartType": "bar-bg",
+    "series": [
+      [
+        2,
+        1.96
+      ],
+      [
+        3,
+        6.6
+      ],
+      [
+        4,
+        16.97
+      ],
+      [
+        5,
+        24.41
+      ]
+    ],
+    "labels": [
+      "Tier 2",
+      "Tier 3",
+      "Tier 4",
+      "Tier 5"
+    ],
+    "x": {
+      "min": 2,
+      "max": 5,
+      "step": 1
+    },
+    "y": {
+      "min": 0,
+      "max": 30,
+      "step": 5
+    },
+    "value": {
+      "prefix": "USD ",
+      "suffix": " bn",
+      "decimals": 2
+    },
+    "hash": "8ae2de6c0e1207627d55f4d7f9ab7940af53889e156c1aa2fd90ae1e55ad8957"
+  },
+  "card": {
+    "kicker": "Value of storage, West Africa",
+    "headline": "Storage is worth USD 24.4 billion at Tier 5 when grid expansion is capped.",
+    "unit": "Value of storage by demand tier (USD billion), Burkina Faso, Mali, Nigeria and Senegal, Tier 2 to Tier 5, restricted grid expansion, optimistic mini-grid costs.",
+    "source": "Source: IRENA (2026), Unlocking battery storage potential for sustainable mini-grid electrification in West Africa, Table 14.",
+    "format": "4:5",
+    "palette": "paper",
+    "accent": "#0073AE",
+    "brandName": "ElectrifySimon",
+    "brandPlace": "header-right",
+    "tags": "#energyaccess #storage",
+    "showKicker": true,
+    "headPill": "value",
+    "reveal": 10
+  }
+}
